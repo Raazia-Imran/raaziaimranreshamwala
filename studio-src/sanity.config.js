@@ -32,7 +32,7 @@ const page=doc('portfolioPage','Page content',[
 ])
 const singleton=(S,title,type,id)=>S.listItem().title(title).child(S.document().schemaType(type).documentId(id))
 export default defineConfig({
- name:'portfolio',title:'RIR Portfolio',projectId:'b6pvf5uh',dataset:'production',basePath:'/studio',
+ name:'portfolio',title:'RIR Portfolio',projectId:'b6pvf5uh',dataset:'production',basePath:'/',
  plugins:[structureTool({structure:S=>S.list().title('Website pages').items([
   singleton(S,'Global settings','portfolioSettings','portfolioSettings'),
   singleton(S,'Home page','portfolioPage','page-home'),
