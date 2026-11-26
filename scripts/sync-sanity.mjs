@@ -17,7 +17,7 @@ for(const doc of docs){
  if(doc._id==='portfolioSettings'){
   doc.heroImage=await image('assets/raazia-studio.webp');
   doc.aboutImage=await image('assets/raazia-photo.webp');
-  doc.shareImage=await image('assets/social-preview-v2.png');
+  doc.shareImage=await image('assets/social-preview-v3.png');
  }
 }
 await request('/data/mutate/production',JSON.stringify({mutations:docs.map(doc=>({createIfNotExists:doc}))}));

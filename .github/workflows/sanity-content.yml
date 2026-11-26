@@ -1,6 +1,12 @@
 name: Import Sanity starter content
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - studio-src/seed.json
+      - scripts/sync-sanity.mjs
+      - .github/workflows/sanity-content.yml
 permissions:
   contents: read
 jobs:
