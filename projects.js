@@ -10,7 +10,9 @@ const projects = [
       "React",
       "Express"
     ],
-    "relatedGithub": "https://github.com/Raazia-Imran/ReThread_Backend"
+    "relatedGithub": "https://github.com/Raazia-Imran/ReThread_Backend",
+    "priority": 1,
+    "cover": "/assets/rethread-real.webp"
   },
   {
     "title": "HosH Integrity",
@@ -21,7 +23,9 @@ const projects = [
     "live": "https://hoshintegrity.com/",
     "technologies": [
       "React"
-    ]
+    ],
+    "priority": 3,
+    "cover": "/assets/hosh.webp"
   },
   {
     "title": "WISP-DC",
@@ -34,7 +38,8 @@ const projects = [
       "Python",
       "MLPerf"
     ],
-    "relatedGithub": "https://github.com/Raazia-Imran/WISP_TEAM_C"
+    "relatedGithub": "https://github.com/Raazia-Imran/WISP_TEAM_C",
+    "priority": 4
   },
   {
     "title": "Samajh",
@@ -46,7 +51,8 @@ const projects = [
     "technologies": [
       "JavaScript",
       "Supabase"
-    ]
+    ],
+    "priority": 7
   },
   {
     "title": "AI-generated code",
@@ -57,7 +63,10 @@ const projects = [
     "live": "https://doi.org/10.1007/s43681-026-01203-2",
     "technologies": [
       "Software engineering"
-    ]
+    ],
+    "priority": 5,
+    "doi": "https://doi.org/10.1007/s43681-026-01203-2",
+    "cover": "/assets/ethics.webp"
   },
   {
     "title": "Dental object detection",
@@ -68,7 +77,9 @@ const projects = [
     "live": "",
     "technologies": [
       "Computer vision"
-    ]
+    ],
+    "priority": 6,
+    "status": "Accepted at ICONICS 2026 · Presenting author · Publication forthcoming"
   },
   {
     "title": "CodeSphere 2.0",
@@ -80,7 +91,8 @@ const projects = [
     "technologies": [
       "Event design",
       "Volunteering"
-    ]
+    ],
+    "priority": 26
   },
   {
     "title": "Problem Solving Bootcamp 1.0",
@@ -91,7 +103,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Peer learning"
-    ]
+    ],
+    "priority": 27
   },
   {
     "title": "Imran Autos",
@@ -103,7 +116,8 @@ const projects = [
     "technologies": [
       "React",
       "Sanity"
-    ]
+    ],
+    "priority": 28
   },
   {
     "title": "OBE-TraceX",
@@ -115,7 +129,8 @@ const projects = [
     "technologies": [
       "Django",
       "n8n"
-    ]
+    ],
+    "priority": 8
   },
   {
     "title": "National Center for Sustainable Construction Materials",
@@ -127,7 +142,8 @@ const projects = [
     "technologies": [
       "Next.js",
       "Sanity"
-    ]
+    ],
+    "priority": 30
   },
   {
     "title": "GCGC 2027",
@@ -138,7 +154,8 @@ const projects = [
     "live": "https://gcgc.nc4scm.com/",
     "technologies": [
       "Web development"
-    ]
+    ],
+    "priority": 31
   },
   {
     "title": "Multiscale Modelling and Simulation Lab",
@@ -151,7 +168,8 @@ const projects = [
       "React",
       "Vite",
       "Sanity"
-    ]
+    ],
+    "priority": 32
   },
   {
     "title": "O.R.B.I.T.",
@@ -163,7 +181,8 @@ const projects = [
     "technologies": [
       "Python",
       "Streamlit"
-    ]
+    ],
+    "priority": 33
   },
   {
     "title": "Bijli Gayi",
@@ -174,7 +193,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Language models"
-    ]
+    ],
+    "priority": 34
   },
   {
     "title": "EvaCRATE",
@@ -185,7 +205,9 @@ const projects = [
     "live": "https://evacrate.pages.dev/",
     "technologies": [
       "Web development"
-    ]
+    ],
+    "priority": 2,
+    "cover": "/assets/evacrate.webp"
   },
   {
     "title": "CanSat Explorer",
@@ -197,7 +219,8 @@ const projects = [
     "technologies": [
       "Python",
       "Telemetry"
-    ]
+    ],
+    "priority": 36
   },
   {
     "title": "Monsoon Listener",
@@ -208,7 +231,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Sonification"
-    ]
+    ],
+    "priority": 37
   },
   {
     "title": "ClinixTech",
@@ -219,7 +243,8 @@ const projects = [
     "live": "https://clinixtech.onrender.com/",
     "technologies": [
       "Data structures"
-    ]
+    ],
+    "priority": 38
   },
   {
     "title": "KitabiBuddy",
@@ -232,7 +257,8 @@ const projects = [
       "FastAPI",
       "OCR",
       "Gemini"
-    ]
+    ],
+    "priority": 39
   },
   {
     "title": "Bol.AI",
@@ -244,7 +270,8 @@ const projects = [
     "technologies": [
       "React Native",
       "FastAPI"
-    ]
+    ],
+    "priority": 40
   },
   {
     "title": "BlueNet+",
@@ -255,7 +282,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Web development"
-    ]
+    ],
+    "priority": 41
   },
   {
     "title": "RS International / Studio X",
@@ -267,7 +295,8 @@ const projects = [
     "technologies": [
       "Next.js",
       "TypeScript"
-    ]
+    ],
+    "priority": 42
   },
   {
     "title": "Sharing GPUs for inference",
@@ -278,7 +307,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Systems research"
-    ]
+    ],
+    "priority": 43
   },
   {
     "title": "Data Center Cooling and Energy Efficiency Lab",
@@ -289,7 +319,8 @@ const projects = [
     "live": "https://smart-region-power.lovable.app/",
     "technologies": [
       "Web development"
-    ]
+    ],
+    "priority": 44
   },
   {
     "title": "NED Software Engineering study library",
@@ -300,7 +331,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Open resources"
-    ]
+    ],
+    "priority": 45
   },
   {
     "title": "Utility Bill Decoder",
@@ -312,7 +344,8 @@ const projects = [
     "technologies": [
       "Python",
       "Gemini"
-    ]
+    ],
+    "priority": 46
   },
   {
     "title": "Neighbourly",
@@ -325,7 +358,8 @@ const projects = [
       "Next.js",
       "Prisma",
       "PostgreSQL"
-    ]
+    ],
+    "priority": 47
   },
   {
     "title": "Student Stress Management System",
@@ -337,7 +371,8 @@ const projects = [
     "technologies": [
       "Web development"
     ],
-    "relatedGithub": "https://github.com/Raazia-Imran/Student_Stress_Management_System.github.io"
+    "relatedGithub": "https://github.com/Raazia-Imran/Student_Stress_Management_System.github.io",
+    "priority": 48
   },
   {
     "title": "DevAssist",
@@ -350,7 +385,8 @@ const projects = [
       "React Native",
       "Expo",
       "Supabase"
-    ]
+    ],
+    "priority": 49
   },
   {
     "title": "QR vehicle contact",
@@ -361,7 +397,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Product design"
-    ]
+    ],
+    "priority": 50
   },
   {
     "title": "ARMv9 Huffman compression",
@@ -372,7 +409,8 @@ const projects = [
     "live": "",
     "technologies": [
       "Huffman coding"
-    ]
+    ],
+    "priority": 51
   },
   {
     "title": "Beat Safe",
@@ -384,7 +422,8 @@ const projects = [
     "technologies": [
       "Python",
       "Tkinter"
-    ]
+    ],
+    "priority": 52
   },
   {
     "title": "Stock Portfolio Tracker",
@@ -396,7 +435,8 @@ const projects = [
     "technologies": [
       "Python",
       "Matplotlib"
-    ]
+    ],
+    "priority": 53
   },
   {
     "title": "ChatMate",
@@ -408,7 +448,8 @@ const projects = [
     "technologies": [
       "Python",
       "Tkinter"
-    ]
+    ],
+    "priority": 54
   },
   {
     "title": "Profile App",
@@ -419,7 +460,8 @@ const projects = [
     "live": "",
     "technologies": [
       "React Native"
-    ]
+    ],
+    "priority": 55
   },
   {
     "title": "FruityFizz",
@@ -431,7 +473,8 @@ const projects = [
     "technologies": [
       "HTML",
       "CSS"
-    ]
+    ],
+    "priority": 56
   },
   {
     "title": "EduFord",
@@ -444,7 +487,8 @@ const projects = [
       "HTML",
       "CSS",
       "PHP"
-    ]
+    ],
+    "priority": 57
   },
   {
     "title": "Minesweeper",
@@ -456,7 +500,8 @@ const projects = [
     "technologies": [
       "Unity",
       "C#"
-    ]
+    ],
+    "priority": 58
   },
   {
     "title": "Tetris",
@@ -468,7 +513,8 @@ const projects = [
     "technologies": [
       "Unity",
       "C#"
-    ]
+    ],
+    "priority": 59
   },
   {
     "title": "Super Mario Bros.",
@@ -480,7 +526,8 @@ const projects = [
     "technologies": [
       "Unity",
       "C#"
-    ]
+    ],
+    "priority": 60
   },
   {
     "title": "Flappy Bird",
@@ -492,7 +539,8 @@ const projects = [
     "technologies": [
       "Unity",
       "C#"
-    ]
+    ],
+    "priority": 61
   },
   {
     "title": "Space Invaders",
@@ -504,7 +552,8 @@ const projects = [
     "technologies": [
       "Python",
       "Pygame"
-    ]
+    ],
+    "priority": 62
   },
   {
     "title": "Hangman",
@@ -516,7 +565,8 @@ const projects = [
     "technologies": [
       "Python",
       "Tkinter"
-    ]
+    ],
+    "priority": 63
   },
   {
     "title": "C++ practice journal",
@@ -527,7 +577,8 @@ const projects = [
     "live": "",
     "technologies": [
       "C++"
-    ]
+    ],
+    "priority": 64
   },
   {
     "title": "JavaScript practice journal",
@@ -538,7 +589,8 @@ const projects = [
     "live": "",
     "technologies": [
       "JavaScript"
-    ]
+    ],
+    "priority": 65
   },
   {
     "title": "MLFQ scheduler",
@@ -549,6 +601,7 @@ const projects = [
     "live": "",
     "technologies": [
       "Operating systems"
-    ]
+    ],
+    "priority": 66
   }
 ];

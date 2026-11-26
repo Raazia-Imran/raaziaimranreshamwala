@@ -23,18 +23,18 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/rir-icon.png" type="image/png" sizes="512x512">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/bricolage.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="projects.js"></script>
-  <script defer src="site.js"></script>
+  <link rel="preload" href="/assets/bricolage.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/projects.js"></script>
+  <script defer src="/site.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="nav wrap">
-    <a class="brand" href="#home" aria-label="Raazia, home"><span class="brand-star" aria-hidden="true">✳</span>raazia<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#community">Community</a></nav>
-    <a class="pill contact-short" href="#contact">Let’s talk <span aria-hidden="true">✉</span></a>
+    <a class="brand" href="/#home" aria-label="Raazia, home"><span class="brand-star" aria-hidden="true">✳</span>raazia<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="/projects/">Projects</a><a href="/gallery/">Gallery</a><a href="/#about">About</a></nav>
+    <a class="pill contact-short" href="/contact/">Let’s talk <span aria-hidden="true">✉</span></a>
   </div>
 </header>
 <main id="main">
@@ -44,13 +44,13 @@
       <p class="eyebrow"><span class="tiny-star" aria-hidden="true">✳</span> Developer &amp; researcher</p>
       <h1 id="intro">Hi, I’m<br><span>Raazia<span class="period">.</span></span></h1>
       <p class="hero-bio">I build websites and software, research AI, and make things with the tech community in Karachi.</p>
-      <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="underlink" href="#about">About me</a></div>
+      <div class="actions"><a class="button primary" href="/projects/">Explore my work</a><a class="underlink" href="#about">About me</a></div>
     </div>
     <div class="art-wrap">
       <div class="burst s1" aria-hidden="true">✦</div>
       <div class="window">
         <div class="window-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>raazia.studio</span><span class="mini-square" aria-hidden="true"></span></div>
-        <div class="portrait-stage"><div class="halo"></div><span class="stage-spark a" aria-hidden="true">✧</span><span class="stage-spark b" aria-hidden="true">✦</span><img src="assets/raazia-studio.webp" alt="3D illustration of Raazia in a bright pink hijab with her lavender laptop" width="900" height="899" fetchpriority="high"></div>
+        <div class="portrait-stage"><div class="halo"></div><span class="stage-spark a" aria-hidden="true">✧</span><span class="stage-spark b" aria-hidden="true">✦</span><img src="/assets/raazia-studio.webp" alt="3D illustration of Raazia in a bright pink hijab with her lavender laptop" width="900" height="899" fetchpriority="high"></div>
       </div>
       <div class="code-sticker" aria-hidden="true">&lt;/&gt;</div>
       <div class="location"><span aria-hidden="true">✦</span> Karachi, PK</div>
@@ -59,28 +59,22 @@
   </div>
 </section>
 <div class="ribbon" aria-label="Explore by discipline"><div class="ribbon-inner wrap">
-  <a href="#archive" data-filter="Technical">Web development</a><i aria-hidden="true">✳</i>
-  <a href="#archive" data-filter="Research">Applied research</a><i aria-hidden="true">✳</i>
-  <a href="#archive" data-filter="Freelance">Freelance work</a><i aria-hidden="true">✳</i>
+  <a href="/projects/?category=Technical">Web development</a><i aria-hidden="true">✳</i>
+  <a href="/projects/?category=Research">Applied research</a><i aria-hidden="true">✳</i>
+  <a href="/projects/?category=Freelance">Freelance work</a><i aria-hidden="true">✳</i>
   <a href="#community">Community</a>
 </div></div>
 <section class="work-section wrap" id="work" aria-labelledby="work-title">
-  <div class="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a class="underlink" href="#archive" data-filter="All">All projects</a></div>
+  <div class="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a class="underlink" href="/projects/">All projects</a></div>
   <div class="features" id="features"></div>
 </section>
-<section class="archive wrap" id="archive" aria-labelledby="archive-title">
-  <div class="section-line"><h2 id="archive-title">Project index<span>.</span></h2><label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" aria-label="Search projects" placeholder="Search projects"></label></div>
-  <div class="filters" id="filters" aria-label="Project categories"></div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <div id="project-list" class="project-list"></div>
-  <button type="button" class="button more" id="more" hidden>Show more projects</button>
-</section>
+
 <section class="about" id="about"><div class="about-inner wrap">
-  <div class="photo-frame"><img src="assets/raazia-photo.webp" width="560" height="585" loading="lazy" alt="Raazia Imran Reshamwala"><span>Raazia Imran Reshamwala</span></div>
+  <div class="photo-frame"><img src="/assets/raazia-photo.webp" width="560" height="585" loading="lazy" alt="Raazia Imran Reshamwala"><span>Raazia Imran Reshamwala</span></div>
   <div class="about-copy"><p class="eyebrow">About me</p><h2>Behind the<br>keyboard<span>.</span></h2>
   <p>I’m Raazia Imran Reshamwala, a software engineering student at NED University of Engineering and Technology in Karachi.</p>
   <p>I like building for people I can learn from. A parts catalogue for my father’s shop taught me to think about who updates a website after launch. Research on dental X-rays made me ask which objects a model misses even when its overall score looks good.</p>
-  <div class="about-links"><a class="underlink" href="https://github.com/Raazia-Imran">GitHub</a><a class="underlink" href="https://scholar.google.com/citations?user=vpdse3sAAAAJ">Google Scholar</a></div></div>
+  <div class="about-links social-links"><a class="underlink" href="https://github.com/Raazia-Imran">GitHub</a><a class="underlink" href="https://scholar.google.com/citations?user=vpdse3sAAAAJ">Google Scholar</a></div></div>
 </div></section>
 <section class="community wrap" id="community">
   <div class="community-title"><p class="eyebrow">Volunteering</p><h2>NED Software<br>Community<span>.</span></h2></div>
@@ -88,8 +82,8 @@
 </section>
 </main>
 <footer id="contact"><div class="wrap">
-  <div class="footer-lead"><div><p class="eyebrow">Get in touch</p><h2>Let’s talk<span>.</span></h2></div><a class="button primary" href="mailto:raaziaimran2024@gmail.com">Email Raazia <span aria-hidden="true">✉</span></a></div>
-  <div class="footer-base"><span>Raazia Imran Reshamwala · Karachi, Pakistan</span><div><a href="https://github.com/Raazia-Imran">GitHub</a><a href="https://www.linkedin.com/in/raazia-imran-reshamwala/">LinkedIn</a><a href="#home">Back to top</a></div></div>
+  <div class="footer-lead"><div><p class="eyebrow">Get in touch</p><h2>Let’s talk<span>.</span></h2></div><a class="button primary" href="/contact/">Get in touch</a></div>
+  <div class="footer-base"><span>Raazia Imran Reshamwala · Karachi, Pakistan</span><div class="social-links"></div></div>
 </div></footer>
 <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow" id="dialog-category"></span><button id="dismiss" aria-label="Close project details" autofocus>×</button></div><h2 id="dialog-title"></h2><p id="dialog-copy"></p><p class="tools" id="dialog-tools"></p><div class="dialog-links" id="dialog-links"></div></dialog>
 </body></html>

@@ -1,0 +1,14 @@
+const query = `{
+ "projects": *[_type=="portfolioProject"] | order(priority asc,title asc){..., "cover": coalesce(image.asset->url,cover)},
+ "gallery": *[_type=="galleryPhoto" && defined(image.asset)] | order(date desc,_createdAt desc){title,caption,category,"image":image.asset->url,"project":project->title},
+ "settings": *[_id=="portfolioSettings"][0]{..., "heroImage":heroImage.asset->url,"aboutImage":aboutImage.asset->url}
+}`;
+module.exports = async function handler(req,res) {
+ try {
+  const response = await fetch('https://b6pvf5uh.api.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(5000)});
+  if (!response.ok) return res.status(503).json({error:'Content unavailable'});
+  const data = await response.json();
+  res.setHeader('Cache-Control','public, s-maxage=30, stale-while-revalidate=120');
+  res.json(data.result);
+ } catch { res.status(503).json({error:'Content temporarily unavailable'}); }
+};
