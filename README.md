@@ -7,3 +7,11 @@ The site is a dependency-free static website. Serve the directory containing ind
 Edit `projects.js` to maintain the project index. Project entries include a category, description, technologies and available source or live links. Layout and presentation are in `index.html` and `styles.css`, and the filters, search and accessible project dialogs are in `site.js`.
 
 The portfolio uses a portrait supplied by Raazia, a custom illustration based on it, and illustrative project covers. Bricolage Grotesque is distributed under the SIL Open Font License in `assets/OFL.txt`.
+
+## Customization
+
+Edit the title, description, Open Graph and Twitter tags in index.html to customize the URL share title and tagline. They are served in the initial HTML for social crawlers. The current tagline is “Websites. Software. Research. Freelance & community work.”
+
+Edit the CSS variables at the start of styles.css for the palette, projects.js for all project records, and the body of index.html for the introduction, biography and community text. Replace assets/social-preview.png with a 1200 × 630 image to change the share artwork. favicon.ico contains RIR artwork in six sizes. assets/rir-icon.png and assets/apple-touch-icon.png provide larger device icons.
+
+After connecting a purchased domain in Vercel, change the canonical, og:url, og:image and twitter:image URLs in index.html to that domain. Keep image URLs absolute. Vercel deploys main automatically.
