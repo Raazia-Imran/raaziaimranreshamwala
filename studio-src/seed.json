@@ -694,6 +694,81 @@
         "title": "Problem Solving Bootcamp 1.0",
         "description": "I contributed to NSC’s 30-day problem-solving bootcamp, part of the community’s work to help students develop their programming skills."
       }
+    ],
+    "web3formsKey": "50185ba3-40fb-4d05-bc90-c1629d31bee1",
+    "shareTitle": "Raazia Imran Reshamwala | Web Developer & Researcher",
+    "shareDescription": "Websites. Software. Research. Freelance & community work."
+  },
+  {
+    "_type": "portfolioPage",
+    "_id": "page-home",
+    "title": "Home page",
+    "heading": "Hi, I’m Raazia.",
+    "description": "",
+    "sectionTitle": "Selected work.",
+    "aboutTitle": "Behind the keyboard.",
+    "communityTitle": "NED Software Community.",
+    "emptyMessage": "Event photographs and award highlights will appear here as I add them.",
+    "emailLabel": "Email me in Gmail",
+    "contactTopics": [
+      "Discuss a project",
+      "Invite me for a talk",
+      "Research collaboration",
+      "Meet for coffee"
+    ]
+  },
+  {
+    "_type": "portfolioPage",
+    "_id": "page-projects",
+    "title": "Projects page",
+    "heading": "Projects",
+    "description": "Selected builds, research and client work",
+    "sectionTitle": "Selected work.",
+    "aboutTitle": "Behind the keyboard.",
+    "communityTitle": "NED Software Community.",
+    "emptyMessage": "Event photographs and award highlights will appear here as I add them.",
+    "emailLabel": "Email me in Gmail",
+    "contactTopics": [
+      "Discuss a project",
+      "Invite me for a talk",
+      "Research collaboration",
+      "Meet for coffee"
+    ]
+  },
+  {
+    "_type": "portfolioPage",
+    "_id": "page-gallery",
+    "title": "Gallery page",
+    "heading": "Gallery",
+    "description": "Events, achievements and community work",
+    "sectionTitle": "Selected work.",
+    "aboutTitle": "Behind the keyboard.",
+    "communityTitle": "NED Software Community.",
+    "emptyMessage": "Event photographs and award highlights will appear here as I add them.",
+    "emailLabel": "Email me in Gmail",
+    "contactTopics": [
+      "Discuss a project",
+      "Invite me for a talk",
+      "Research collaboration",
+      "Meet for coffee"
+    ]
+  },
+  {
+    "_type": "portfolioPage",
+    "_id": "page-contact",
+    "title": "Contact page",
+    "heading": "Let’s talk",
+    "description": "Invite me for a talk, discuss a project, or meet for coffee.",
+    "sectionTitle": "Selected work.",
+    "aboutTitle": "Behind the keyboard.",
+    "communityTitle": "NED Software Community.",
+    "emptyMessage": "Event photographs and award highlights will appear here as I add them.",
+    "emailLabel": "Email me in Gmail",
+    "contactTopics": [
+      "Discuss a project",
+      "Invite me for a talk",
+      "Research collaboration",
+      "Meet for coffee"
     ]
   }
 ]

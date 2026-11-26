@@ -8,7 +8,7 @@ const defaults = [
  {label:'LinkedIn',url:'https://www.linkedin.com/in/raazia-imran-reshamwala/'},
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
-let settings = {}, photos = [], catalog = projects;
+let settings = {web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1'}, photos = [], catalog = projects;
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -88,8 +88,18 @@ id('contact-form')?.addEventListener('submit',async e=>{
 function compact(){document.querySelector('header').classList.toggle('compact',scrollY>55)}
 addEventListener('scroll',compact,{passive:true});compact();render();
 async function sync(){
- try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings=c.settings||{};photos=c.gallery||[];applySettings();render()}}
+ try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];applySettings();render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
 }
+applySettings();
 sync();
+
+function applyPages(pages) {
+ const route=location.pathname.split('/')[1]||'home';
+ const page=pages.find(p=>p._id==='page-'+route);
+ if(!page)return;
+ const targets={heading:'.inner-page h1',description:'.subtitle',sectionTitle:'#work-title',aboutTitle:'.about h2',communityTitle:'.community h2',emptyMessage:'#gallery-empty',emailLabel:'#gmail',footerHeading:'.footer-lead h2',footerLabel:'.footer-lead .eyebrow',heroLabel:'.intro .eyebrow',primaryLabel:'.intro .primary',secondaryLabel:'.intro .underlink'};
+ for(const [field,selector] of Object.entries(targets)){const n=document.querySelector(selector);if(n&&page[field])n.textContent=page[field]}
+ if(page.contactTopics?.length&&id('contact-form')){const select=id('contact-form').querySelector('select');select.replaceChildren(...page.contactTopics.map(t=>el('option','',t)))}
+}
