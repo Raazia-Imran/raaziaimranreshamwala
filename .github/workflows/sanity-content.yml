@@ -25,7 +25,7 @@ jobs:
       - name: Register Studio and deploy schema for Sanity Dashboard
         working-directory: studio-src
         env:
-          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
         run: |
           npm install sanity@latest --no-save --no-audit --no-fund
           npx sanity deploy --external --url https://rir-portfolio.vercel.app/studio --yes --schema-required
