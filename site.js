@@ -44,7 +44,8 @@ function card(item,isPhoto=false){
  const tile=el('span','cover-type',item.title.split(/\s/).slice(0,3).map(w=>w[0]).join('').toUpperCase());
  tile.style.setProperty('--tile',['#c9b5e8','#f1b4c9','#e6eaa0','#b5d8d3'][(item.priority||0)%4]);art.append(tile)}
  art.append(el('span','art-label',item.category||'Gallery'));
- const detail=isPhoto?[item.caption,item.date].filter(Boolean).join(' · '):(item.type||'');\n b.append(art,el('span','card-name',item.title),el('span','feature-type',detail));
+ const detail=isPhoto?[item.caption,item.date].filter(Boolean).join(' · '):(item.type||'');
+ b.append(art,el('span','card-name',item.title),el('span','feature-type',detail));
  b.onclick=()=>show(item,isPhoto);return b;
 }
 function render(){
