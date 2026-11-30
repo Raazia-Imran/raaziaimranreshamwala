@@ -32,7 +32,6 @@ const gallery=doc('galleryPhoto','Gallery photograph',[
 ])
 
 const settings=doc('portfolioSettings','Global settings',[
- field('title','string','Site title'),
  field('email','string','Contact email'),
  field('web3formsKey','string','Public Web3Forms access key'),
  field('heroBio','text','Homepage introduction'),
