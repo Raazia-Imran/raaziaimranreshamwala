@@ -69,7 +69,9 @@ function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeU
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
- if(settings.shareTitle){document.title=settings.shareTitle;const og=document.querySelector('meta[property="og:title"]');if(og)og.content=settings.shareTitle;const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=settings.shareTitle}\n if(settings.shareDescription){const d=document.querySelector('meta[name="description"]');if(d)d.content=settings.shareDescription;const og=document.querySelector('meta[property="og:description"]');if(og)og.content=settings.shareDescription;const tw=document.querySelector('meta[name="twitter:description"]');if(tw)tw.content=settings.shareDescription}\n if(settings.shareImage){const url=safe(settings.shareImage);if(url){const og=document.querySelector('meta[property="og:image"]');if(og)og.content=url;const tw=document.querySelector('meta[name="twitter:image"]');if(tw)tw.content=url}}
+ if(settings.shareTitle){document.title=settings.shareTitle;const og=document.querySelector('meta[property="og:title"]');if(og)og.content=settings.shareTitle;const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=settings.shareTitle}
+ if(settings.shareDescription){const d=document.querySelector('meta[name="description"]');if(d)d.content=settings.shareDescription;const og=document.querySelector('meta[property="og:description"]');if(og)og.content=settings.shareDescription;const tw=document.querySelector('meta[name="twitter:description"]');if(tw)tw.content=settings.shareDescription}
+ if(settings.shareImage){const url=safe(settings.shareImage);if(url){const og=document.querySelector('meta[property="og:image"]');if(og)og.content=url;const tw=document.querySelector('meta[name="twitter:image"]');if(tw)tw.content=url}}
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
  if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
@@ -103,7 +105,7 @@ function applyPages(pages) {
  const setHeading=(selector,value)=>{
   const node=document.querySelector(selector);
   if(!node||!value)return;
-  const label=String(value).replace(/\\.$/,'');
+  const label=String(value).replace(/\.$/,'');
   node.replaceChildren(document.createTextNode(label),el('span','', '.'));
  };
  setHeading('.inner-page h1',page.heading);
