@@ -1,24 +1,56 @@
-import fs from 'node:fs/promises';
-const token=process.env.SANITY_AUTH_TOKEN;
-if(!token)throw new Error('Add SANITY_AUTH_TOKEN as a GitHub Actions repository secret.');
-const origin='https://b6pvf5uh.api.sanity.io/v2025-02-19';
-async function request(path,body,type='application/json'){
- const r=await fetch(origin+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':type},body});
- if(!r.ok)throw new Error('Sanity request failed with status '+r.status);
- return r.json();
+import fs from 'node:fs/promises'
+
+const token=process.env.SANITY_AUTH_TOKEN
+if(!token) throw new Error('Add SANITY_AUTH_TOKEN as a GitHub Actions repository secret.')
+
+const origin='https://b6pvf5uh.api.sanity.io/v2025-02-19'
+const headers={Authorization:'Bearer '+token}
+
+async function uploadImage(path){
+ const content=await fs.readFile(path)
+ const contentType=path.toLowerCase().endsWith('.png')?'image/png':'image/webp'
+ const response=await fetch(origin+'/assets/images/production',{
+  method:'POST',
+  headers:{...headers,'Content-Type':contentType},
+  body:content
+ })
+ if(!response.ok) throw new Error('Sanity image upload failed ('+response.status+'): '+path)
+ const result=await response.json()
+ const id=result.document?._id||result._id
+ if(!id) throw new Error('Sanity did not return an asset ID for '+path)
+ return {_type:'image',asset:{_type:'reference',_ref:id}}
 }
-async function image(path){
- const data=await request('/assets/images/production',await fs.readFile(path),path.endsWith('.png')?'image/png':'image/webp');
- return {_type:'image',asset:{_type:'reference',_ref:data.document._id}};
+
+const seed=JSON.parse(await fs.readFile('studio-src/seed.json','utf8'))
+const ids=seed.map(doc=>JSON.stringify(doc._id)).join(',')
+const query='*[_id in ['+ids+']]._id'
+const lookup=await fetch(origin+'/data/query/production?query='+encodeURIComponent(query),{headers})
+if(!lookup.ok) throw new Error('Could not check existing Sanity documents ('+lookup.status+').')
+const existing=(await lookup.json()).result||[]
+const existingSet=new Set(existing)
+const missing=seed.filter(doc=>!existingSet.has(doc._id))
+
+if(!missing.length){
+ console.log('All starter documents already exist. No assets or documents were created.')
+ process.exit(0)
 }
-const docs=JSON.parse(await fs.readFile('studio-src/seed.json','utf8'));
-for(const doc of docs){
- if(doc.cover?.startsWith('/assets/'))doc.image=await image('.'+doc.cover);
+
+for(const doc of missing){
+ if(doc.cover?.startsWith('/assets/')){
+  doc.image=await uploadImage('.'+doc.cover)
+  delete doc.cover
+ }
  if(doc._id==='portfolioSettings'){
-  doc.heroImage=await image('assets/raazia-studio.webp');
-  doc.aboutImage=await image('assets/raazia-photo.webp');
-  doc.shareImage=await image('assets/social-preview-v3.png');
+  doc.heroImage=await uploadImage('assets/raazia-studio.webp')
+  doc.aboutImage=await uploadImage('assets/raazia-photo.webp')
+  doc.shareImage=await uploadImage('assets/social-preview-v3.png')
  }
 }
-await request('/data/mutate/production',JSON.stringify({mutations:docs.map(doc=>({createIfNotExists:doc}))}));
-console.log('Starter documents imported. Existing content was preserved.');
+
+const response=await fetch(origin+'/data/mutate/production',{
+ method:'POST',
+ headers:{...headers,'Content-Type':'application/json'},
+ body:JSON.stringify({mutations:missing.map(doc=>({createIfNotExists:doc}))})
+})
+if(!response.ok) throw new Error('Sanity document import failed ('+response.status+').')
+console.log('Imported '+missing.length+' missing starter documents. Existing content was left untouched.')

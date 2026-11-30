@@ -1,28 +1,56 @@
-# Sanity and GitHub setup
+# Sanity CMS — portfolio setup and editing guide
 
-The frontend, content API and Sanity Studio are deployed on Vercel. Content Lake is hosted by Sanity. A separate backend service is unnecessary for the current portfolio.
+## The one Studio to use
 
-## Import all current content and image assets
+Use the embedded Studio on the portfolio:
 
-1. Open Sanity Manage, choose RIR PORTFOLIO (b6pvf5uh), then API → Tokens → Add API token.
-2. Name it GitHub portfolio content import and give it Editor access. Copy it privately.
-3. In GitHub, open Raazia-Imran/myPORTFOLIO → Settings → Secrets and variables → Actions → New repository secret.
-4. Use SANITY_AUTH_TOKEN as the secret name and the token as its value. Use a repository secret.
-5. Open Actions → Import Sanity starter content → Run workflow → main.
-6. Wait for the green check. This uploads portrait, project and sharing assets and creates missing documents. Existing edited documents are preserved.
-7. Open https://rir-portfolio.vercel.app/studio/ and sign in.
+- Vercel: https://rir-portfolio.vercel.app/studio/
+- Cloudflare Pages: https://raaziaimranreshamwala.pages.dev/studio/
 
-Do not paste the token into source files or public messages. The public production dataset can be read without a token. Publishing content in Studio appears through the content API after approximately 30 seconds.
+Both connect to the same Sanity project (`b6pvf5uh`) and `production` dataset. Use the Vercel URL as the primary admin bookmark. The Studio is built from `studio-src/` and deployed with the website; a code push rebuilds it. You do not need a separate hosted Studio deployment for normal editing.
 
-## Studio sign-in and Sanity dashboard listing
+## One-time GitHub import (only if starter records are missing)
 
-Under Sanity Manage → project → API → CORS origins, add https://rir-portfolio.vercel.app and enable Allow credentials.
-In Sanity's Studios & Apps view, choose Add missing studio by URL and enter https://rir-portfolio.vercel.app/studio/.
+The starter import is manual and idempotent. It creates only missing document IDs and uploads images only for missing records. It does not overwrite existing documents or edits.
 
-## Editing
+1. In Sanity Manage, open project **RIR Portfolio** (`b6pvf5uh`) → API → Tokens.
+2. Create a token with Editor access for importing documents and image assets. Copy it privately.
+3. In GitHub, open **Raazia-Imran/raaziaimranreshamwala** → Settings → Secrets and variables → Actions.
+4. Add a repository secret named `SANITY_AUTH_TOKEN` and paste the token as its value.
+5. Open Actions → **Import missing Sanity starter content** → Run workflow → `main`.
+6. Confirm the workflow completes successfully. You normally need to do this once, not after every code change.
 
-Global settings holds biography, contact email, public Web3Forms key, social profiles and portrait assets. Home page holds its section headings. Projects page contains page headings and project cards. Gallery page contains page headings and photographs. Contact page holds page copy and enquiry topics. Photos may reference a project or stand alone.
+Never put the token in source code, a commit, or a public message. The public website reads published documents from the public `production` dataset; the token is used only by the manual import workflow.
 
-A push to main automatically rebuilds the website and embedded Studio on Vercel. A schema change is therefore deployed through the same connection. The manual GitHub workflow imports starter content. Sanity Publish updates content without pushing code.
+## Sign-in / CORS
 
-The static social tags and share graphic ship with the website build. Changing the stored sharing fields in Sanity currently requires updating the generated share metadata in source before a Vercel deployment.
+In Sanity Manage → project → API → CORS origins, add each Studio origin and enable **Allow credentials**:
+
+- `https://rir-portfolio.vercel.app`
+- `https://raaziaimranreshamwala.pages.dev`
+
+Add the final custom-domain origin when one is connected. Enter origins without a trailing slash. This permits the Studio sign-in flow from those sites.
+
+## Editing content
+
+| Studio section | What it controls |
+| --- | --- |
+| Global settings | Contact email, intro, about paragraphs, portraits, social profiles, volunteering entries, browser/share metadata |
+| Home page | Hero greeting/name, button labels, selected-work heading, about/community headings |
+| Projects → Projects page headings | Projects page heading and introduction |
+| Projects → Project cards | Titles, categories, descriptions, covers, technologies, order, status, GitHub/live/DOI links |
+| Gallery → Gallery page headings | Gallery heading and introduction |
+| Gallery → Photographs | Image, accessible alt text, caption, date, category, related project |
+| Contact page | Contact heading, introduction, labels and enquiry topics |
+
+Publish changes in Studio. The site caches API responses briefly (about 30 seconds); refresh the page after publishing.
+
+## Deployment and troubleshooting
+
+- A push to `main` rebuilds the static website and embedded Studio on the connected hosting platforms.
+- Sanity schema changes are included in the next website build; no starter import is needed for schema changes.
+- Publishing content in Studio does not require a GitHub push.
+- The two content endpoints, Vercel `/api/content` and Cloudflare Pages `/api/content`, query the same project and dataset.
+- If Studio sign-in fails, check the CORS origins above and confirm Allow credentials is enabled.
+- If website content does not appear, confirm the document is **Published** (not only a draft), then retry after the short cache interval.
+- Social preview crawlers may read the static Open Graph tags from the HTML rather than JavaScript-updated metadata; for a guaranteed share-card change, update the static metadata and deploy the site.

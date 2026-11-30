@@ -59,7 +59,7 @@ function render(){
  }
  if(id('gallery-items')){id('gallery-items').replaceChildren(...photos.map(x=>card(x,true)));id('gallery-empty').hidden=photos.length>0}
  for(const container of document.querySelectorAll('.social-links')){
-  container.replaceChildren(...(settings.socials||defaults).filter(x=>safe(x.url)).map(x=>{
+  container.replaceChildren(...((Array.isArray(settings.socials)&&settings.socials.length)?settings.socials:defaults).filter(x=>safe(x.url)).map(x=>{
    const a=link(x.label,x.url),icons={'github':'github','linkedin':'linkedin','google scholar':'scholar','orcid':'orcid','ieee':'ieee'},icon=icons[x.label.toLowerCase()];
    if(icon){a.replaceChildren(img('/assets/social/'+icon+'.svg',x.label));a.title=x.label}return a
   }));
@@ -69,7 +69,7 @@ function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeU
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
- if(id('intro')&&settings.homeTitle && settings.homeTitle!=='Hi, I’m Raazia.')id('intro').textContent=settings.homeTitle;
+ if(settings.shareTitle){document.title=settings.shareTitle;const og=document.querySelector('meta[property="og:title"]');if(og)og.content=settings.shareTitle;const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=settings.shareTitle}\n if(settings.shareDescription){const d=document.querySelector('meta[name="description"]');if(d)d.content=settings.shareDescription;const og=document.querySelector('meta[property="og:description"]');if(og)og.content=settings.shareDescription;const tw=document.querySelector('meta[name="twitter:description"]');if(tw)tw.content=settings.shareDescription}\n if(settings.shareImage){const url=safe(settings.shareImage);if(url){const og=document.querySelector('meta[property="og:image"]');if(og)og.content=url;const tw=document.querySelector('meta[name="twitter:image"]');if(tw)tw.content=url}}
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
  if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
@@ -99,7 +99,39 @@ function applyPages(pages) {
  const route=location.pathname.split('/')[1]||'home';
  const page=pages.find(p=>p._id==='page-'+route);
  if(!page)return;
- const targets={heading:'.inner-page h1',description:'.subtitle',sectionTitle:'#work-title',aboutTitle:'.about h2',communityTitle:'.community h2',emptyMessage:'#gallery-empty',emailLabel:'#gmail',footerHeading:'.footer-lead h2',footerLabel:'.footer-lead .eyebrow',heroLabel:'.intro .eyebrow',primaryLabel:'.intro .primary',secondaryLabel:'.intro .underlink'};
- for(const [field,selector] of Object.entries(targets)){const n=document.querySelector(selector);if(n&&page[field])n.textContent=page[field]}
- if(page.contactTopics?.length&&id('contact-form')){const select=id('contact-form').querySelector('select');select.replaceChildren(...page.contactTopics.map(t=>el('option','',t)))}
+ const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
+ const setHeading=(selector,value)=>{
+  const node=document.querySelector(selector);
+  if(!node||!value)return;
+  const label=String(value).replace(/\\.$/,'');
+  node.replaceChildren(document.createTextNode(label),el('span','', '.'));
+ };
+ setHeading('.inner-page h1',page.heading);
+ setText('.subtitle',page.description);
+ setHeading('#work-title',page.sectionTitle);
+ setHeading('.about h2',page.aboutTitle);
+ setHeading('.community h2',page.communityTitle);
+ setText('#gallery-empty',page.emptyMessage);
+ setText('#gmail',page.emailLabel);
+ setHeading('.footer-lead h2',page.footerHeading);
+ setText('.footer-lead .eyebrow',page.footerLabel);
+ setText('.intro .eyebrow',page.heroLabel);
+ setText('.intro .primary',page.primaryLabel);
+ setText('.intro .underlink',page.secondaryLabel);
+ setText('header nav a[href="/projects/"]',page.projectsLabel);
+ setText('header nav a[href="/gallery/"]',page.galleryLabel);
+ setText('header nav a[href="/#about"]',page.aboutLabel);
+ setText('.contact-short',page.contactLabel);
+ if(route==='home'&&(page.heroGreeting||page.heroName)){
+  const intro=id('intro');
+  if(intro){
+   const name=el('span');
+   name.append(document.createTextNode(page.heroName||'Raazia'),el('span','period','.'));
+   intro.replaceChildren(document.createTextNode(page.heroGreeting||'Hi, I’m'),document.createElement('br'),name);
+  }
+ }
+ if(page.contactTopics?.length&&id('contact-form')){
+  const select=id('contact-form').querySelector('select');
+  select.replaceChildren(...page.contactTopics.map(topic=>el('option','',topic)));
+ }
 }

@@ -1,12 +1,6 @@
-name: Import Sanity starter content
+name: Import missing Sanity starter content
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - studio-src/**
-      - scripts/sync-sanity.mjs
-      - .github/workflows/sanity-content.yml
 permissions:
   contents: read
 jobs:
@@ -17,15 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Import starter content and upload images
+      - name: Import missing starter documents and upload their images
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
         run: node scripts/sync-sanity.mjs
-
-      - name: Register Studio and deploy schema for Sanity Dashboard
-        working-directory: studio-src
-        env:
-          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
-        run: |
-          npm install sanity@latest --no-save --no-audit --no-fund
-          SANITY_STUDIO_BASEPATH=/ SANITY_HOSTED_DEPLOY=1 npx sanity deploy --url rir-portfolio-admin --yes --schema-required
