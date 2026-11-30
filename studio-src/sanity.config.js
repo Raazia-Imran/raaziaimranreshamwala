@@ -1,23 +1,5 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
-import {createElement as h, useState} from 'react'
-import {useClient} from 'sanity'
-import seed from './seed.json'
-
-function Starter(){
- const client=useClient({apiVersion:'2025-02-19'})
- const [message,setMessage]=useState('')
- async function importContent(){
-  try{
-   setMessage('Importing missing starter documents…')
-   const transaction=client.transaction()
-   for(const doc of seed) transaction.createIfNotExists(doc)
-   await transaction.commit()
-   setMessage('Ready. Existing documents and edits were preserved.')
-  }catch(error){setMessage(error.message)}
- }
- return h('section',{style:{padding:32}},h('h2',{},'Portfolio setup'),h('p',{},'Import only the original starter records that are missing. Existing published content is never overwritten.'),h('button',{onClick:importContent},'Import missing starter content'),h('p',{role:'status'},message))
-}
 
 const field=(name,type='string',title=name)=>({name,type,title})
 const array=(name,of,title=name)=>({name,type:'array',title,of})
@@ -89,6 +71,7 @@ const page=doc('portfolioPage','Page content',[
 ])
 
 const singleton=(S,title,type,id)=>S.listItem().title(title).child(S.document().schemaType(type).documentId(id))
+
 export default defineConfig({
  name:'portfolio',
  title:'RIR Portfolio',
@@ -108,6 +91,5 @@ export default defineConfig({
   ])),
   singleton(S,'Contact page','portfolioPage','page-contact')
  ])})],
- tools:prev=>[...prev,{name:'setup',title:'Starter content',component:Starter}],
  schema:{types:[project,gallery,settings,page]}
 })
