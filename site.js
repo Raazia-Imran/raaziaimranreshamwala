@@ -40,11 +40,11 @@ function show(item,isPhoto=false){
 function card(item,isPhoto=false){
  const b=el('button','feature');b.type='button';b.setAttribute('aria-haspopup','dialog');
  const art=el('span','art-card'),src=isPhoto?item.image:item.cover;
- if(safe(src))art.append(img(src,''));else{
+ if(safe(src))art.append(img(src,isPhoto?(item.altText||item.title):''));else{
  const tile=el('span','cover-type',item.title.split(/\s/).slice(0,3).map(w=>w[0]).join('').toUpperCase());
  tile.style.setProperty('--tile',['#c9b5e8','#f1b4c9','#e6eaa0','#b5d8d3'][(item.priority||0)%4]);art.append(tile)}
  art.append(el('span','art-label',item.category||'Gallery'));
- b.append(art,el('span','card-name',item.title),el('span','feature-type',item.type||item.caption));
+ const detail=isPhoto?[item.caption,item.date].filter(Boolean).join(' · '):(item.type||'');\n b.append(art,el('span','card-name',item.title),el('span','feature-type',detail));
  b.onclick=()=>show(item,isPhoto);return b;
 }
 function render(){
@@ -69,7 +69,7 @@ function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeU
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
- if(settings.shareTitle){document.title=settings.shareTitle;const og=document.querySelector('meta[property="og:title"]');if(og)og.content=settings.shareTitle;const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=settings.shareTitle}
+ const siteTitle=settings.shareTitle||settings.title;if(siteTitle){document.title=siteTitle;const og=document.querySelector('meta[property="og:title"]');if(og)og.content=siteTitle;const tw=document.querySelector('meta[name="twitter:title"]');if(tw)tw.content=siteTitle}
  if(settings.shareDescription){const d=document.querySelector('meta[name="description"]');if(d)d.content=settings.shareDescription;const og=document.querySelector('meta[property="og:description"]');if(og)og.content=settings.shareDescription;const tw=document.querySelector('meta[name="twitter:description"]');if(tw)tw.content=settings.shareDescription}
  if(settings.shareImage){const url=safe(settings.shareImage);if(url){const og=document.querySelector('meta[property="og:image"]');if(og)og.content=url;const tw=document.querySelector('meta[name="twitter:image"]');if(tw)tw.content=url}}
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
