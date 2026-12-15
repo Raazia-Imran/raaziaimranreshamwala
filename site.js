@@ -97,6 +97,7 @@ setupExperience();render();
 async function sync(){
  try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
+ if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
 }
 applySettings();
@@ -104,8 +105,8 @@ sync();
 
 function applyPages(pages) {
  const route=location.pathname.split('/')[1]||'home';
- const page=pages.find(p=>p._id==='page-'+route);
- if(!page)return;
+ const page=pages.find(p=>p._id==='page-'+route)||{};
+ const navigation=pages.find(p=>p._id==='page-home')||page;
  const setText=(selector,value)=>{const node=document.querySelector(selector);if(node&&value)node.textContent=value};
  const setHeading=(selector,value)=>{
   const node=document.querySelector(selector);
@@ -120,15 +121,16 @@ function applyPages(pages) {
  setHeading('.community h2',page.communityTitle);
  setText('#gallery-empty',page.emptyMessage);
  setText('#gmail',page.emailLabel);
- setHeading('.footer-lead h2',page.footerHeading);
- setText('.footer-lead .eyebrow',page.footerLabel);
+ setHeading('.footer-lead h2',navigation.footerHeading);
+ setText('.footer-lead .eyebrow',navigation.footerLabel);
  setText('.intro .eyebrow',page.heroLabel);
  setText('.intro .primary',page.primaryLabel);
 
- setText('header nav a[href="/projects/"]',page.projectsLabel);
- setText('header nav a[href="/gallery/"]',page.galleryLabel);
- setText('header nav a[href="/#about"]',page.aboutLabel);
- setText('.contact-short',page.contactLabel);
+ setText('header nav a[href="/projects/"]',navigation.projectsLabel);
+ setText('header nav a[href="/gallery/"]',navigation.galleryLabel);
+ setText('header nav a[href="/journey/"]',navigation.journeyLabel);
+ setText('header nav a[href="/#about"]',navigation.aboutLabel);
+ setText('.contact-short',navigation.contactLabel);
  if(route==='home'&&(page.heroGreeting||page.heroName)){
   const intro=id('intro');
   if(intro){

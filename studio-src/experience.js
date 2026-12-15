@@ -32,6 +32,12 @@ const ribbonItem={
 export const portfolioSections=[workCollection,stackGroup,ribbonItem]
 export const experience={
  name:'portfolioExperience',title:'Roles, CVs & highlights',type:'document',initialValue:defaults,
+ groups:[
+  {name:'roles',title:'Roles & CVs',default:true},
+  {name:'work',title:'Project highlights'},
+  {name:'stack',title:'Tech stack'},
+  {name:'intro',title:'Intro & ribbon'}
+ ],
  fields:[
   str('intro','Opening title'),{name:'motion',title:'Enable intro, curtains and interactive motion',type:'boolean'},
   str('roleLink','Homepage CV link'),str('roleHeading','Door heading'),str('roleLabel','Door introduction'),
@@ -45,5 +51,9 @@ export const experience={
   {name:'stackGroups',title:'Tech stack groups',type:'array',of:[{type:'stackGroup'}]},
   str('allLabel','All projects link'),{...str('timelineTitle','Legacy timeline heading'),hidden:true},
   {name:'milestones',type:'array',hidden:true,title:'Legacy timeline',of:[{type:'milestone'}]}
- ],preview:{prepare:()=>({title:'Roles, CVs & highlights'})}
+ ].map(field=>({...field,group:
+  ['collections','allLabel'].includes(field.name)?'work':
+  field.name.startsWith('stack')?'stack':
+  ['intro','motion','ribbonItems'].includes(field.name)?'intro':'roles'
+ })),preview:{prepare:()=>({title:'Roles, CVs & highlights'})}
 }

@@ -56,7 +56,7 @@ settings.groups=[
 ]
 
 const fieldsByPage={
- home:new Set(['heroGreeting','heroName','heroLabel','primaryLabel','secondaryLabel','sectionTitle','aboutTitle','communityTitle','footerHeading','footerLabel','galleryLabel','projectsLabel','aboutLabel','contactLabel']),
+ home:new Set(['heroGreeting','heroName','heroLabel','primaryLabel','sectionTitle','aboutTitle','communityTitle','footerHeading','footerLabel','galleryLabel','projectsLabel','journeyLabel','aboutLabel','contactLabel']),
  projects:new Set(['heading','description']),
  gallery:new Set(['heading','description','emptyMessage']),
  journey:new Set(['heading','description']),
@@ -79,6 +79,7 @@ const page=doc('portfolioPage','Page content',[
  field('footerHeading','string','Footer heading'),
  field('footerLabel','string','Footer eyebrow label'),
  field('galleryLabel','string','Gallery navigation label'),
+ field('journeyLabel','string','Journey navigation label'),
  field('projectsLabel','string','Projects navigation label'),
  field('aboutLabel','string','About navigation label'),
  field('contactLabel','string','Contact button label'),
