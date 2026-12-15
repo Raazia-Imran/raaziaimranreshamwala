@@ -45,7 +45,7 @@ const settings=doc('portfolioSettings','Global settings',[
  array('communityItems',[{type:'object',fields:[field('title','string','Activity title'),field('description','text','Description')]}],'Community and volunteering entries'),
  field('shareTitle','string','Browser/share title'),
  field('shareDescription','text','Browser/share description'),
- {...field('shareImage','image','Legacy social sharing image'),hidden:true}
+ {...field('shareImage','image','Social sharing banner (Open Graph / Twitter)'),description:'Upload the portrait-free 1200 × 630 banner used for link previews. The static site metadata is updated in index.html.'}
 ].map(definition=>({...definition,group:
  ['email','web3formsKey'].includes(definition.name)?'contact':definition.name.startsWith('share')?'sharing':'profile'
 })))
