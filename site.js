@@ -88,6 +88,60 @@ id('contact-form')?.addEventListener('submit',async e=>{
  if(!res.ok||!(await res.json()).success)throw Error();id('form-status').textContent='Your message was sent.';form.reset()}
  catch{id('form-status').textContent='Delivery failed. Please try again or use the Gmail link.'}finally{btn.disabled=false}
 });
+
+function setupTopicPicker(){
+ const select=id('topic-select'),picker=id('topic-picker'),trigger=id('topic-trigger'),menu=id('topic-options');
+ if(!select||!picker||!trigger||!menu)return;
+ const symbols=['⌘','▱','◈','☕'];
+ const options=[...select.options].map((option,index)=>{
+  const button=el('button','topic-option');button.type='button';button.setAttribute('role','option');button.dataset.value=option.value;
+  const bubble=el('span','topic-option-bubble',symbols[index]||'✳');bubble.setAttribute('aria-hidden','true');
+  const label=el('span','topic-option-label',option.textContent);
+  const check=el('span','topic-option-check','✓');check.setAttribute('aria-hidden','true');
+  button.append(bubble,label,check);
+  button.addEventListener('click',()=>choose(option.value));
+  button.addEventListener('keydown',e=>{
+   const current=options.indexOf(button);let next=null;
+   if(e.key==='ArrowDown')next=(current+1)%options.length;
+   else if(e.key==='ArrowUp')next=(current-1+options.length)%options.length;
+   else if(e.key==='Home')next=0;
+   else if(e.key==='End')next=options.length-1;
+   else if(e.key==='Escape'){e.preventDefault();close(true);return}
+   else if(e.key==='Tab'){close(false);return}
+   if(next!==null){e.preventDefault();options[next].focus()}
+  });
+  menu.append(button);return button;
+ });
+ function sync(){
+  const chosen=[...select.options].find(o=>o.value===select.value)||select.options[0];
+  trigger.querySelector('.topic-current').textContent=chosen.textContent;
+  options.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.value===select.value)));
+ }
+ function open(focus='selected'){
+  menu.hidden=false;picker.classList.add('is-open');trigger.setAttribute('aria-expanded','true');
+  const target=focus==='last'?options.at(-1):focus==='first'?options[0]:options.find(b=>b.dataset.value===select.value)||options[0];
+  target?.focus();
+ }
+ function close(returnFocus=false){
+  menu.hidden=true;picker.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');
+  if(returnFocus)trigger.focus();
+ }
+ function choose(value){
+  select.value=value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));
+  sync();close(true);
+ }
+ trigger.addEventListener('click',()=>menu.hidden?open():close());
+ trigger.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();open('first')}
+  else if(e.key==='ArrowUp'){e.preventDefault();open('last')}
+  else if(e.key==='Escape'&&!menu.hidden){e.preventDefault();close(true)}
+ });
+ document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target)&&!menu.hidden)close(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close(true)});
+ select.addEventListener('change',sync);sync();
+}
+setupTopicPicker();
+
 function compact(){document.querySelector('header').classList.toggle('compact',scrollY>55)}
 addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
