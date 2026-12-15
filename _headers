@@ -4,3 +4,5 @@
   X-Robots-Tag: noindex
 /api/*
   X-Robots-Tag: noindex
+/llm.md
+  Content-Type: text/markdown; charset=utf-8

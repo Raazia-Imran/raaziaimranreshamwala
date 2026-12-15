@@ -1,0 +1,23 @@
+# Raazia Imran Reshamwala
+
+> Portfolio of a software engineering student at NED University in Karachi, Pakistan. Her work spans full-stack web development, research infrastructure, and applied AI.
+
+## Portfolio
+
+- [Portfolio overview](https://raaziaimranreshamwala.pages.dev/): Software and research roles, selected work, and CVs.
+- [Portfolio summary in Markdown](https://raaziaimranreshamwala.pages.dev/llm.md): Overview, verified publication details, and project links.
+- [Project archive](https://raaziaimranreshamwala.pages.dev/projects/): Software, research, and delivered websites.
+- [Career journey](https://raaziaimranreshamwala.pages.dev/journey/): Education, programming competitions, research, and publications.
+- [Contact](https://raaziaimranreshamwala.pages.dev/contact/): Collaboration enquiries, public professional profiles, and business card.
+
+## Selected work
+
+- [AI and Ethics publication](https://doi.org/10.1007/s43681-026-01203-2): Co-authored review on security risks and productivity impacts of AI-generated code.
+- [NC4SCM](https://www.nc4scm.com/): Research centre website and content workflows.
+- [GCGC 2027](https://gcgc.nc4scm.com/): Conference portal.
+- [ReThread](https://rethread-pk.vercel.app/): Team-built marketplace for surplus textiles.
+
+## Optional
+
+- [Event gallery](https://raaziaimranreshamwala.pages.dev/gallery/): Captioned university and community event albums.
+- [GitHub](https://github.com/Raazia-Imran): Public repositories.

@@ -23,6 +23,7 @@ function safe(url) {
 function link(label,url) {const a=el('a','',label); a.href=safe(url);return a}
 function img(src,alt){const im=el('img');im.src=safe(src);im.alt=alt;im.loading='lazy';return im}
 function show(item,isPhoto=false){
+ dialog.classList.toggle('business-card-dialog',Boolean(item.businessCard));
  id('dialog-category').textContent=[item.category,item.type].filter(Boolean).join(' / ');
  id('dialog-title').textContent=item.title;
  id('dialog-copy').textContent=[item.description||item.caption,item.status].filter(Boolean).join(' ');
@@ -72,9 +73,6 @@ function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeU
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
- if(id('home')&&safe(settings.shareImage)){
-  for(const selector of ['meta[property="og:image"]','meta[name="twitter:image"]'])document.querySelector(selector).content=settings.shareImage;
- }
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
  if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
@@ -121,6 +119,7 @@ function applyPages(pages) {
  setHeading('.community h2',page.communityTitle);
  setText('#gallery-empty',page.emptyMessage);
  setText('#gmail',page.emailLabel);
+ if(route==='contact'&&page.businessCard)applyBusinessCard(page.businessCard,setHeading,setText);
  setHeading('.footer-lead h2',navigation.footerHeading);
  setText('.footer-lead .eyebrow',navigation.footerLabel);
  setText('.intro .eyebrow',page.heroLabel);
@@ -440,4 +439,38 @@ function renderGallery(){
  }));
  id('gallery-items').replaceChildren(...photos.map(photo=>card(photo,true)));
  id('gallery-empty').hidden=photos.length>0||albums.length>0;
+}
+
+function applyBusinessCard(card,setHeading,setText){
+ setHeading('#business-card-heading',card.heading);
+ setText('#business-card-description',card.description);
+ for(const side of ['front','back']){
+  const source=safe(card[side]);
+  if(!source)continue;
+  const preview=document.querySelector('.business-card-preview[data-side="'+side+'"]');
+  preview.href=source;
+  preview.querySelector('img').src=source;
+ }
+ const pdf=safe(card.pdf);
+ if(pdf){
+  const url=new URL(pdf);
+  if(url.hostname==='cdn.sanity.io')url.searchParams.set('dl','Raazia-Imran-Reshamwala-Business-Card.pdf');
+  id('business-card-download').href=url.href;
+ }
+}
+
+for(const preview of document.querySelectorAll('.business-card-preview')){
+ preview.setAttribute('aria-haspopup','dialog');
+ preview.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  const front=preview.dataset.side==='front';
+  show({
+   title:front?'Business card front':'Business card back',
+   image:preview.href,
+   altText:preview.querySelector('img').alt,
+   businessCard:true,
+   links:[{label:'Download card (PDF)',url:id('business-card-download').href}]
+  },true);
+ });
 }

@@ -45,7 +45,7 @@ const settings=doc('portfolioSettings','Global settings',[
  array('communityItems',[{type:'object',fields:[field('title','string','Activity title'),field('description','text','Description')]}],'Community and volunteering entries'),
  field('shareTitle','string','Browser/share title'),
  field('shareDescription','text','Browser/share description'),
- field('shareImage','image','Social sharing image')
+ {...field('shareImage','image','Legacy social sharing image'),hidden:true}
 ].map(definition=>({...definition,group:
  ['email','web3formsKey'].includes(definition.name)?'contact':definition.name.startsWith('share')?'sharing':'profile'
 })))
@@ -60,7 +60,7 @@ const fieldsByPage={
  projects:new Set(['heading','description']),
  gallery:new Set(['heading','description','emptyMessage']),
  journey:new Set(['heading','description']),
- contact:new Set(['heading','description','emailLabel','contactTopics'])
+ contact:new Set(['heading','description','emailLabel','contactTopics','businessCard'])
 }
 const page=doc('portfolioPage','Page content',[
  field('title','string','Page name'),
@@ -83,7 +83,14 @@ const page=doc('portfolioPage','Page content',[
  field('projectsLabel','string','Projects navigation label'),
  field('aboutLabel','string','About navigation label'),
  field('contactLabel','string','Contact button label'),
- strings('contactTopics')
+ strings('contactTopics'),
+ {name:'businessCard',title:'Business card',type:'object',description:'Optional overrides for the card shown on the Contact page.',fields:[
+  field('heading','string','Section heading'),
+  field('description','text','Short introduction'),
+  {name:'front',title:'Front preview',type:'image'},
+  {name:'back',title:'Back preview',type:'image'},
+  {name:'pdf',title:'Downloadable card',type:'file',options:{accept:'application/pdf'}}
+ ]}
 ].map(definition=>({
  ...definition,
  hidden:({document})=>{
