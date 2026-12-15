@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+ <linearGradient id="lav" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2e4f4"/><stop offset="1" stop-color="#ead8f0"/></linearGradient>
+ <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdfa"/><stop offset="1" stop-color="#fff9f3"/></linearGradient>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#dfc9e7" stroke-width="1.4"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#ivory)"/>
+<circle cx="-15" cy="-18" r="235" fill="url(#lav)" opacity=".9"/>
+<path d="M1200 390C1085 380 1052 515 950 630h250z" fill="url(#lav)" opacity=".9"/>
+<path d="M0 492h205v138H0z" fill="url(#grid)" opacity=".65"/><path d="M900 0h300v120H900z" fill="url(#grid)" opacity=".6"/>
+<g stroke="#a982bd" stroke-width="2.5" fill="none"><path d="M132 240v-36q0-35 35-35h54"/><circle cx="222" cy="169" r="8" fill="#e4e8c2"/><path d="M132 425v34q0 37 38 37h40q25 0 38 20"/><circle cx="250" cy="516" r="7" fill="#e9d9f0"/><rect x="42" y="242" width="220" height="172" rx="23" fill="#fffdfb" stroke-width="2.7"/><path d="M43 278h218" stroke="#eadcf0"/></g>
+<g fill="#f0e5f3"><circle cx="65" cy="260" r="4"/><circle cx="82" cy="260" r="4"/><circle cx="99" cy="260" r="4"/></g>
+<g stroke="#c9a8d7" stroke-width="7" stroke-linecap="round" fill="none"><path d="M112 309l-10 10 10 10M143 309l10 10-10 10M168 314h54M102 351h115M102 379h88"/></g><g fill="#d9c4e4"><circle cx="94" cy="351" r="5"/><circle cx="94" cy="379" r="5"/></g>
+<g stroke="#9871b1" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M1010 145v-32m54 32v-32m-54 224v34m54-34v34M950 182h-34m34 58h-34m182-58h34m-34 58h34"/><rect x="950" y="145" width="182" height="182" rx="26" fill="#fffdfb"/><circle cx="1010" cy="113" r="7" fill="#d9c3e5"/><circle cx="1064" cy="113" r="7" fill="#d9c3e5"/><circle cx="916" cy="182" r="7" fill="#d9c3e5"/><circle cx="916" cy="240" r="7" fill="#d9c3e5"/><circle cx="1166" cy="182" r="7" fill="#d9c3e5"/><circle cx="1166" cy="240" r="7" fill="#d9c3e5"/><circle cx="1010" cy="361" r="7" fill="#d9c3e5"/><circle cx="1064" cy="361" r="7" fill="#d9c3e5"/></g>
+<g fill="#eadcf1" stroke="#b994cd" stroke-width="3"><path d="M1041 177c-21-14-43 5-38 26-18 10-15 36 1 43-4 23 19 36 37 24z"/><path d="M1041 177c21-14 43 5 38 26 18 10 15 36-1 43 4 23-19 36-37 24z"/><path d="M1041 177v93" fill="none"/><circle cx="1022" cy="205" r="4"/><circle cx="1059" cy="205" r="4"/><circle cx="1018" cy="238" r="4"/><circle cx="1064" cy="238" r="4"/></g>
+<text x="600" y="178" text-anchor="middle" fill="#2d2431" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="800" letter-spacing="-3">Raazia Imran</text>
+<text x="600" y="269" text-anchor="middle" fill="#2d2431" font-family="Arial, Helvetica, sans-serif" font-size="83" font-weight="800" letter-spacing="-3">Reshamwala</text>
+<path d="M285 307H915" stroke="#d9c1e3" stroke-width="4" stroke-linecap="round"/>
+<text x="600" y="385" text-anchor="middle" fill="#302635" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700">Software Engineering Student</text>
+<text x="600" y="438" text-anchor="middle" fill="#68646a" font-family="Arial, Helvetica, sans-serif" font-size="31">Full-stack development  ·  Applied AI</text>
+<rect x="305" y="483" width="590" height="70" rx="35" fill="url(#lav)"/>
+<text x="600" y="529" text-anchor="middle" fill="#503366" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">Projects  ·  Research  ·  Publications</text>
+<circle cx="883" cy="421" r="7" fill="#e1e7b9" stroke="#9b80b1" stroke-width="2"/>
+</svg>
