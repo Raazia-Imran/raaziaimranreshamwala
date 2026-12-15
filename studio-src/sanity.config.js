@@ -1,4 +1,4 @@
-import {experience,careerPath,milestone} from './experience.js'
+import {experience,careerPath,milestone,portfolioSections} from './experience.js'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
@@ -92,5 +92,5 @@ export default defineConfig({
   ])),
   singleton(S,'Contact page','portfolioPage','page-contact')
  ])})],
- schema:{types:[project,gallery,settings,page,experience,careerPath,milestone]}
+ schema:{types:[project,gallery,settings,page,experience,careerPath,milestone,...portfolioSections]}
 })

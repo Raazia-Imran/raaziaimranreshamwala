@@ -1,3 +1,43 @@
 import {readFileSync, writeFileSync} from 'node:fs'
-const defaults=JSON.parse(readFileSync('studio-src/experience.json'))
-writeFileSync('public/assets/defaults.js','const experienceDefaults='+JSON.stringify(defaults)+';')
+
+const experience = JSON.parse(readFileSync('studio-src/experience.json', 'utf8'))
+const projects = JSON.parse(readFileSync('studio-src/seed.json', 'utf8')).filter(project => project._type === 'portfolioProject')
+const byId = new Map(projects.map(project => [project._id, project]))
+const origin = 'https://raaziaimranreshamwala.pages.dev'
+const escape = (value = '') => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
+const projectURL = project => '/projects/?project=' + encodeURIComponent(project.title)
+
+writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\n')
+
+const highlights = experience.collections.map(({_key, title, projects: references}) =>
+  '<section class="collection" id="work-' + escape(_key) + '"><h3>' + escape(title) + '</h3><div class="collection-cards">' +
+  references.map(reference => {
+    const project = byId.get(reference._ref)
+    if (!project) throw new Error('Unknown featured project ' + reference._ref)
+    const initials = project.title.split(/\s/).slice(0, 3).map(word => word[0]).join('').toUpperCase()
+    return '<a class="feature" href="' + projectURL(project) + '"><span class="art-card">' +
+      (project.cover ? '<img src="' + escape(project.cover) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
+      '</span><span class="card-name">' + escape(project.title) + '</span><span class="feature-type">' + escape(project.type) + '</span></a>'
+  }).join('') + '</div></section>'
+).join('\n')
+const archive = '<div class="static-projects">' + projects.map(project =>
+  '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
+  (project.doi || project.live || project.github ? '<a class="underlink" href="' + escape(project.doi || project.live || project.github) +
+  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</article>'
+).join('') + '</div>'
+
+function writePage(path, marker, render) {
+  let html = readFileSync(path, 'utf8')
+  if (marker) html = html.replace(marker, render)
+  if (path === 'index.html' && process.env.GOOGLE_SITE_VERIFICATION) {
+    const token = process.env.GOOGLE_SITE_VERIFICATION
+    if (!/^[\w-]+$/.test(token)) throw new Error('Expected only the Google verification token')
+    html = html.replace('</head>', '  <meta name="google-site-verification" content="' + token + '">\n</head>')
+  }
+  writeFileSync('public/' + path, html)
+}
+writePage('index.html', '<!-- HOME_PROJECTS -->', highlights)
+writePage('projects/index.html', '<!-- ALL_PROJECTS -->', archive)
+writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  ['/', '/projects/', '/contact/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
+writeFileSync('public/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n')

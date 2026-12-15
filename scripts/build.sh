@@ -9,4 +9,4 @@ npm run build -- dist --yes
 cp -r dist ../public/studio
 test -s ../public/studio/index.html
 cd ..
-cp _redirects public/_redirects
+cp _redirects _headers public/

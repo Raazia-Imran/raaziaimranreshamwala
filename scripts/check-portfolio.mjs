@@ -6,8 +6,8 @@ const experience=JSON.parse(readFileSync('studio-src/experience.json'))
 const projects=docs.filter(d=>d._type==='portfolioProject')
 const browser=await chromium.launch({channel:'chrome'})
 try{
- for(const width of [1280,390,320,768]){
-  const p=await browser.newPage({viewport:{width,height:850},reducedMotion:width===1280?'no-preference':'reduce'})
+ for(const width of [320,390,620,768,1024,1280,1920]){
+  const p=await browser.newPage({viewport:{width,height:850},reducedMotion:width>=1280?'no-preference':'reduce'})
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(7000)
@@ -15,9 +15,18 @@ try{
   await p.goto('http://localhost:8000/')
   await p.waitForSelector('#features button')
   await p.waitForSelector('#silk',{state:'detached'})
-  assert.equal(await p.locator('#features button').count(),experience.featured.length)
+  assert.equal(await p.locator('#features button').count(),experience.collections.reduce((n,g)=>n+g.projects.length,0))
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px overflow')
+  const portrait=await p.locator('.portrait-stage img').getAttribute('src')
   await p.locator('#role-switch button').last().click()
+  assert.equal(await p.locator('.portrait-stage img').getAttribute('src'),portrait)
+  assert.equal(await p.locator('a[download]').count(),2)
+  await p.getByRole('button',{name:'React',exact:true}).click()
+  assert.equal(await p.locator('#stack-cards .feature').count(),projects.filter(x=>x.technologies?.includes('React')).length)
+  await p.getByRole('button',{name:'Research & AI',exact:true}).click()
+  assert.ok(await p.locator('#stack-cards .feature').count()>1)
+  await p.locator('#clear-stack').click()
+  assert.equal(await p.locator('#stack-results').isVisible(),false)
   assert.ok(await p.locator('.lab').count())
   for(const button of await p.locator('.door').all()){
    await button.click()
@@ -39,6 +48,8 @@ try{
   await p.locator('#features button').first().click()
   assert.ok(await p.locator('dialog').isVisible())
   assert.deepEqual(errors,[])
+  const sitemap=await p.request.get('http://localhost:8000/sitemap.xml')
+  assert.ok((await sitemap.text()).includes('https://raaziaimranreshamwala.pages.dev/projects/'))
   console.log('Passed at '+width+'px')
   await p.close()
  }

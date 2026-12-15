@@ -11,6 +11,25 @@ export const careerPath={
   pdf('cv','Primary CV')
  ]}
 export const milestone={name:'milestone',title:'Milestone',type:'object',fields:[str('year','Year'),str('title','Title'),{name:'text',type:'text',title:'Description',rows:2}]}
+const projectReferences={
+ name:'projects',title:'Projects in display order',type:'array',
+ of:[{type:'reference',to:[{type:'portfolioProject'}]}],
+ validation:rule=>rule.unique().min(1).required()
+}
+const workCollection={
+ name:'workCollection',type:'object',fields:[str('title','Heading'),projectReferences],
+ preview:{select:{title:'title'}}
+}
+const stackGroup={
+ name:'stackGroup',type:'object',fields:[
+  str('title','Heading'),
+  {name:'technologies',type:'array',title:'Technology names (match the project tags)',of:[{type:'string'}],validation:rule=>rule.unique().min(1).required()}
+ ]
+}
+const ribbonItem={
+ name:'ribbonItem',type:'object',fields:[str('label','Label'),str('href','Link (relative path or anchor)')]
+}
+export const portfolioSections=[workCollection,stackGroup,ribbonItem]
 export const experience={
  name:'portfolioExperience',title:'Roles, CVs & highlights',type:'document',initialValue:defaults,
  fields:[
@@ -19,11 +38,11 @@ export const experience={
   str('openLabel','Open button'),str('closeLabel','Close button'),
   {name:'engineering',title:'Engineering',type:'careerPath'},
   {name:'research',title:'Research',type:'careerPath'},
-  {name:'portrait',type:'image',title:'Research portrait'},
   str('preview','Preview link'),str('download','Download link'),
-  {name:'showAlternate',type:'boolean',title:'Show additional research CV'},
-  str('alternate','Additional CV link'),pdf('mitacs','Additional research CV'),
-  {name:'featured',title:'Homepage highlights in display order',type:'array',of:[{type:'reference',to:[{type:'portfolioProject'}]}],validation:r=>r.unique().min(1).max(10).required()},
+  {name:'collections',title:'Highlighted project groups',type:'array',of:[{type:'workCollection'}],validation:rule=>rule.unique().min(1).required()},
+  {name:'ribbonItems',title:'Scrolling specialties',type:'array',of:[{type:'ribbonItem'}]},
+  str('stackHeading','Tech stack heading'),
+  {name:'stackGroups',title:'Tech stack groups',type:'array',of:[{type:'stackGroup'}]},
   str('allLabel','All projects link'),str('timelineTitle','Timeline heading'),
   {name:'milestones',type:'array',title:'Timeline in display order',of:[{type:'milestone'}]}
  ],preview:{prepare:()=>({title:'Roles, CVs & highlights'})}

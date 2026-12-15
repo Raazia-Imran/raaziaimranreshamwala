@@ -1,0 +1,6 @@
+/studio
+  X-Robots-Tag: noindex
+/studio/*
+  X-Robots-Tag: noindex
+/api/*
+  X-Robots-Tag: noindex

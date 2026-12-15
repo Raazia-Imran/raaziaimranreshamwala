@@ -8,37 +8,231 @@
   "closeLabel": "Close door",
   "download": "Download CV",
   "preview": "Preview",
-  "alternate": "Mitacs research CV",
-  "showAlternate": true,
   "engineering": {
-    "_type":"careerPath",
-    "title":"Software Engineer",
-    "summary":"I build web apps and the tools people use to keep them running, from a textile marketplace to research websites at NED.",
-    "skills":["Next.js","React","Node.js","Sanity","Supabase","REST APIs"],
-    "cta":"Explore software",
-    "category":"Software",
-    "details":"Full-stack development"
+    "_type": "careerPath",
+    "title": "Software Engineer",
+    "summary": "I build full-stack marketplaces, Supabase-backed learning tools, and Sanity-powered websites for clients and research teams.",
+    "skills": [
+      "Next.js",
+      "React",
+      "Node.js",
+      "Sanity",
+      "Supabase",
+      "REST APIs"
+    ],
+    "cta": "Explore software",
+    "category": "Software",
+    "details": "Full-stack development"
   },
   "research": {
-    "_type":"careerPath",
-    "title":"Researcher",
-    "summary":"I study how AI tools affect developers, where dental X-ray models miss findings, and which GPUs suit different workloads.",
-    "skills":["Python","Data analysis","MLPerf","Computer vision","LLM evaluation","RAG"],
-    "cta":"Explore research",
-    "category":"Research",
-    "details":"Applied AI & computing"
+    "_type": "careerPath",
+    "title": "Researcher",
+    "summary": "My applied AI research covers the security and productivity of AI-assisted coding, dental X-ray detection for ICONICS, and GPU workload analysis using MLPerf data.",
+    "skills": [
+      "Python",
+      "Data analysis",
+      "MLPerf",
+      "Computer vision",
+      "LLM evaluation",
+      "RAG"
+    ],
+    "cta": "Explore research",
+    "category": "Research",
+    "details": "Applied AI & computing"
   },
-  "featured":[
-    {"_key":"market","_type":"reference","_ref":"project-rethread"},
-    {"_key":"ethics","_type":"reference","_ref":"project-ai-generated-code"},
-    {"_key":"industrial","_type":"reference","_ref":"project-hosh-integrity"},
-    {"_key":"cooling","_type":"reference","_ref":"project-wisp-dc"}
+  "allLabel": "All projects",
+  "timelineTitle": "Along the way",
+  "milestones": [
+    {
+      "_key": "paper",
+      "_type": "milestone",
+      "year": "2026",
+      "title": "Dental object detection",
+      "text": "Our study of panoramic dental X-rays was accepted at ICONICS 2026."
+    },
+    {
+      "_key": "icpc",
+      "_type": "milestone",
+      "year": "2025",
+      "title": "ICPC regional qualifiers",
+      "text": "My team placed among the national top 104 teams."
+    },
+    {
+      "_key": "ned",
+      "_type": "milestone",
+      "year": "2024",
+      "title": "NED University",
+      "text": "I began my software engineering degree in Karachi."
+    }
   ],
-  "allLabel":"All projects",
-  "timelineTitle":"Along the way",
-  "milestones":[
-    {"_key":"paper","_type":"milestone","year":"2026","title":"Dental object detection","text":"Our study of panoramic dental X-rays was accepted at ICONICS 2026."},
-    {"_key":"icpc","_type":"milestone","year":"2025","title":"ICPC regional qualifiers","text":"My team placed among the national top 104 teams."},
-    {"_key":"ned","_type":"milestone","year":"2024","title":"NED University","text":"I began my software engineering degree in Karachi."}
+  "collections": [
+    {
+      "_key": "research",
+      "_type": "workCollection",
+      "title": "Research",
+      "projects": [
+        {
+          "_key": "dental-object-detection",
+          "_type": "reference",
+          "_ref": "project-dental-object-detection"
+        },
+        {
+          "_key": "wisp-dc",
+          "_type": "reference",
+          "_ref": "project-wisp-dc"
+        },
+        {
+          "_key": "ai-generated-code",
+          "_type": "reference",
+          "_ref": "project-ai-generated-code"
+        }
+      ]
+    },
+    {
+      "_key": "development",
+      "_type": "workCollection",
+      "title": "Software development",
+      "projects": [
+        {
+          "_key": "rethread",
+          "_type": "reference",
+          "_ref": "project-rethread"
+        },
+        {
+          "_key": "samajh",
+          "_type": "reference",
+          "_ref": "project-samajh"
+        },
+        {
+          "_key": "obe-tracex",
+          "_type": "reference",
+          "_ref": "project-obe-tracex"
+        }
+      ]
+    },
+    {
+      "_key": "delivered",
+      "_type": "workCollection",
+      "title": "Delivered websites",
+      "projects": [
+        {
+          "_key": "hosh-integrity",
+          "_type": "reference",
+          "_ref": "project-hosh-integrity"
+        },
+        {
+          "_key": "imran-autos",
+          "_type": "reference",
+          "_ref": "project-imran-autos"
+        },
+        {
+          "_key": "national-center-for-sustainable-construction-materials",
+          "_type": "reference",
+          "_ref": "project-national-center-for-sustainable-construction-materials"
+        },
+        {
+          "_key": "gcgc-2027",
+          "_type": "reference",
+          "_ref": "project-gcgc-2027"
+        },
+        {
+          "_key": "multiscale-modelling-and-simulation-lab",
+          "_type": "reference",
+          "_ref": "project-multiscale-modelling-and-simulation-lab"
+        }
+      ]
+    }
+  ],
+  "ribbonItems": [
+    {
+      "_key": "fullstack",
+      "_type": "ribbonItem",
+      "label": "Full-stack development",
+      "href": "#work-development"
+    },
+    {
+      "_key": "cms",
+      "_type": "ribbonItem",
+      "label": "Headless CMS",
+      "href": "#tech-stack"
+    },
+    {
+      "_key": "vision",
+      "_type": "ribbonItem",
+      "label": "Computer vision",
+      "href": "#work-research"
+    },
+    {
+      "_key": "gpu",
+      "_type": "ribbonItem",
+      "label": "GPU benchmarking",
+      "href": "#work-research"
+    },
+    {
+      "_key": "web",
+      "_type": "ribbonItem",
+      "label": "Client websites",
+      "href": "#work-delivered"
+    }
+  ],
+  "stackHeading": "Tech stack",
+  "stackGroups": [
+    {
+      "_key": "web",
+      "_type": "stackGroup",
+      "title": "Web & mobile",
+      "technologies": [
+        "React",
+        "Next.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "Vite",
+        "React Native",
+        "Expo"
+      ]
+    },
+    {
+      "_key": "backend",
+      "_type": "stackGroup",
+      "title": "Backend & data",
+      "technologies": [
+        "Express",
+        "Django",
+        "FastAPI",
+        "Supabase",
+        "Sanity",
+        "PostgreSQL",
+        "Prisma",
+        "n8n"
+      ]
+    },
+    {
+      "_key": "research",
+      "_type": "stackGroup",
+      "title": "Research & AI",
+      "technologies": [
+        "Python",
+        "Computer vision",
+        "MLPerf",
+        "Gemini",
+        "OCR",
+        "Streamlit",
+        "Matplotlib"
+      ]
+    },
+    {
+      "_key": "games",
+      "_type": "stackGroup",
+      "title": "Games & systems",
+      "technologies": [
+        "Unity",
+        "C#",
+        "C++",
+        "Pygame",
+        "Operating systems"
+      ]
+    }
   ]
 }
