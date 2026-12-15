@@ -8,7 +8,13 @@
     "category": "Education",
     "summary": "I began my B.E. in Software Engineering in Karachi.",
     "description": "I joined NED University of Engineering & Technology in August 2024. The degree gave me the foundation to work on software projects, compete in programming contests, and contribute to applied research.",
-    "links": [{"_key":"ned","label":"NED University","url":"https://www.neduet.edu.pk/"}]
+    "links": [
+      {
+        "_key": "ned",
+        "label": "NED University",
+        "url": "https://www.neduet.edu.pk/"
+      }
+    ]
   },
   {
     "_id": "journey-icpc",
@@ -19,7 +25,30 @@
     "category": "Competition",
     "summary": "My team placed among Pakistan’s top 104 teams.",
     "description": "I competed with my team in the 2025 ICPC regional qualifiers. We practiced solving algorithmic problems together and dividing the work under time pressure.",
-    "links": [{"_key":"icpc","label":"About ICPC","url":"https://icpc.global/"}]
+    "links": [
+      {
+        "_key": "icpc",
+        "label": "About ICPC",
+        "url": "https://icpc.global/"
+      }
+    ]
+  },
+  {
+    "_type": "journeyMilestone",
+    "_id": "journey-codesphere",
+    "year": 2025,
+    "order": 20,
+    "title": "Received the Star Volunteer Shield",
+    "category": "NED Software Community",
+    "summary": "NED Software Community recognized my contribution to CodeSphere 2.0.",
+    "description": "I contributed to graphics and promotion for CodeSphere 2.0 and volunteered during the student tech event. The community presented me with the Star Volunteer Shield for that work.",
+    "links": [
+      {
+        "_key": "gallery",
+        "label": "See the CodeSphere 2.0 photographs",
+        "url": "/gallery/#album-codesphere-2"
+      }
+    ]
   },
   {
     "_id": "journey-nc4scm",
@@ -31,8 +60,16 @@
     "summary": "I built the centre’s research website and the GCGC 2027 conference portal.",
     "description": "I joined the National Center for Sustainable Construction Materials in June 2026 as a research assistant focused on digital infrastructure. I designed and deployed its research website and worked on the GCGC 2027 conference portal. I maintain both platforms and use Sanity so the teams can update institutional and conference content.",
     "links": [
-      {"_key":"nc4scm","label":"NC4SCM website","url":"https://www.nc4scm.com/"},
-      {"_key":"gcgc","label":"GCGC 2027 conference","url":"https://gcgc.nc4scm.com/"}
+      {
+        "_key": "nc4scm",
+        "label": "NC4SCM website",
+        "url": "https://www.nc4scm.com/"
+      },
+      {
+        "_key": "gcgc",
+        "label": "GCGC 2027 conference",
+        "url": "https://gcgc.nc4scm.com/"
+      }
     ]
   },
   {
@@ -44,7 +81,13 @@
     "category": "Springer Nature publication",
     "summary": "I co-authored a review of AI-generated code security and developer productivity.",
     "description": "A comprehensive analysis of security risks and productivity impacts of AI-generated code was published in Springer Nature’s AI and Ethics journal in June 2026. I contributed to reviewing and editing the manuscript. The paper examines evidence about the effects of AI-assisted programming on software security and developer productivity.",
-    "links": [{"_key":"doi","label":"Read the Springer Nature paper","url":"https://doi.org/10.1007/s43681-026-01203-2"}]
+    "links": [
+      {
+        "_key": "doi",
+        "label": "Read the Springer Nature paper",
+        "url": "https://doi.org/10.1007/s43681-026-01203-2"
+      }
+    ]
   },
   {
     "_id": "journey-wisp-dc",
@@ -55,7 +98,13 @@
     "category": "Undergraduate research",
     "summary": "I joined an HEC-funded project on energy-efficient data centre cooling.",
     "description": "I joined the research team at NED in July 2026. My work on WISP-DC uses public MLPerf benchmark records to examine workload-specific GPU requirements, configuration feasibility, and reproducibility.",
-    "links": [{"_key":"wisp","label":"View WISP-DC in my portfolio","url":"/projects/?project=WISP-DC"}]
+    "links": [
+      {
+        "_key": "wisp",
+        "label": "View WISP-DC in my portfolio",
+        "url": "/projects/?project=WISP-DC"
+      }
+    ]
   },
   {
     "_id": "journey-iconics",
@@ -66,6 +115,12 @@
     "category": "Conference paper · Presenting author",
     "summary": "I’m the presenting author on our dental X-ray detection paper.",
     "description": "Our study, Class-Wise Performance Analysis of Dental Object Detection on Panoramic Radiographs: Radiographic Contrast and Spatial Scale, was accepted for presentation at ICONICS 2026. As presenting author, I will share our analysis of how detection performance varies by finding, radiographic contrast, and object size. Proceedings publication is pending.",
-    "links": [{"_key":"paper","label":"View the paper’s portfolio entry","url":"/projects/?project=Dental%20object%20detection"}]
+    "links": [
+      {
+        "_key": "paper",
+        "label": "View the paper’s portfolio entry",
+        "url": "/projects/?project=Dental%20object%20detection"
+      }
+    ]
   }
 ]

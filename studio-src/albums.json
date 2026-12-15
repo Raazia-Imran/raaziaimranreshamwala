@@ -1,0 +1,207 @@
+[
+  {
+    "_id": "album-fydp-expo",
+    "_type": "galleryAlbum",
+    "title": "FYDP Expo 2026",
+    "description": "The Final Year Design Project Expo at NED brought students and guests together around final-year work. I spent part of the program at the lectern. These photos follow the event from the auditorium and stage to the certificate presentations and group photos afterward.",
+    "date": "2026-05-07",
+    "photos": [
+      {
+        "_key": "photo-1-9",
+        "filename": "fydp-expo-1-9.webp",
+        "caption": "At the lectern during the expo program.",
+        "altText": "Raazia speaking at the wooden lectern with the expo slides behind her"
+      },
+      {
+        "_key": "photo-1-44",
+        "filename": "fydp-expo-1-44.webp",
+        "caption": "A view from the front of the auditorium during the program.",
+        "altText": "Rows of students and guests seated in the NED auditorium"
+      },
+      {
+        "_key": "photo-1-53",
+        "filename": "fydp-expo-1-53.webp",
+        "caption": "Sharing the lectern during the expo.",
+        "altText": "Raazia and a colleague at the podium beneath the projection screen"
+      },
+      {
+        "_key": "photo-1-20",
+        "filename": "fydp-expo-1-20.webp",
+        "caption": "Certificate presentation on stage.",
+        "altText": "Participants standing on the stage holding certificates"
+      },
+      {
+        "_key": "photo-1-51",
+        "filename": "fydp-expo-1-51.webp",
+        "caption": "A group photo by the expo backdrop.",
+        "altText": "Raazia and other attendees standing in front of the red-and-white event backdrop"
+      },
+      {
+        "_key": "photo-1-55",
+        "filename": "fydp-expo-1-55.webp",
+        "caption": "A team photo after the program.",
+        "altText": "Expo participants gathered onstage with a row seated in front"
+      }
+    ]
+  },
+  {
+    "_id": "album-codesphere-2",
+    "_type": "galleryAlbum",
+    "title": "CodeSphere 2.0",
+    "description": "For the NED Software Community’s CodeSphere 2.0, I worked on graphics and promotion and supported the event as a volunteer. The album brings together the computer-lab sessions, the auditorium program, and the Star Volunteer Shield I received in recognition of that work.",
+    "date": "2025-11-13",
+    "photos": [
+      {
+        "_key": "photo-0-147",
+        "filename": "codesphere-2-0-147.webp",
+        "caption": "At the computer lab during CodeSphere 2.0.",
+        "altText": "Raazia in a pink hijab in the computer lab in front of a CodeSphere projection"
+      },
+      {
+        "_key": "photo-0-17",
+        "filename": "codesphere-2-0-17.webp",
+        "caption": "The event graphics on a lab screen.",
+        "altText": "CodeSphere 2.0 artwork displayed on a computer monitor"
+      },
+      {
+        "_key": "photo-0-30",
+        "filename": "codesphere-2-0-30.webp",
+        "caption": "A CodeSphere session in progress.",
+        "altText": "Participants at computers watching a CodeSphere 2.0 presentation"
+      },
+      {
+        "_key": "photo-0-34",
+        "filename": "codesphere-2-0-34.webp",
+        "caption": "A moment by the CodeSphere event banner.",
+        "altText": "Two attendees beside a CodeSphere 2.0 banner"
+      },
+      {
+        "_key": "photo-0-109",
+        "filename": "codesphere-2-0-109.webp",
+        "caption": "At the lectern for the auditorium program.",
+        "altText": "Raazia at the auditorium podium beside a row of balloons"
+      },
+      {
+        "_key": "photo-0-114",
+        "filename": "codesphere-2-0-114.webp",
+        "caption": "The auditorium audience seen from the stage.",
+        "altText": "A wide view of attendees at the CodeSphere auditorium program"
+      },
+      {
+        "_key": "photo-0-131",
+        "filename": "codesphere-2-0-131.webp",
+        "caption": "With the volunteer recognition after the program.",
+        "altText": "Raazia in a lavender hijab holding her award on stage"
+      },
+      {
+        "_key": "photo-0-138",
+        "filename": "codesphere-2-0-138.webp",
+        "caption": "The Star Volunteer Shield recognition.",
+        "altText": "CodeSphere 2.0 recognition graphic for Raazia Imran Reshamwala"
+      },
+      {
+        "_key": "photo-0-156",
+        "filename": "codesphere-2-0-156.webp",
+        "caption": "A wide view of the computers and workstations.",
+        "altText": "Participants at blue workstations in the computer lab"
+      }
+    ]
+  },
+  {
+    "_id": "album-codesphere-3",
+    "_type": "galleryAlbum",
+    "title": "CodeSphere 3.0",
+    "description": "Photos from the NED Software Community’s CodeSphere 3.0 show two sides of the event. The first images are from conversations around demonstrations and project materials. The stage photographs capture the recognition segment and a group portrait with the community.",
+    "date": "2026-11-12",
+    "photos": [
+      {
+        "_key": "photo-0-24",
+        "filename": "codesphere-3-0-24.webp",
+        "caption": "Talking through a demonstration at an event table.",
+        "altText": "Raazia and other attendees gathered around a demonstration table"
+      },
+      {
+        "_key": "photo-0-63",
+        "filename": "codesphere-3-0-63.webp",
+        "caption": "By a project display with laptops and handouts.",
+        "altText": "Three attendees standing behind a project display with two laptops"
+      },
+      {
+        "_key": "photo-0-25",
+        "filename": "codesphere-3-0-25.webp",
+        "caption": "Recognition on the CodeSphere 3.0 stage.",
+        "altText": "A line of participants holding awards against the CodeSphere 3.0 backdrop"
+      },
+      {
+        "_key": "photo-0-26",
+        "filename": "codesphere-3-0-26.webp",
+        "caption": "The CodeSphere community gathered in the auditorium.",
+        "altText": "A large group of CodeSphere attendees posing for a photograph"
+      }
+    ]
+  },
+  {
+    "_id": "album-resolve",
+    "_type": "galleryAlbum",
+    "title": "RESOLVE project showcase",
+    "description": "From the prototype table to the team photos, these images document a visit to the RESOLVE showcase. They include a close-up of the hardware on display and snapshots with participants at the event installation and outside the venue.",
+    "photos": [
+      {
+        "_key": "photo-0-181",
+        "filename": "resolve-0-181.webp",
+        "caption": "At the RESOLVE installation.",
+        "altText": "Raazia seated on the stairs under the blue RESOLVE display"
+      },
+      {
+        "_key": "photo-0-183",
+        "filename": "resolve-0-183.webp",
+        "caption": "A closer look at the prototype hardware.",
+        "altText": "A small assembly of green circuit boards and wired components on blue fabric"
+      },
+      {
+        "_key": "photo-0-188",
+        "filename": "resolve-0-188.webp",
+        "caption": "Participants together on the staircase.",
+        "altText": "A group standing on the stairs below the RESOLVE display"
+      },
+      {
+        "_key": "photo-0-193",
+        "filename": "resolve-0-193.webp",
+        "caption": "Another group moment from the showcase.",
+        "altText": "Four participants standing in front of the RESOLVE backdrop"
+      },
+      {
+        "_key": "photo-0-195",
+        "filename": "resolve-0-195.webp",
+        "caption": "A seated team photo at the event.",
+        "altText": "Four participants seated on the stairs with event bags"
+      },
+      {
+        "_key": "photo-0-200",
+        "filename": "resolve-0-200.webp",
+        "caption": "Outside the National Center for Remote Sensing and Geo-Informatics.",
+        "altText": "Two attendees outside the centre in front of its name on the building"
+      }
+    ]
+  },
+  {
+    "_id": "album-nastp",
+    "_type": "galleryAlbum",
+    "title": "National Aerospace Science and Technology Park visit",
+    "description": "Two photographs from my visit to the National Aerospace Science and Technology Park. The “Our Strengths” display and the park emblem show different parts of the venue.",
+    "photos": [
+      {
+        "_key": "photo-0-0",
+        "filename": "nastp-0-0.webp",
+        "caption": "At the park’s “Our Strengths” display.",
+        "altText": "Raazia standing in front of the National Aerospace Science and Technology Park display wall"
+      },
+      {
+        "_key": "photo-0-1",
+        "filename": "nastp-0-1.webp",
+        "caption": "Beside the National Aerospace Science and Technology Park emblem.",
+        "altText": "Raazia standing beside the round NASTP emblem"
+      }
+    ]
+  }
+]
