@@ -2,14 +2,14 @@ import {readFile} from 'node:fs/promises'
 
 const origin = 'https://b6pvf5uh.api.sanity.io/v2025-02-19/'
 const token = process.env.SANITY_AUTH_TOKEN
-if (!token) throw Error('Missing Sanity content token')
+if (!token) throw new Error('Missing Sanity content token')
 
 async function request(path, body, type) {
  const res = await fetch(origin + path, {
   headers:{Authorization:'Bearer '+token, ...(type ? {'Content-Type':type} : {})},
   method:body ? 'POST' : 'GET', body
  })
- if (!res.ok) throw Error('Sanity ' + path.split('?')[0] + ' returned ' + res.status)
+ if (!res.ok) throw new Error('Sanity ' + path.split('?')[0] + ' returned ' + res.status)
  return res.json()
 }
 const id = 'portfolioExperience'
@@ -20,7 +20,7 @@ const query = `{
 }`
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const missing = defaults.collections.flatMap(group => group.projects.filter(project => !result.projectIds.includes(project._ref)))
-if (missing.length) throw Error('Missing published projects ' + missing.map(project => project._ref).join(', '))
+if (missing.length) throw new Error('Missing published projects ' + missing.map(project => project._ref).join(', '))
 
 const mutations = []
 for (const document of result.experiences) {

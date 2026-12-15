@@ -22,11 +22,11 @@ jobs:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
       - name: Install Studio dependencies
         working-directory: studio-src
-        run: npm install sanity@latest --no-save --no-audit --no-fund
+        run: npm install sanity@latest --no-save --ignore-scripts --no-audit --no-fund
       - name: Publish primary Studio
         working-directory: studio-src
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
           SANITY_STUDIO_BASEPATH: /
           SANITY_HOSTED_DEPLOY: '1'
-        run: npx sanity deploy --url rir-portfolio-admin --yes --schema-required
+        run: ./node_modules/.bin/sanity deploy --url rir-portfolio-admin --yes --schema-required

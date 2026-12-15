@@ -148,7 +148,6 @@ function setupExperience(data){
  }
  const x=experience;
  document.documentElement.classList.toggle('still',!x.motion);
- if(data)try{sessionStorage.setItem('rir-motion',String(x.motion))}catch{}
  if(!id('doors'))return;
  id('cv-link').textContent=x.roleLink;
  id('roles-title').textContent=x.roleHeading;
@@ -258,7 +257,7 @@ if(id('home')){
 try{
  const arriving=sessionStorage.getItem('rir-entry')===location.pathname;
  sessionStorage.removeItem('rir-entry');
- if(arriving&&motionOK()&&sessionStorage.getItem('rir-motion')!=='false'){
+ if(arriving&&motionOK()){
   const silk=el('div','silk');
   silk.id='silk';
   silk.setAttribute('aria-hidden','true');
