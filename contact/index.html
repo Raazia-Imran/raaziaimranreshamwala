@@ -58,7 +58,23 @@
     </a>
   </div>
 </section>
-<form id="contact-form"><label>Your name<input name="name" required maxlength="100"></label><label>Your email<input name="email" type="email" required></label><label>What’s on your mind?<select name="topic"><option>Discuss a project</option><option>Invite me for a talk</option><option>Research collaboration</option><option>Meet for coffee</option></select></label><label>Message<textarea name="message" required maxlength="3000" rows="5"></textarea></label><button class="button primary">Open draft in Gmail</button><p id="form-status" role="status"></p></form></main>
+<form id="contact-form"><label>Your name<input name="name" required maxlength="100"></label><label>Your email<input name="email" type="email" required></label><div class="topic-field">
+  <label for="topic-trigger">What’s on your mind?</label>
+  <div class="topic-picker" id="topic-picker">
+    <select name="topic" id="topic-select" class="topic-native" tabindex="-1" aria-hidden="true">
+      <option>Discuss a project</option>
+      <option>Invite me for a talk</option>
+      <option>Research collaboration</option>
+      <option>Meet for coffee</option>
+    </select>
+    <button class="topic-trigger" id="topic-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="topic-options">
+      <span class="topic-trigger-bubble" aria-hidden="true">✳</span>
+      <span class="topic-current">Discuss a project</span>
+      <span class="topic-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="topic-menu" id="topic-options" role="listbox" aria-label="Choose a message topic" hidden></div>
+  </div>
+</div><label>Message<textarea name="message" required maxlength="3000" rows="5"></textarea></label><button class="button primary">Open draft in Gmail</button><p id="form-status" role="status"></p></form></main>
 <footer id="contact"><div class="wrap">
   <div class="footer-lead"><div><p class="eyebrow">Get in touch</p><h2>Let’s talk<span>.</span></h2></div><a class="button primary" href="/contact/">Get in touch</a></div>
   <div class="footer-base"><span>Raazia Imran Reshamwala · Karachi, Pakistan</span><div class="social-links"></div></div>
