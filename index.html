@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c7afe8">
-  <title>Raazia Imran Reshamwala | Web Developer &amp; Researcher</title>
+  <title>Raazia Imran Reshamwala | Software Engineer &amp; Researcher</title>
   <meta name="description" content="Websites. Software. Research. Freelance &amp; community work. Explore the portfolio of Raazia Imran Reshamwala, a web developer and researcher in Karachi, Pakistan.">
   <link rel="canonical" href="https://rir-portfolio.vercel.app/">
-  <meta property="og:title" content="Raazia Imran Reshamwala | Web Developer &amp; Researcher">
+  <meta property="og:title" content="Raazia Imran Reshamwala | Software Engineer &amp; Researcher">
   <meta property="og:description" content="Websites. Software. Research. Freelance &amp; community work.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="RIR — Raazia Imran Reshamwala">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Raazia Imran Reshamwala — web developer and researcher. Websites, software, research, freelance and community work.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Raazia Imran Reshamwala | Web Developer &amp; Researcher">
+  <meta name="twitter:title" content="Raazia Imran Reshamwala | Software Engineer &amp; Researcher">
   <meta name="twitter:description" content="Websites. Software. Research. Freelance &amp; community work.">
   <meta name="twitter:image" content="https://rir-portfolio.vercel.app/assets/social-preview-v3.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -26,6 +26,7 @@
   <link rel="preload" href="/assets/bricolage.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/projects.js"></script>
+  <script defer src="/assets/defaults.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body>
@@ -44,7 +45,8 @@
       <p class="eyebrow"><span class="tiny-star" aria-hidden="true">✳</span> Developer &amp; researcher</p>
       <h1 id="intro">Hi, I’m<br><span>Raazia<span class="period">.</span></span></h1>
       <p class="hero-bio">I build websites and software, research AI, and make things with the tech community in Karachi.</p>
-      <div class="actions"><a class="button primary" href="/projects/">Explore my work</a><a class="underlink" href="#about">About me</a></div>
+      <div id="role-switch"></div>
+      <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="underlink" href="#roles" id="cv-link">Roles &amp; CVs</a></div>
     </div>
     <div class="art-wrap">
       <div class="burst s1" aria-hidden="true">✦</div>
@@ -64,6 +66,7 @@
   <a href="/projects/?category=Freelance">Freelance work</a><i aria-hidden="true">✳</i>
   <a href="#community">Community</a>
 </div></div>
+<section id="roles" aria-labelledby="roles-title"><div class="wrap"><p class="eyebrow"></p><h2 id="roles-title"></h2><div id="doors"></div></div></section>
 <section class="work-section wrap" id="work" aria-labelledby="work-title">
   <div class="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a class="underlink" href="/projects/">All projects</a></div>
   <div class="features" id="features"></div>
@@ -76,6 +79,7 @@
   <p>I like building for people I can learn from. A parts catalogue for my father’s shop taught me to think about who updates a website after launch. Research on dental X-rays made me ask which objects a model misses even when its overall score looks good.</p>
   <div class="about-links social-links"><a class="underlink" href="https://github.com/Raazia-Imran">GitHub</a><a class="underlink" href="https://scholar.google.com/citations?user=vpdse3sAAAAJ">Google Scholar</a></div></div>
 </div></section>
+<section class="wrap" id="journey" aria-labelledby="timeline-title"><h2 id="timeline-title"></h2><div id="events"></div></section>
 <section class="community wrap" id="community">
   <div class="community-title"><p class="eyebrow">Volunteering</p><h2>NED Software<br>Community<span>.</span></h2></div>
   <div class="community-body"><article><h3>CodeSphere 2.0</h3><p>I worked on graphics and promotions for this student tech event and received the Star Volunteer Shield for my contribution.</p></article><article><h3>Problem Solving Bootcamp 1.0</h3><p>I contributed to NSC’s 30-day problem-solving bootcamp, part of the community’s work to help students develop their programming skills.</p></article></div>

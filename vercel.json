@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p public && cp -r assets projects gallery contact index.html projects.js site.js styles.css favicon.ico public && node scripts/experience.mjs && cd studio-src && npm install && npm run build -- dist --yes && cp -r dist ../public/studio && test -s dist/index.html",
+  "buildCommand": "sh scripts/build.sh",
   "outputDirectory": "public",
   "rewrites": [
     {
