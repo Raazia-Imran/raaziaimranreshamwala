@@ -8,7 +8,7 @@ const defaults = [
  {label:'LinkedIn',url:'https://www.linkedin.com/in/raazia-imran-reshamwala/'},
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
-let settings = {web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1'}, photos = [], catalog = projects;
+let settings = {web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -29,11 +29,12 @@ function show(item,isPhoto=false){
  id('dialog-tools').textContent=(item.technologies||[]).join(' · ');
  dialog.querySelector('.photo')?.remove();
  const src=isPhoto?item.image:item.cover;
- if(safe(src)){const image=img(src,item.title);image.className='photo';id('dialog-copy').before(image)}
+ if(safe(src)){const image=img(src,item.altText||item.title);image.className='photo';id('dialog-copy').before(image)}
  const links=id('dialog-links');links.replaceChildren();
  for(const [label,url] of [['Read paper (DOI)',item.doi],['Visit live project',item.live!==item.doi && item.live],['GitHub',item.github],['Related repository',item.relatedGithub]]){
   if(safe(url))links.append(link(label,url));
  }
+ for(const entry of item.links||[])if(safe(entry.url))links.append(link(entry.label,entry.url));
  if(item.project)links.append(link(item.project,'/projects/?project='+encodeURIComponent(item.project)));
  if(!dialog.open)dialog.showModal();
 }
@@ -58,7 +59,8 @@ function render(){
   id('cards').replaceChildren(...matches.map(x=>card(x)));
   id('filters').replaceChildren(...groups.map(g=>{const b=el('button','filter',g);b.setAttribute('aria-pressed',String(group===g));b.onclick=()=>{group=g;const u=new URL(location.href);u.searchParams.set('category',g);history.replaceState(null,'',u);render()};return b}));
  }
- if(id('gallery-items')){id('gallery-items').replaceChildren(...photos.map(x=>card(x,true)));id('gallery-empty').hidden=photos.length>0}
+ if(id('gallery-items'))renderGallery();
+ if(id('journey-road'))renderJourney();
  for(const container of document.querySelectorAll('.social-links')){
   container.replaceChildren(...((Array.isArray(settings.socials)&&settings.socials.length)?settings.socials:defaults).filter(x=>safe(x.url)).map(x=>{
    const a=link(x.label,x.url),icons={'github':'github','linkedin':'linkedin','google scholar':'scholar','orcid':'orcid','ieee':'ieee'},icon=icons[x.label.toLowerCase()];
@@ -93,7 +95,7 @@ addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
 async function sync(){
- try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];applySettings();setupExperience(c.experience);render()}}
+ try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
 }
@@ -212,12 +214,7 @@ function setupExperience(data){
  id('doors').replaceChildren(...doors);
  id('role-switch').replaceChildren(...switches);
  selectRole(activeRole,false);
- id('timeline-title').textContent=x.timelineTitle;
- id('journey').hidden=!x.milestones?.length;
- id('events').replaceChildren(...(x.milestones||[]).map(m=>{
-  const entry=el('article');
-  entry.append(el('time','',m.year),el('h3','',m.title),el('p','',m.text));return entry;
- }));
+
 }
 function cvLink(src,label,role){
  const url=new URL(src,location.origin),name='Raazia-'+role.replace(/[^a-z0-9]+/gi,'-')+'.pdf';
@@ -277,7 +274,7 @@ document.addEventListener('click',event=>{
  const anchor=event.target.closest('a[href]');
  if(!anchor||event.defaultPrevented||anchor.target||anchor.hasAttribute('download')||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!motionOK())return;
  const url=new URL(anchor.href);
- if(url.origin!==location.origin||url.pathname===location.pathname||!['/','/projects/','/gallery/','/contact/'].includes(url.pathname))return;
+ if(url.origin!==location.origin||url.pathname===location.pathname||!['/','/projects/','/gallery/','/journey/','/contact/'].includes(url.pathname))return;
  try{sessionStorage.setItem('rir-entry',url.pathname)}catch{}
 });
 
@@ -369,4 +366,76 @@ function renderStack(ordered){
   lastButton?.focus();
  };
  showMatches();
+}
+
+function renderJourney(){
+ const road=id('journey-road');
+ if(!journeyItems.length){
+  road.replaceChildren(el('li','journey-empty','Milestones will appear here as they’re published.'));
+  return;
+ }
+ const focusKey=document.activeElement?.dataset.milestone;
+ road.replaceChildren(...journeyItems.map(item=>{
+  const stop=el('li','journey-stop');
+  const button=el('button','journey-card');
+  button.type='button';
+  button.dataset.milestone=item._id;
+  button.setAttribute('aria-haspopup','dialog');
+  const year=el('time','journey-year',String(item.year));
+  year.dateTime=String(item.year);
+  const top=el('span','journey-card-top');
+  top.append(year,el('span','journey-category',item.category));
+  const arrow=el('span','journey-arrow','↗');
+  arrow.setAttribute('aria-hidden','true');
+  button.append(top,el('strong','journey-name',item.title),el('span','journey-summary',item.summary),arrow);
+  button.onclick=()=>show({...item,category:[item.year,item.category].filter(Boolean).join(' · ')});
+  stop.append(button);
+  return stop;
+ }));
+ if(focusKey)Array.from(road.querySelectorAll('button')).find(button=>button.dataset.milestone===focusKey)?.focus({preventScroll:true});
+}
+function photoSource(url,width){
+ const src=safe(url);
+ if(!src)return '';
+ const image=new URL(src);
+ if(image.hostname==='cdn.sanity.io'){
+  image.searchParams.set('w',width);
+  image.searchParams.set('auto','format');
+  image.searchParams.set('fit','max');
+ }
+ return image.href;
+}
+function renderGallery(){
+ const albumContainer=id('gallery-albums');
+ const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ albumContainer.replaceChildren(...albums.map(album=>{
+  const section=el('section','photo-album');
+  section.id=album._id;
+  const heading=el('h2','',album.title);
+  if(album.date){
+   const date=el('time','album-date',dateFormat.format(new Date(album.date+'T00:00:00Z')));
+   date.dateTime=album.date;
+   section.append(date);
+  }
+  section.append(heading,el('p','album-description',album.description));
+  const grid=el('div','album-grid');
+  for(const photo of album.photos){
+   if(!safe(photo.image))continue;
+   const figure=el('figure','album-photo');
+   const button=el('button','album-image');
+   button.type='button';
+   button.setAttribute('aria-label','Enlarge photo: '+photo.altText);
+   button.setAttribute('aria-haspopup','dialog');
+   const thumbnail=img(photoSource(photo.image,640),photo.altText);
+   thumbnail.decoding='async';
+   button.append(thumbnail);
+   button.onclick=()=>show({title:album.title,category:'Photo album',image:photoSource(photo.image,1500),caption:photo.caption,altText:photo.altText},true);
+   figure.append(button,el('figcaption','',photo.caption));
+   grid.append(figure);
+  }
+  section.append(grid);
+  return section;
+ }));
+ id('gallery-items').replaceChildren(...photos.map(photo=>card(photo,true)));
+ id('gallery-empty').hidden=photos.length>0||albums.length>0;
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const docs=JSON.parse(readFileSync('studio-src/seed.json'))
 const experience=JSON.parse(readFileSync('studio-src/experience.json'))
+const milestones=JSON.parse(readFileSync('studio-src/journey.json'))
 const projects=docs.filter(d=>d._type==='portfolioProject')
 const browser=await chromium.launch({channel:'chrome'})
 try{
@@ -11,7 +12,10 @@ try{
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
   p.setDefaultTimeout(7000)
-  await p.route('**/api/content',route=>route.fulfill({json:{experience,projects,pages:docs.filter(d=>d._type==='portfolioPage')}}))
+  await p.route('**/api/content',route=>route.fulfill({json:{experience,projects,milestones,albums:[{
+   _id:'gallery-demo',title:'FYDP Expo',date:'2026-05-07',description:'Photographs from the showcase.',
+   photos:[{_key:'lectern',image:'/assets/rir-icon.png',altText:'At the lectern',caption:'Speaking at the expo.'}]
+  }],pages:docs.filter(d=>d._type==='portfolioPage')}}))
   await p.goto('http://localhost:8000/')
   await p.waitForSelector('#features button')
   await p.waitForSelector('#silk',{state:'detached'})
@@ -47,6 +51,17 @@ try{
   await p.goBack()
   await p.locator('#features button').first().click()
   assert.ok(await p.locator('dialog').isVisible())
+  await p.goto('http://localhost:8000/journey/')
+  assert.equal(await p.locator('.journey-card').count(),milestones.length)
+  assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px journey overflow')
+  await p.getByRole('button',{name:/Joined NC4SCM/}).click()
+  assert.equal(await p.getByRole('link',{name:'GCGC 2027 conference'}).getAttribute('href'),'https://gcgc.nc4scm.com/')
+  await p.keyboard.press('Escape')
+  assert.equal(await p.locator('dialog').isVisible(),false)
+  await p.goto('http://localhost:8000/gallery/')
+  await p.getByRole('button',{name:'Enlarge photo: At the lectern'}).click()
+  assert.ok(await p.getByRole('dialog').getByText('Speaking at the expo.').isVisible())
+  assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px gallery overflow')
   assert.deepEqual(errors,[])
   const sitemap=await p.request.get('http://localhost:8000/sitemap.xml')
   assert.ok((await sitemap.text()).includes('https://raaziaimranreshamwala.pages.dev/projects/'))

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 mkdir -p public
-cp -r assets projects gallery contact index.html projects.js site.js styles.css favicon.ico public/
+cp -r assets projects gallery journey contact index.html projects.js site.js styles.css favicon.ico public/
 node scripts/experience.mjs
 cd studio-src
 npm install --ignore-scripts --no-audit --no-fund

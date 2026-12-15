@@ -1,3 +1,4 @@
+import {journeyMilestone,galleryAlbum} from './journey.js'
 import {experience,careerPath,milestone,portfolioSections} from './experience.js'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
@@ -45,8 +46,22 @@ const settings=doc('portfolioSettings','Global settings',[
  field('shareTitle','string','Browser/share title'),
  field('shareDescription','text','Browser/share description'),
  field('shareImage','image','Social sharing image')
-])
+].map(definition=>({...definition,group:
+ ['email','web3formsKey'].includes(definition.name)?'contact':definition.name.startsWith('share')?'sharing':'profile'
+})))
+settings.groups=[
+ {name:'profile',title:'Bio, portraits & profiles',default:true},
+ {name:'contact',title:'Contact delivery'},
+ {name:'sharing',title:'Search & sharing'}
+]
 
+const fieldsByPage={
+ home:new Set(['heroGreeting','heroName','heroLabel','primaryLabel','secondaryLabel','sectionTitle','aboutTitle','communityTitle','footerHeading','footerLabel','galleryLabel','projectsLabel','aboutLabel','contactLabel']),
+ projects:new Set(['heading','description']),
+ gallery:new Set(['heading','description','emptyMessage']),
+ journey:new Set(['heading','description']),
+ contact:new Set(['heading','description','emailLabel','contactTopics'])
+}
 const page=doc('portfolioPage','Page content',[
  field('title','string','Page name'),
  field('heading','string','Page main heading'),
@@ -68,7 +83,13 @@ const page=doc('portfolioPage','Page content',[
  field('aboutLabel','string','About navigation label'),
  field('contactLabel','string','Contact button label'),
  strings('contactTopics')
-])
+].map(definition=>({
+ ...definition,
+ hidden:({document})=>{
+  const id=document?._id?.replace(/^drafts\./,'').replace(/^page-/,'')
+  return definition.name!=='title' && fieldsByPage[id] && !fieldsByPage[id].has(definition.name)
+ }
+})))
 
 const singleton=(S,title,type,id)=>S.listItem().title(title).child(S.document().schemaType(type).documentId(id))
 
@@ -79,18 +100,29 @@ export default defineConfig({
  dataset:'production',
  basePath:'/',
  plugins:[structureTool({structure:S=>S.list().title('Website content').items([
-  singleton(S,'Global settings','portfolioSettings','portfolioSettings'),
-  singleton(S,'Home page','portfolioPage','page-home'),
-  singleton(S,'Roles, CVs & highlights','portfolioExperience','portfolioExperience'),
-  S.listItem().title('Projects').child(S.list().title('Projects').items([
-   singleton(S,'Projects page headings','portfolioPage','page-projects'),
-   S.documentTypeListItem('portfolioProject').title('Project cards')
+  S.listItem().title('Home').child(S.list().title('Home page').items([
+   singleton(S,'Headings & navigation','portfolioPage','page-home'),
+   singleton(S,'Roles, CVs, highlights & tech stack','portfolioExperience','portfolioExperience'),
+   singleton(S,'Bio, portraits & profiles','portfolioSettings','portfolioSettings')
   ])),
-  S.listItem().title('Gallery').child(S.list().title('Gallery').items([
-   singleton(S,'Gallery page headings','portfolioPage','page-gallery'),
-   S.documentTypeListItem('galleryPhoto').title('Photographs')
+  S.listItem().title('Journey').child(S.list().title('Journey page').items([
+   singleton(S,'Page heading & introduction','portfolioPage','page-journey'),
+   S.documentTypeListItem('journeyMilestone').title('Milestones')
   ])),
-  singleton(S,'Contact page','portfolioPage','page-contact')
+  S.listItem().title('Projects').child(S.list().title('Projects page').items([
+   singleton(S,'Page heading & introduction','portfolioPage','page-projects'),
+   S.documentTypeListItem('portfolioProject').title('Project cards & publications')
+  ])),
+  S.listItem().title('Gallery').child(S.list().title('Gallery page').items([
+   singleton(S,'Page heading & introduction','portfolioPage','page-gallery'),
+   S.documentTypeListItem('galleryAlbum').title('Event albums'),
+   S.documentTypeListItem('galleryPhoto').title('Standalone photos')
+  ])),
+  S.listItem().title('Contact').child(S.list().title('Contact page').items([
+   singleton(S,'Page heading & form','portfolioPage','page-contact'),
+   singleton(S,'Contact address & delivery','portfolioSettings','portfolioSettings')
+  ])),
+  singleton(S,'Site settings & sharing','portfolioSettings','portfolioSettings')
  ])})],
- schema:{types:[project,gallery,settings,page,experience,careerPath,milestone,...portfolioSections]}
+ schema:{types:[project,gallery,galleryAlbum,journeyMilestone,settings,page,experience,careerPath,milestone,...portfolioSections]}
 })

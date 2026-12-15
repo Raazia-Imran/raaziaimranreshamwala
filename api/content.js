@@ -1,5 +1,7 @@
 const query = `{
  "pages": *[_type=="portfolioPage"],
+ "milestones": *[_type=="journeyMilestone"] | order(year asc,order asc,title asc){_id,year,title,category,summary,description,links},
+ "albums": *[_type=="galleryAlbum" && count(photos[defined(asset)]) > 0] | order(date desc,title asc){_id,title,date,description,"photos":photos[defined(asset)][]{_key,caption,altText,"image":asset->url}},
  "experience": *[_id=="portfolioExperience"][0]{..., "engineeringCV":engineering.cv.asset->url, "researchCV":research.cv.asset->url},
  "projects": *[_type=="portfolioProject"] | order(priority asc,title asc){..., "cover": coalesce(image.asset->url,cover)},
  "gallery": *[_type=="galleryPhoto" && defined(image.asset)] | order(date desc,_createdAt desc){title,caption,category,altText,date,"image":image.asset->url,"project":project->title},

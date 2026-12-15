@@ -43,7 +43,7 @@ export const experience={
   {name:'ribbonItems',title:'Scrolling specialties',type:'array',of:[{type:'ribbonItem'}]},
   str('stackHeading','Tech stack heading'),
   {name:'stackGroups',title:'Tech stack groups',type:'array',of:[{type:'stackGroup'}]},
-  str('allLabel','All projects link'),str('timelineTitle','Timeline heading'),
-  {name:'milestones',type:'array',title:'Timeline in display order',of:[{type:'milestone'}]}
+  str('allLabel','All projects link'),{...str('timelineTitle','Legacy timeline heading'),hidden:true},
+  {name:'milestones',type:'array',hidden:true,title:'Legacy timeline',of:[{type:'milestone'}]}
  ],preview:{prepare:()=>({title:'Roles, CVs & highlights'})}
 }
