@@ -1,0 +1,44 @@
+{
+  "intro": "Raazia Imran Reshamwala",
+  "motion": true,
+  "roleHeading": "Pick a door",
+  "roleLabel": "Two ways to explore my work",
+  "roleLink": "Roles & CVs",
+  "openLabel": "Open door",
+  "closeLabel": "Close door",
+  "download": "Download CV",
+  "preview": "Preview",
+  "alternate": "Mitacs research CV",
+  "showAlternate": true,
+  "engineering": {
+    "_type":"careerPath",
+    "title":"Software Engineer",
+    "summary":"I build web apps and the tools people use to keep them running, from a textile marketplace to research websites at NED.",
+    "skills":["Next.js","React","Node.js","Sanity","Supabase","REST APIs"],
+    "cta":"Explore software",
+    "category":"Software",
+    "details":"Full-stack development"
+  },
+  "research": {
+    "_type":"careerPath",
+    "title":"Researcher",
+    "summary":"I study how AI tools affect developers, where dental X-ray models miss findings, and which GPUs suit different workloads.",
+    "skills":["Python","Data analysis","MLPerf","Computer vision","LLM evaluation","RAG"],
+    "cta":"Explore research",
+    "category":"Research",
+    "details":"Applied AI & computing"
+  },
+  "featured":[
+    {"_key":"market","_type":"reference","_ref":"project-rethread"},
+    {"_key":"ethics","_type":"reference","_ref":"project-ai-generated-code"},
+    {"_key":"industrial","_type":"reference","_ref":"project-hosh-integrity"},
+    {"_key":"cooling","_type":"reference","_ref":"project-wisp-dc"}
+  ],
+  "allLabel":"All projects",
+  "timelineTitle":"Along the way",
+  "milestones":[
+    {"_key":"paper","_type":"milestone","year":"2026","title":"Dental object detection","text":"Our study of panoramic dental X-rays was accepted at ICONICS 2026."},
+    {"_key":"icpc","_type":"milestone","year":"2025","title":"ICPC regional qualifiers","text":"My team placed among the national top 104 teams."},
+    {"_key":"ned","_type":"milestone","year":"2024","title":"NED University","text":"I began my software engineering degree in Karachi."}
+  ]
+}

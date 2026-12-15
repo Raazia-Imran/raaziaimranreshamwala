@@ -1,3 +1,4 @@
+import {experience,careerPath,milestone} from './experience.js'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 
@@ -80,6 +81,7 @@ export default defineConfig({
  plugins:[structureTool({structure:S=>S.list().title('Website content').items([
   singleton(S,'Global settings','portfolioSettings','portfolioSettings'),
   singleton(S,'Home page','portfolioPage','page-home'),
+  singleton(S,'Roles, CVs & highlights','portfolioExperience','portfolioExperience'),
   S.listItem().title('Projects').child(S.list().title('Projects').items([
    singleton(S,'Projects page headings','portfolioPage','page-projects'),
    S.documentTypeListItem('portfolioProject').title('Project cards')
@@ -90,5 +92,5 @@ export default defineConfig({
   ])),
   singleton(S,'Contact page','portfolioPage','page-contact')
  ])})],
- schema:{types:[project,gallery,settings,page]}
+ schema:{types:[project,gallery,settings,page,experience,careerPath,milestone]}
 })

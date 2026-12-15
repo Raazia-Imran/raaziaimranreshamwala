@@ -1,0 +1,32 @@
+name: Publish portfolio roles and Studio
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/publish-experience.mjs','studio-src/experience.js','studio-src/sanity.config.js','.github/workflows/portfolio-experience.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Create missing portfolio roles
+        run: node scripts/publish-experience.mjs
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+      - name: Install Studio dependencies
+        working-directory: studio-src
+        run: npm install sanity@latest --no-save --no-audit --no-fund
+      - name: Publish primary Studio
+        working-directory: studio-src
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
+          SANITY_STUDIO_BASEPATH: /
+          SANITY_HOSTED_DEPLOY: '1'
+        run: npx sanity deploy --url rir-portfolio-admin --yes --schema-required

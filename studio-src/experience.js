@@ -1,0 +1,30 @@
+import defaults from './experience.json'
+const str=(name,title)=>({name,title,type:'string'})
+const pdf=(name,title)=>({name,title,type:'file',options:{accept:'application/pdf'},description:'Public PDF. Upload a replacement here. Clearing it restores the bundled public copy.'})
+export const careerPath={
+ name:'careerPath',type:'object',title:'Role',fields:[
+  str('title','Role title'),str('details','Short descriptor'),
+  {name:'summary',type:'text',title:'Inside the door',rows:3},
+  {name:'skills',type:'array',of:[{type:'string'}],title:'Skill tiles'},
+  str('cta','Projects button'),
+  { ...str('category','Projects filter'),options:{list:['Software','Technical','Research','Freelance','Community','All']}},
+  pdf('cv','Primary CV')
+ ]}
+export const milestone={name:'milestone',title:'Milestone',type:'object',fields:[str('year','Year'),str('title','Title'),{name:'text',type:'text',title:'Description',rows:2}]}
+export const experience={
+ name:'portfolioExperience',title:'Roles, CVs & highlights',type:'document',initialValue:defaults,
+ fields:[
+  str('intro','Opening title'),{name:'motion',title:'Enable intro, curtains and interactive motion',type:'boolean'},
+  str('roleLink','Homepage CV link'),str('roleHeading','Door heading'),str('roleLabel','Door introduction'),
+  str('openLabel','Open button'),str('closeLabel','Close button'),
+  {name:'engineering',title:'Engineering',type:'careerPath'},
+  {name:'research',title:'Research',type:'careerPath'},
+  {name:'portrait',type:'image',title:'Research portrait'},
+  str('preview','Preview link'),str('download','Download link'),
+  {name:'showAlternate',type:'boolean',title:'Show additional research CV'},
+  str('alternate','Additional CV link'),pdf('mitacs','Additional research CV'),
+  {name:'featured',title:'Homepage highlights in display order',type:'array',of:[{type:'reference',to:[{type:'portfolioProject'}]}],validation:r=>r.unique().min(1).max(10).required()},
+  str('allLabel','All projects link'),str('timelineTitle','Timeline heading'),
+  {name:'milestones',type:'array',title:'Timeline in display order',of:[{type:'milestone'}]}
+ ],preview:{prepare:()=>({title:'Roles, CVs & highlights'})}
+}
