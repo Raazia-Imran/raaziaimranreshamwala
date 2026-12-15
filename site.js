@@ -94,7 +94,7 @@ function setupTopicPicker(){
  if(!select||!picker||!trigger||!menu)return;
  const symbols=['⌘','▱','◈','☕'];
  const options=[...select.options].map((option,index)=>{
-  const button=el('button','topic-option');button.type='button';button.setAttribute('role','option');button.dataset.value=option.value;
+  const button=el('button','topic-option');button.type='button';button.tabIndex=-1;button.setAttribute('role','option');button.dataset.value=option.value;
   const bubble=el('span','topic-option-bubble',symbols[index]||'✳');bubble.setAttribute('aria-hidden','true');
   const label=el('span','topic-option-label',option.textContent);
   const check=el('span','topic-option-check','✓');check.setAttribute('aria-hidden','true');
