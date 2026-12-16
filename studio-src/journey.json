@@ -167,5 +167,22 @@
     "category": "Research fellowship",
     "summary": "Dec 2026–present · Remote research fellowship.",
     "description": "I joined the Fatima Institute for Global AI Research as an Undergraduate Research Fellow in December 2026."
+  },
+  {
+    "_id": "journey-ef-hult-prize",
+    "_type": "journeyMilestone",
+    "year": 2026,
+    "order": 70,
+    "title": "Deputy Campus Director · EF Hult Prize",
+    "category": "Community leadership",
+    "summary": "I serve on the campus organizing committee for EF Hult Prize.",
+    "description": "I serve as Deputy Campus Director on our EF Hult Prize organizing committee. The global student competition helps university teams develop businesses addressing social and environmental challenges. My role is part of the campus program’s organizing team.",
+    "links": [
+      {
+        "_key": "hult",
+        "label": "Explore EF Hult Prize",
+        "url": "https://www.hultprize.org/how-it-works"
+      }
+    ]
   }
 ]
