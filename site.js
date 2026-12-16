@@ -93,7 +93,10 @@ function setupTopicPicker(){
  const select=id('topic-select'),picker=id('topic-picker'),trigger=id('topic-trigger'),menu=id('topic-options');
  if(!select||!picker||!trigger||!menu)return;
  const symbols=['⌘','▱','◈','☕'];
- const options=[...select.options].map((option,index)=>{
+ let options=[];
+ function renderOptions(){
+ menu.replaceChildren();
+ options=[...select.options].map((option,index)=>{
   const button=el('button','topic-option');button.type='button';button.tabIndex=-1;button.setAttribute('role','option');button.dataset.value=option.value;
   const bubble=el('span','topic-option-bubble',symbols[index]||'✳');bubble.setAttribute('aria-hidden','true');
   const label=el('span','topic-option-label',option.textContent);
@@ -112,9 +115,12 @@ function setupTopicPicker(){
   });
   menu.append(button);return button;
  });
+ sync();
+ }
  function sync(){
   const chosen=[...select.options].find(o=>o.value===select.value)||select.options[0];
   trigger.querySelector('.topic-current').textContent=chosen.textContent;
+  trigger.querySelector('.topic-trigger-bubble').textContent=symbols[chosen.index]||'✳';
   options.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.value===select.value)));
  }
  function open(focus='selected'){
@@ -138,7 +144,9 @@ function setupTopicPicker(){
  });
  document.addEventListener('pointerdown',e=>{if(!picker.contains(e.target)&&!menu.hidden)close(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close(true)});
- select.addEventListener('change',sync);sync();
+ select.addEventListener('change',sync);
+ select.addEventListener('topics-updated',renderOptions);
+ renderOptions();
 }
 setupTopicPicker();
 
@@ -194,7 +202,10 @@ function applyPages(pages) {
  }
  if(page.contactTopics?.length&&id('contact-form')){
   const select=id('contact-form').querySelector('select');
+  const current=select.value;
   select.replaceChildren(...page.contactTopics.map(topic=>el('option','',topic)));
+  if([...select.options].some(option=>option.value===current))select.value=current;
+  select.dispatchEvent(new Event('topics-updated'));
  }
 }
 

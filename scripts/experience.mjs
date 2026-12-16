@@ -33,6 +33,7 @@ function writePage(path, marker, render) {
   if (path === 'index.html' && process.env.GOOGLE_SITE_VERIFICATION) {
     const token = process.env.GOOGLE_SITE_VERIFICATION
     if (!/^[\w-]+$/.test(token)) throw new Error('Expected only the Google verification token')
+    html = html.replace(/^[ \t]*<meta\s+name="google-site-verification"[^>]*>\r?\n/m,'')
     html = html.replace('</head>', '  <meta name="google-site-verification" content="' + token + '">\n</head>')
   }
   writeFileSync('public/' + path, html)
