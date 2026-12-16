@@ -20,7 +20,7 @@ const heading = {
 const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
 const certificatesPage = {_id:'page-certifications',_type:'portfolioPage',title:'Certifications page',heading:'Certifications',description:'Professional programs, courses, and recognition from competitions and events.'}
 const documents = [heading, certificatesPage, ...journey, ...credentials]
-const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"] || _id == "portfolio-project-covers-work-fix-20261217"]._id'
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"] || _id == "portfolio-project-covers-work-fix-v2-20261217"]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -90,7 +90,7 @@ if (missing('portfolio-certificate-attachments-second-20261216')) {
  }
  mutations.push({createIfNotExists:{_id:'portfolio-certificate-attachments-second-20261216',_type:'portfolioPublicationReceipt'}})
 }
-if (missing('portfolio-project-covers-work-fix-20261217')) {
+if (missing('portfolio-project-covers-work-fix-v2-20261217')) {
  for(const id of ['credential-rsi-w26','credential-rsi-recommendation','credential-bluenet-internship']){
   const desired=credentials.find(item=>item._id===id)
   const {_id,_type,...fields}=desired
@@ -100,7 +100,7 @@ if (missing('portfolio-project-covers-work-fix-20261217')) {
   const desired=journey.find(item=>item._id===id)
   mutations.push({patch:{id,set:{links:desired.links}}})
  }
- mutations.push({createIfNotExists:{_id:'portfolio-project-covers-work-fix-20261217',_type:'portfolioPublicationReceipt'}})
+ mutations.push({createIfNotExists:{_id:'portfolio-project-covers-work-fix-v2-20261217',_type:'portfolioPublicationReceipt'}})
 }
 if (mutations.length) {
  await request('data/mutate/production', {
@@ -108,3 +108,23 @@ if (mutations.length) {
  })
 }
 console.log('Created ' + mutations.length + ' missing Journey and Gallery documents.')
+
+const coversReceipt = 'portfolio-project-images-20261217'
+const coverPublished = await request('data/query/production?query=' + encodeURIComponent('*[_id=="'+coversReceipt+'"][0]._id'))
+if (!coverPublished.result) {
+ const covers = JSON.parse(await readFile('studio-src/project-covers.json','utf8'))
+ const existingProjects = await request('data/query/production?query=' + encodeURIComponent('*[_type=="portfolioProject"]{_id,_rev,image}'))
+ const images = [{patch:{id:'project-data-center-cooling-and-energy-efficiency-lab',set:{live:'https://greendatacenter.vercel.app/'}}}]
+ for(const project of existingProjects.result) {
+  const filename=covers[project._id]
+  if(!filename || project.image?.asset?._ref) continue
+  if(!/^assets\/[a-z0-9/._-]+$/.test(filename)) throw new Error('Unexpected cover path')
+  const {document}=await request('assets/images/production?filename='+filename.split('/').pop(),{
+   method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile(filename)
+  })
+  images.push({patch:{id:project._id,ifRevisionID:project._rev,set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}})
+ }
+ images.push({createIfNotExists:{_id:coversReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:images})})
+ console.log('Published '+(images.length-1)+' editable project images.')
+}

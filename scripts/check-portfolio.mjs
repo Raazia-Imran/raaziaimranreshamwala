@@ -3,8 +3,15 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const docs=JSON.parse(readFileSync('studio-src/seed.json'))
 const experience=JSON.parse(readFileSync('studio-src/experience.json'))
-const milestones=JSON.parse(readFileSync('studio-src/journey.json'))
+const credentials=JSON.parse(readFileSync('studio-src/credentials.json')).filter(item=>!item.hidden)
+const milestones=JSON.parse(readFileSync('studio-src/journey.json')).map(item=>({...item,
+ documents:credentials.filter(record=>record.journey?._ref===item._id).map(record=>({...record,preview:record.sourceFile,download:record.sourceFile,attachments:record.attachments?.map(file=>({...file,preview:file.sourceFile,download:file.sourceFile}))}))
+}))
 const projects=docs.filter(d=>d._type==='portfolioProject')
+for(const project of projects) {
+ assert.ok(project.cover,project.title+' needs a cover')
+ assert.ok(readFileSync(project.cover.slice(1)).length>0,project.title+' cover must exist')
+}
 const browser=await chromium.launch({channel:'chrome'})
 try{
  for(const width of [320,390,620,768,1024,1280,1920]){
@@ -54,6 +61,16 @@ try{
   await p.goto('http://localhost:8000/journey/')
   assert.equal(await p.locator('.journey-card').count(),milestones.length)
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px journey overflow')
+  await p.locator('[data-milestone="journey-wisp-dc"]').click()
+  assert.equal(await p.getByRole('link',{name:'Visit HEC NRPU project website'}).getAttribute('href'),'https://greendatacenter.vercel.app/')
+  await p.keyboard.press('Escape')
+  await p.locator('[data-milestone="journey-rsi"]').click()
+  assert.equal(await p.locator('.journey-documents details').count(),1)
+  await p.locator('.journey-documents summary').click()
+  assert.equal(await p.locator('.journey-documents img').count(),2)
+  assert.equal(await p.locator('.journey-documents a[download]').count(),2)
+  assert.ok((await p.locator('.journey-documents img').first().getAttribute('src')).endsWith('rs-completion-v2.webp'))
+  await p.keyboard.press('Escape')
   await p.getByRole('button',{name:/Joined NC4SCM/}).click()
   assert.equal(await p.getByRole('link',{name:'GCGC 2027 conference'}).getAttribute('href'),'https://gcgc.nc4scm.com/')
   await p.keyboard.press('Escape')
@@ -81,6 +98,9 @@ try{
   assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),'https://raaziaimranreshamwala.pages.dev/assets/social-preview-v6.jpg')
   await p.goto('http://localhost:8000/certifications/')
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px certifications overflow')
+  await p.locator('#credential-search').fill('RS International')
+  assert.equal(await p.locator('.credential:visible').count(),1)
+  assert.equal(await p.locator('.credential:visible a[download]').count(),2)
   await p.locator('#credential-search').fill('Q5V3JG7JD6M7')
   assert.equal(await p.locator('.credential:visible').count(),1)
   assert.equal(await p.locator('.credential:visible a').filter({hasText:'Verify credential'}).getAttribute('href'),'https://coursera.org/verify/professional-cert/Q5V3JG7JD6M7')

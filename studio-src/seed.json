@@ -14,7 +14,7 @@
     ],
     "relatedGithub": "https://github.com/Raazia-Imran/ReThread_Backend",
     "priority": 1,
-    "cover": "/assets/rethread-real.webp"
+    "cover": "/assets/project-covers/project-rethread.webp"
   },
   {
     "_type": "portfolioProject",
@@ -29,7 +29,7 @@
       "React"
     ],
     "priority": 3,
-    "cover": "/assets/hosh.webp"
+    "cover": "/assets/project-covers/project-hosh-integrity.webp"
   },
   {
     "_type": "portfolioProject",
@@ -44,7 +44,8 @@
       "MLPerf"
     ],
     "relatedGithub": "https://github.com/Raazia-Imran/WISP_TEAM_C",
-    "priority": 4
+    "priority": 4,
+    "cover": "/assets/project-covers/project-wisp-dc.webp"
   },
   {
     "_type": "portfolioProject",
@@ -59,7 +60,8 @@
       "JavaScript",
       "Supabase"
     ],
-    "priority": 7
+    "priority": 7,
+    "cover": "/assets/project-covers/project-samajh.webp"
   },
   {
     "_type": "portfolioProject",
@@ -87,7 +89,8 @@
       "Computer vision"
     ],
     "priority": 6,
-    "status": "Accepted at ICONICS 2026 · Presenting author · Publication forthcoming"
+    "status": "Accepted at ICONICS 2026 · Presenting author · Publication forthcoming",
+    "cover": "/assets/project-covers/project-dental-object-detection.webp"
   },
   {
     "_type": "portfolioProject",
@@ -100,7 +103,8 @@
       "Event design",
       "Volunteering"
     ],
-    "priority": 26
+    "priority": 26,
+    "cover": "/assets/project-covers/project-codesphere-2-0.webp"
   },
   {
     "_type": "portfolioProject",
@@ -112,7 +116,8 @@
     "technologies": [
       "Peer learning"
     ],
-    "priority": 27
+    "priority": 27,
+    "cover": "/assets/project-covers/project-problem-solving-bootcamp-1-0.webp"
   },
   {
     "_type": "portfolioProject",
@@ -127,7 +132,8 @@
       "React",
       "Sanity"
     ],
-    "priority": 28
+    "priority": 28,
+    "cover": "/assets/project-covers/project-imran-autos.webp"
   },
   {
     "_type": "portfolioProject",
@@ -141,7 +147,8 @@
       "Django",
       "n8n"
     ],
-    "priority": 8
+    "priority": 8,
+    "cover": "/assets/project-covers/project-obe-tracex.webp"
   },
   {
     "_type": "portfolioProject",
@@ -156,7 +163,8 @@
       "Next.js",
       "Sanity"
     ],
-    "priority": 30
+    "priority": 30,
+    "cover": "/assets/project-covers/project-national-center-for-sustainable-construction-materials.webp"
   },
   {
     "_type": "portfolioProject",
@@ -170,7 +178,8 @@
     "technologies": [
       "Web development"
     ],
-    "priority": 31
+    "priority": 31,
+    "cover": "/assets/project-covers/project-gcgc-2027.webp"
   },
   {
     "_type": "portfolioProject",
@@ -186,7 +195,8 @@
       "Vite",
       "Sanity"
     ],
-    "priority": 32
+    "priority": 32,
+    "cover": "/assets/project-covers/project-multiscale-modelling-and-simulation-lab.webp"
   },
   {
     "_type": "portfolioProject",
@@ -201,7 +211,8 @@
       "Python",
       "Streamlit"
     ],
-    "priority": 33
+    "priority": 33,
+    "cover": "/assets/project-covers/project-o-r-b-i-t.webp"
   },
   {
     "_type": "portfolioProject",
@@ -213,7 +224,8 @@
     "technologies": [
       "Language models"
     ],
-    "priority": 34
+    "priority": 34,
+    "cover": "/assets/project-covers/project-bijli-gayi.webp"
   },
   {
     "_type": "portfolioProject",
@@ -228,7 +240,7 @@
       "Web development"
     ],
     "priority": 2,
-    "cover": "/assets/evacrate.webp"
+    "cover": "/assets/project-covers/project-evacrate.webp"
   },
   {
     "_type": "portfolioProject",
@@ -241,7 +253,8 @@
       "Python",
       "Telemetry"
     ],
-    "priority": 36
+    "priority": 36,
+    "cover": "/assets/project-covers/project-cansat-explorer.webp"
   },
   {
     "_type": "portfolioProject",
@@ -254,7 +267,8 @@
     "technologies": [
       "Sonification"
     ],
-    "priority": 37
+    "priority": 37,
+    "cover": "/assets/project-covers/project-monsoon-listener.webp"
   },
   {
     "_type": "portfolioProject",
@@ -268,7 +282,8 @@
     "technologies": [
       "Data structures"
     ],
-    "priority": 38
+    "priority": 38,
+    "cover": "/assets/project-covers/project-clinixtech.webp"
   },
   {
     "_type": "portfolioProject",
@@ -283,7 +298,8 @@
       "OCR",
       "Gemini"
     ],
-    "priority": 39
+    "priority": 39,
+    "cover": "/assets/project-covers/project-kitabibuddy.webp"
   },
   {
     "_type": "portfolioProject",
@@ -297,7 +313,8 @@
       "React Native",
       "FastAPI"
     ],
-    "priority": 40
+    "priority": 40,
+    "cover": "/assets/project-covers/project-bol-ai.webp"
   },
   {
     "_type": "portfolioProject",
@@ -310,7 +327,8 @@
     "technologies": [
       "Web development"
     ],
-    "priority": 41
+    "priority": 41,
+    "cover": "/assets/project-covers/project-bluenet.webp"
   },
   {
     "_type": "portfolioProject",
@@ -325,7 +343,8 @@
       "Next.js",
       "TypeScript"
     ],
-    "priority": 42
+    "priority": 42,
+    "cover": "/assets/project-covers/project-rs-international-studio-x.webp"
   },
   {
     "_type": "portfolioProject",
@@ -338,7 +357,8 @@
     "technologies": [
       "Systems research"
     ],
-    "priority": 43
+    "priority": 43,
+    "cover": "/assets/project-covers/project-sharing-gpus-for-inference.webp"
   },
   {
     "_type": "portfolioProject",
@@ -348,11 +368,12 @@
     "type": "Research communication",
     "description": "A research project website introducing work on regional power availability and data-centre site selection.",
     "github": "https://github.com/Raazia-Imran/nrpuWEBSITE",
-    "live": "https://smart-region-power.lovable.app/",
+    "live": "https://greendatacenter.vercel.app/",
     "technologies": [
       "Web development"
     ],
-    "priority": 44
+    "priority": 44,
+    "cover": "/assets/project-covers/project-data-center-cooling-and-energy-efficiency-lab.webp"
   },
   {
     "_type": "portfolioProject",
@@ -365,7 +386,8 @@
     "technologies": [
       "Open resources"
     ],
-    "priority": 45
+    "priority": 45,
+    "cover": "/assets/project-covers/project-ned-software-engineering-study-library.webp"
   },
   {
     "_type": "portfolioProject",
@@ -379,7 +401,8 @@
       "Python",
       "Gemini"
     ],
-    "priority": 46
+    "priority": 46,
+    "cover": "/assets/project-covers/project-utility-bill-decoder.webp"
   },
   {
     "_type": "portfolioProject",
@@ -394,7 +417,8 @@
       "Prisma",
       "PostgreSQL"
     ],
-    "priority": 47
+    "priority": 47,
+    "cover": "/assets/project-covers/project-neighbourly.webp"
   },
   {
     "_type": "portfolioProject",
@@ -408,7 +432,8 @@
       "Web development"
     ],
     "relatedGithub": "https://github.com/Raazia-Imran/Student_Stress_Management_System.github.io",
-    "priority": 48
+    "priority": 48,
+    "cover": "/assets/project-covers/project-student-stress-management-system.webp"
   },
   {
     "_type": "portfolioProject",
@@ -423,7 +448,8 @@
       "Expo",
       "Supabase"
     ],
-    "priority": 49
+    "priority": 49,
+    "cover": "/assets/project-covers/project-devassist.webp"
   },
   {
     "_type": "portfolioProject",
@@ -436,7 +462,8 @@
     "technologies": [
       "Product design"
     ],
-    "priority": 50
+    "priority": 50,
+    "cover": "/assets/project-covers/project-qr-vehicle-contact.webp"
   },
   {
     "_type": "portfolioProject",
@@ -449,7 +476,8 @@
     "technologies": [
       "Huffman coding"
     ],
-    "priority": 51
+    "priority": 51,
+    "cover": "/assets/project-covers/project-armv9-huffman-compression.webp"
   },
   {
     "_type": "portfolioProject",
@@ -463,7 +491,8 @@
       "Python",
       "Tkinter"
     ],
-    "priority": 52
+    "priority": 52,
+    "cover": "/assets/project-covers/project-beat-safe.webp"
   },
   {
     "_type": "portfolioProject",
@@ -477,7 +506,8 @@
       "Python",
       "Matplotlib"
     ],
-    "priority": 53
+    "priority": 53,
+    "cover": "/assets/project-covers/project-stock-portfolio-tracker.webp"
   },
   {
     "_type": "portfolioProject",
@@ -491,7 +521,8 @@
       "Python",
       "Tkinter"
     ],
-    "priority": 54
+    "priority": 54,
+    "cover": "/assets/project-covers/project-chatmate.webp"
   },
   {
     "_type": "portfolioProject",
@@ -504,7 +535,8 @@
     "technologies": [
       "React Native"
     ],
-    "priority": 55
+    "priority": 55,
+    "cover": "/assets/project-covers/project-profile-app.webp"
   },
   {
     "_type": "portfolioProject",
@@ -518,7 +550,8 @@
       "HTML",
       "CSS"
     ],
-    "priority": 56
+    "priority": 56,
+    "cover": "/assets/project-covers/project-fruityfizz.webp"
   },
   {
     "_type": "portfolioProject",
@@ -533,7 +566,8 @@
       "CSS",
       "PHP"
     ],
-    "priority": 57
+    "priority": 57,
+    "cover": "/assets/project-covers/project-eduford.webp"
   },
   {
     "_type": "portfolioProject",
@@ -547,7 +581,8 @@
       "Unity",
       "C#"
     ],
-    "priority": 58
+    "priority": 58,
+    "cover": "/assets/project-covers/project-minesweeper.webp"
   },
   {
     "_type": "portfolioProject",
@@ -561,7 +596,8 @@
       "Unity",
       "C#"
     ],
-    "priority": 59
+    "priority": 59,
+    "cover": "/assets/project-covers/project-tetris.webp"
   },
   {
     "_type": "portfolioProject",
@@ -575,7 +611,8 @@
       "Unity",
       "C#"
     ],
-    "priority": 60
+    "priority": 60,
+    "cover": "/assets/project-covers/project-super-mario-bros.webp"
   },
   {
     "_type": "portfolioProject",
@@ -589,7 +626,8 @@
       "Unity",
       "C#"
     ],
-    "priority": 61
+    "priority": 61,
+    "cover": "/assets/project-covers/project-flappy-bird.webp"
   },
   {
     "_type": "portfolioProject",
@@ -603,7 +641,8 @@
       "Python",
       "Pygame"
     ],
-    "priority": 62
+    "priority": 62,
+    "cover": "/assets/project-covers/project-space-invaders.webp"
   },
   {
     "_type": "portfolioProject",
@@ -617,7 +656,8 @@
       "Python",
       "Tkinter"
     ],
-    "priority": 63
+    "priority": 63,
+    "cover": "/assets/project-covers/project-hangman.webp"
   },
   {
     "_type": "portfolioProject",
@@ -630,7 +670,8 @@
     "technologies": [
       "C++"
     ],
-    "priority": 64
+    "priority": 64,
+    "cover": "/assets/project-covers/project-c-practice-journal.webp"
   },
   {
     "_type": "portfolioProject",
@@ -643,7 +684,8 @@
     "technologies": [
       "JavaScript"
     ],
-    "priority": 65
+    "priority": 65,
+    "cover": "/assets/project-covers/project-javascript-practice-journal.webp"
   },
   {
     "_type": "portfolioProject",
@@ -655,7 +697,8 @@
     "technologies": [
       "Operating systems"
     ],
-    "priority": 66
+    "priority": 66,
+    "cover": "/assets/project-covers/project-mlfq-scheduler.webp"
   },
   {
     "_type": "portfolioSettings",

@@ -60,7 +60,10 @@ const credentialsHtml = credentialGroups.map(group =>
     (item.date ? '<time datetime="' + escape(item.date) + '">' + escape(item.date) + '</time>' : '') +
     '<details class="credential-details"><summary>View credential details</summary>' +
     (item.skills?.length ? '<p>Skills · ' + escape(item.skills.join(' · ')) + '</p>' : '') +
-    (item.sourceFile?.startsWith('/assets/credentials/') ? '<a class="underlink" href="' + escape(item.sourceFile) + '" download>Download certificate</a>' : '') +
+    (item.attachments?.length ? item.attachments : [{title:item.title,sourceFile:item.sourceFile}]).filter(file=>file.sourceFile?.startsWith('/assets/credentials/')).map(file=>
+      '<h4>' + escape(file.title) + '</h4><img class="credential-preview" loading="lazy" alt="' + escape(file.title) + '" src="' + escape(file.sourceFile) + '">' +
+      '<a class="underlink" href="' + escape(file.sourceFile) + '" download>Download document</a>'
+    ).join('') +
     (item.note ? '<p>' + escape(item.note) + '</p>' : '') +
     (item.credentialId ? '<p class="credential-id">Credential ID <code>' + escape(item.credentialId) + '</code></p>' : '') +
     (item.url && item.url.startsWith('https://') ? '<a class="underlink" href="' + escape(item.url) + '">Verify credential</a>' : '') + '</details></article>'
