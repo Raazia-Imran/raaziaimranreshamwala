@@ -83,7 +83,7 @@ try{
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px certifications overflow')
   await p.locator('#credential-search').fill('Q5V3JG7JD6M7')
   assert.equal(await p.locator('.credential:visible').count(),1)
-  assert.equal(await p.locator('.credential:visible a').getAttribute('href'),'https://coursera.org/verify/professional-cert/Q5V3JG7JD6M7')
+  assert.equal(await p.locator('.credential:visible a').filter({hasText:'Verify credential'}).getAttribute('href'),'https://coursera.org/verify/professional-cert/Q5V3JG7JD6M7')
   assert.deepEqual(errors,[])
   const sitemap=await p.request.get('http://localhost:8000/sitemap.xml')
   assert.ok((await sitemap.text()).includes('https://raaziaimranreshamwala.pages.dev/projects/'))
