@@ -20,7 +20,7 @@ jobs:
       - run: |
           npm install --no-save --ignore-scripts playwright-core@1.55.0
           mkdir public
-          cp -r assets projects gallery journey contact index.html projects.js site.js styles.css favicon.ico public/
+          cp -r assets projects gallery journey contact certifications index.html projects.js site.js styles.css favicon.ico public/
           node scripts/experience.mjs
           python3 -m http.server 8000 --directory public &
           node scripts/check-portfolio.mjs

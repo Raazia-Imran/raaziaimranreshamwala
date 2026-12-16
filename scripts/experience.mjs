@@ -44,10 +44,23 @@ const road = journey.map(item => '<li class="journey-stop"><details class="journ
   item.links.map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
+const credentials = JSON.parse(readFileSync('studio-src/credentials.json','utf8'))
+const credentialGroups = ['Professional programs','Courses & skills','Competitions & recognition','Events & workshops']
+const credentialsHtml = credentialGroups.map(group =>
+  '<section class="credential-section" data-group="' + escape(group) + '"><h2>' + escape(group) + '</h2><div class="credential-grid">' +
+  credentials.filter(item => item.group === group).map(item =>
+    '<article class="credential"><h3>' + escape(item.title) + '</h3><p>' + escape(item.issuer) + '</p>' +
+    (item.date ? '<time datetime="' + escape(item.date) + '">' + escape(item.date) + '</time>' : '') +
+    (item.note ? '<p>' + escape(item.note) + '</p>' : '') +
+    (item.credentialId ? '<p class="credential-id">Credential ID <code>' + escape(item.credentialId) + '</code></p>' : '') +
+    (item.url && item.url.startsWith('https://') ? '<a class="underlink" href="' + escape(item.url) + '">Verify credential</a>' : '') + '</article>'
+  ).join('') + '</div></section>'
+).join('\n')
+writePage('certifications/index.html', '<!-- CREDENTIALS -->', credentialsHtml)
 writePage('index.html', '<!-- HOME_PROJECTS -->', highlights)
 writePage('projects/index.html', '<!-- ALL_PROJECTS -->', archive)
 writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['/', '/journey/', '/projects/', '/gallery/', '/contact/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
+  ['/', '/journey/', '/projects/', '/gallery/', '/contact/', '/certifications/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
 writeFileSync('public/robots.txt', 'User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')
 const llmsIndex = readFileSync('llms.txt', 'utf8')
 writeFileSync('public/llms.txt', llmsIndex)

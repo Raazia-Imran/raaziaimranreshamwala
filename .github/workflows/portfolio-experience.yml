@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/publish-experience.mjs','studio-src/experience.js','studio-src/sanity.config.js','studio-src/journey.js','studio-src/journey.json','studio-src/albums.json','studio-src/album-photos/**','scripts/publish-journey.mjs','.github/workflows/portfolio-experience.yml']
+    paths: ['scripts/publish-experience.mjs','studio-src/experience.js','studio-src/sanity.config.js','studio-src/journey.js','studio-src/journey.json','studio-src/albums.json','studio-src/album-photos/**','scripts/publish-journey.mjs','scripts/publish-credentials-and-gallery.mjs','studio-src/credentials.json','studio-src/credential.js','.github/workflows/portfolio-experience.yml']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,10 @@ jobs:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
       - name: Publish Journey and event albums
         run: node scripts/publish-journey.mjs
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
+      - name: Publish certifications and revised gallery
+        run: node scripts/publish-credentials-and-gallery.mjs
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
       - name: Install Studio dependencies

@@ -155,7 +155,7 @@ addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
 async function sync(){
- try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
+ try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
@@ -340,7 +340,7 @@ document.addEventListener('click',event=>{
  const anchor=event.target.closest('a[href]');
  if(!anchor||event.defaultPrevented||anchor.target||anchor.hasAttribute('download')||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!motionOK())return;
  const url=new URL(anchor.href);
- if(url.origin!==location.origin||url.pathname===location.pathname||!['/','/projects/','/gallery/','/journey/','/contact/'].includes(url.pathname))return;
+ if(url.origin!==location.origin||url.pathname===location.pathname||!['/','/projects/','/gallery/','/journey/','/contact/','/certifications/'].includes(url.pathname))return;
  try{sessionStorage.setItem('rir-entry',url.pathname)}catch{}
 });
 
@@ -539,3 +539,47 @@ for(const preview of document.querySelectorAll('.business-card-preview')){
   },true);
  });
 }
+
+function renderCredentials(records){
+ const root=id('credentials');
+ for(const section of root.querySelectorAll('.credential-section')){
+  const cards=records.filter(item=>item.group===section.dataset.group).map(item=>{
+   const card=el('article','credential');
+   card.append(el('h3','',item.title),el('p','',item.issuer));
+   if(item.date)card.append(el('time','',item.date));
+   if(item.note)card.append(el('p','',item.note));
+   if(item.credentialId){const code=el('p','credential-id','Credential ID ');code.append(el('code','',item.credentialId));card.append(code)}
+   if(safe(item.url)){const anchor=link('Verify credential',item.url);anchor.className='underlink';card.append(anchor)}
+   return card;
+  });
+  section.querySelector('.credential-grid').replaceChildren(...cards);
+ }
+ id('credential-search').dispatchEvent(new Event('input'));
+}
+function setupCredentials(){
+ const root=id('credentials');
+ if(!root)return;
+ const search=id('credential-search'),group=id('credential-group'),count=id('credential-count');
+ const sections=[...root.querySelectorAll('.credential-section')];
+ group.append(...sections.map(section=>{const option=el('option','',section.dataset.group);option.value=section.dataset.group;return option}));
+ function filter(){
+  const query=search.value.toLowerCase().trim();
+  let visible=0;
+  for(const section of sections){
+   let shown=0;
+   for(const card of section.querySelectorAll('.credential')){
+    const match=(!group.value||group.value===section.dataset.group)&&card.textContent.toLowerCase().includes(query);
+    card.hidden=!match;
+    shown+=Number(match);
+   }
+   section.hidden=!shown;
+   visible+=shown;
+  }
+  count.textContent=visible===1?'1 credential':visible+' credentials';
+ }
+ search.addEventListener('input',filter);
+ group.addEventListener('change',filter);
+ id('credential-controls').hidden=false;
+ filter();
+}
+setupCredentials();

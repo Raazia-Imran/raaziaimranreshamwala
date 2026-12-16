@@ -1,3 +1,4 @@
+import {credential} from './credential.js'
 import {journeyMilestone,galleryAlbum} from './journey.js'
 import {experience,careerPath,milestone,portfolioSections} from './experience.js'
 import {defineConfig} from 'sanity'
@@ -126,11 +127,12 @@ export default defineConfig({
    S.documentTypeListItem('galleryAlbum').title('Event albums'),
    S.documentTypeListItem('galleryPhoto').title('Standalone photos')
   ])),
+  S.documentTypeListItem('portfolioCredential').title('Certifications'),
   S.listItem().title('Contact').child(S.list().title('Contact page').items([
    singleton(S,'Page heading & form','portfolioPage','page-contact'),
    singleton(S,'Contact address & delivery','portfolioSettings','portfolioSettings')
   ])),
   singleton(S,'Site settings & sharing','portfolioSettings','portfolioSettings')
  ])})],
- schema:{types:[project,gallery,galleryAlbum,journeyMilestone,settings,page,experience,careerPath,milestone,...portfolioSections]}
+ schema:{types:[project,gallery,galleryAlbum,journeyMilestone,credential,settings,page,experience,careerPath,milestone,...portfolioSections]}
 })

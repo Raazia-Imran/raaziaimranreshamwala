@@ -28,6 +28,7 @@ export const galleryAlbum = {
   type:'document',
   fields:[
     text('title','Event title'),
+    {name:'hidden',type:'boolean',title:'Hide this album from the gallery',initialValue:false},
     {name:'date',title:'Event date',type:'date'},
     text('description','Event story','text'),
     {name:'photos',title:'Photographs in display order',type:'array',validation:rule=>rule.required().min(1),of:[{

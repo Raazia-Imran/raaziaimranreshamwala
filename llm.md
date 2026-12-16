@@ -25,3 +25,5 @@ Raazia Imran Reshamwala is a software engineering student at NED University of E
 - [GitHub](https://github.com/Raazia-Imran)
 - [LinkedIn](https://www.linkedin.com/in/raazia-imran-reshamwala/)
 - [Google Scholar](https://scholar.google.com/citations?user=vpdse3sAAAAJ)
+
+- [Certifications](https://raaziaimranreshamwala.pages.dev/certifications/)

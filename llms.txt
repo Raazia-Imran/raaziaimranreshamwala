@@ -7,6 +7,7 @@
 - [Portfolio overview](https://raaziaimranreshamwala.pages.dev/): Software and research roles, selected work, and CVs.
 - [Portfolio summary in Markdown](https://raaziaimranreshamwala.pages.dev/llm.md): Overview, verified publication details, and project links.
 - [Project archive](https://raaziaimranreshamwala.pages.dev/projects/): Software, research, and delivered websites.
+- [Certifications](https://raaziaimranreshamwala.pages.dev/certifications/): Professional programs, courses, awards, and credential links.
 - [Career journey](https://raaziaimranreshamwala.pages.dev/journey/): Education, programming competitions, research, and publications.
 - [Contact](https://raaziaimranreshamwala.pages.dev/contact/): Collaboration enquiries, public professional profiles, and business card.
 
