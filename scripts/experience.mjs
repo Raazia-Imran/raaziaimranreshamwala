@@ -24,7 +24,7 @@ const highlights = experience.collections.map(({_key, title, projects: reference
 const archive = '<div class="static-projects">' + projects.map(project =>
   '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
   (project.doi || project.live || project.github ? '<a class="underlink" href="' + escape(project.doi || project.live || project.github) +
-  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</article>'
+  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</details></article>'
 ).join('') + '</div>'
 
 function writePage(path, marker, render) {
@@ -51,6 +51,9 @@ const credentialsHtml = credentialGroups.map(group =>
   credentials.filter(item => item.group === group).map(item =>
     '<article class="credential"><h3>' + escape(item.title) + '</h3><p>' + escape(item.issuer) + '</p>' +
     (item.date ? '<time datetime="' + escape(item.date) + '">' + escape(item.date) + '</time>' : '') +
+    '<details class="credential-details"><summary>View credential details</summary>' +
+    (item.skills?.length ? '<p>Skills · ' + escape(item.skills.join(' · ')) + '</p>' : '') +
+    (item.sourceFile?.startsWith('/assets/credentials/') ? '<a class="underlink" href="' + escape(item.sourceFile) + '" download>Download certificate</a>' : '') +
     (item.note ? '<p>' + escape(item.note) + '</p>' : '') +
     (item.credentialId ? '<p class="credential-id">Credential ID <code>' + escape(item.credentialId) + '</code></p>' : '') +
     (item.url && item.url.startsWith('https://') ? '<a class="underlink" href="' + escape(item.url) + '">Verify credential</a>' : '') + '</article>'

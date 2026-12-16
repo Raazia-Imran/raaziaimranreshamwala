@@ -45,7 +45,13 @@
   <p class="subtitle">Professional programs, courses, and recognition from competitions and events.</p>
   <div class="credential-controls" id="credential-controls" hidden>
     <label>Find a credential<input id="credential-search" type="search" placeholder="Search by title, issuer, or ID"></label>
-    <label>Category<select id="credential-group"><option value="">All categories</option></select></label>
+    <div class="credential-category"><label id="category-label" for="category-trigger">Category</label>
+      <select id="category-select" aria-labelledby="category-label" hidden><option value="">All categories</option></select>
+      <div id="category-picker" class="topic-picker">
+        <button id="category-trigger" class="topic-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="category-options" aria-labelledby="category-label category-current"><span class="topic-trigger-bubble" aria-hidden="true">✦</span><span id="category-current" class="topic-current">All categories</span><span class="topic-chevron" aria-hidden="true">⌄</span></button>
+        <div id="category-options" class="topic-menu" role="listbox" aria-labelledby="category-label" hidden></div>
+      </div>
+    </div>
   </div>
   <p id="credential-count" role="status"></p>
   <div id="credentials"><!-- CREDENTIALS --></div>

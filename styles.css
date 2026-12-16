@@ -397,3 +397,19 @@ html{scroll-padding-top:76px}
 .certifications-page h1{font-size:clamp(2.25rem,8.8vw,7rem);overflow-wrap:anywhere}
 .credential-controls{min-width:0}
 .credential-controls label{flex-basis:min(100%,235px)}
+
+/* Compact controls for the contact form and certification filter. */
+.topic-trigger{min-height:48px;padding:6px 12px;gap:9px;font-size:1rem;border-radius:12px}
+.topic-trigger-bubble,.topic-option-bubble{width:30px;height:30px;border-radius:9px;font-size:1rem}
+.topic-menu{top:calc(100% + 7px);gap:4px;padding:6px;border-radius:13px;max-height: min(290px,50vh);overflow:auto}
+.topic-option{min-height:44px;padding:4px 8px;gap:8px;border-radius:9px;font-size:.92rem}
+.topic-option-check{width:20px;height:20px;font-size:.75rem}
+.credential-category{flex:1 1 235px;min-width:0}
+.credential-controls .credential-category label{display:block;margin-bottom:6px}
+.credential-details summary{cursor:pointer;font-weight:700;padding-block:8px}
+.credential-preview{display:block;width:100%;height:auto;margin-block:8px;border-radius:6px}
+.credential-details .underlink{display:block;width:fit-content}
+
+.credential-category .topic-menu{z-index:25}
+.credential-category select[hidden]{display:none}
+.credential-details summary:focus-visible{outline:2px solid #744184;outline-offset:3px}

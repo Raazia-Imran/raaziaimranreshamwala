@@ -9,6 +9,10 @@ export const credential = {
   {name:'date',title:'Issue date',type:'string',description:'Use YYYY, YYYY-MM, or YYYY-MM-DD.'},
   {name:'credentialId',title:'Public credential ID',type:'string'},
   {name:'url',title:'Issuer verification URL',type:'url'},
+  {name:'skills',title:'Skills',type:'array',of:[{type:'string'}]},
+  {name:'preview',title:'Certificate preview',type:'image'},
+  {name:'download',title:'Certificate download',type:'file',options:{accept:'application/pdf,image/png,image/jpeg'}},
+  {name:'sourceFile',title:'Imported certificate image',type:'string',description:'Relative URL for the imported image. An uploaded preview or download takes precedence.'},
   {name:'note',title:'Notes',type:'text',rows:2}
  ],
  preview:{select:{title:'title',subtitle:'issuer'}}

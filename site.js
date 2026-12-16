@@ -89,10 +89,9 @@ id('contact-form')?.addEventListener('submit',async e=>{
  catch{id('form-status').textContent='Delivery failed. Please try again or use the Gmail link.'}finally{btn.disabled=false}
 });
 
-function setupTopicPicker(){
- const select=id('topic-select'),picker=id('topic-picker'),trigger=id('topic-trigger'),menu=id('topic-options');
+function setupTopicPicker(prefix='topic',symbols=['⌘','▱','◈','☕']){
+ const select=id(prefix+'-select'),picker=id(prefix+'-picker'),trigger=id(prefix+'-trigger'),menu=id(prefix+'-options');
  if(!select||!picker||!trigger||!menu)return;
- const symbols=['⌘','▱','◈','☕'];
  let options=[];
  function renderOptions(){
  menu.replaceChildren();
@@ -547,9 +546,25 @@ function renderCredentials(records){
    const card=el('article','credential');
    card.append(el('h3','',item.title),el('p','',item.issuer));
    if(item.date)card.append(el('time','',item.date));
-   if(item.note)card.append(el('p','',item.note));
-   if(item.credentialId){const code=el('p','credential-id','Credential ID ');code.append(el('code','',item.credentialId));card.append(code)}
-   if(safe(item.url)){const anchor=link('Verify credential',item.url);anchor.className='underlink';card.append(anchor)}
+   if(item.skills?.length)card.dataset.skills=item.skills.join(' ');
+   const details=el('details','credential-details');
+   details.append(el('summary','','View credential details'));
+   if(item.skills?.length)details.append(el('p','','Skills · '+item.skills.join(' · ')));
+   if(item.preview&&safe(item.preview)){
+    const image=el('img','credential-preview');
+    image.loading='lazy';image.alt=item.title+' certificate';
+    details.append(image);
+    details.addEventListener('toggle',()=>{if(details.open&&!image.hasAttribute('src'))image.src=item.preview});
+   }
+   if(item.download&&safe(item.download)){
+    const download=link('Download certificate',item.download);
+    download.className='underlink';download.download='';
+    details.append(download);
+   }
+   card.append(details);
+   if(item.note)details.append(el('p','',item.note));
+   if(item.credentialId){const code=el('p','credential-id','Credential ID ');code.append(el('code','',item.credentialId));details.append(code)}
+   if(safe(item.url)){const anchor=link('Verify credential',item.url);anchor.className='underlink';details.append(anchor)}
    return card;
   });
   section.querySelector('.credential-grid').replaceChildren(...cards);
@@ -559,7 +574,7 @@ function renderCredentials(records){
 function setupCredentials(){
  const root=id('credentials');
  if(!root)return;
- const search=id('credential-search'),group=id('credential-group'),count=id('credential-count');
+ const search=id('credential-search'),group=id('category-select'),count=id('credential-count');
  const sections=[...root.querySelectorAll('.credential-section')];
  group.append(...sections.map(section=>{const option=el('option','',section.dataset.group);option.value=section.dataset.group;return option}));
  function filter(){
@@ -568,7 +583,7 @@ function setupCredentials(){
   for(const section of sections){
    let shown=0;
    for(const card of section.querySelectorAll('.credential')){
-    const match=(!group.value||group.value===section.dataset.group)&&card.textContent.toLowerCase().includes(query);
+    const match=(!group.value||group.value===section.dataset.group)&&(card.textContent+' '+(card.dataset.skills||'')).toLowerCase().includes(query);
     card.hidden=!match;
     shown+=Number(match);
    }
@@ -577,6 +592,7 @@ function setupCredentials(){
   }
   count.textContent=visible===1?'1 credential':visible+' credentials';
  }
+ setupTopicPicker('category',['✦','▣','⌘','★','◈']);
  search.addEventListener('input',filter);
  group.addEventListener('change',filter);
  id('credential-controls').hidden=false;

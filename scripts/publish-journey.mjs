@@ -18,8 +18,9 @@ const heading = {
  description:'Milestones in software engineering and research, starting at NED in 2024.'
 }
 const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
-const documents = [heading, ...journey, ...credentials]
-const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216"]]._id'
+const certificatesPage = {_id:'page-certifications',_type:'portfolioPage',title:'Certifications page',heading:'Certifications',description:'Professional programs, courses, and recognition from competitions and events.'}
+const documents = [heading, certificatesPage, ...journey, ...credentials]
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications"]]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -56,6 +57,18 @@ if (missing(receipt)) {
   if (exists.has(id)) mutations.push({patch:{id,set:{summary}}})
  }
  mutations.push({createIfNotExists:{_id:receipt,_type:'portfolioPublicationReceipt'}})
+}
+const filesReceipt = 'portfolio-certificate-files-20261216'
+if (missing(filesReceipt)) {
+ for (const credential of credentials) {
+  if (!exists.has(credential._id)) continue
+  const defaults = {}
+  if (credential.sourceFile) defaults.sourceFile = credential.sourceFile
+  if (credential.skills?.length) defaults.skills = credential.skills
+  if (!Object.keys(defaults).length) continue
+  mutations.push({patch:{id:credential._id,setIfMissing:defaults}})
+ }
+ mutations.push({createIfNotExists:{_id:filesReceipt,_type:'portfolioPublicationReceipt'}})
 }
 if (mutations.length) {
  await request('data/mutate/production', {

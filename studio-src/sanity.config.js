@@ -61,6 +61,7 @@ const fieldsByPage={
  projects:new Set(['heading','description']),
  gallery:new Set(['heading','description','emptyMessage']),
  journey:new Set(['heading','description']),
+ certifications:new Set(['heading','description']),
  contact:new Set(['heading','description','emailLabel','contactTopics','businessCard'])
 }
 const page=doc('portfolioPage','Page content',[
@@ -100,6 +101,19 @@ const page=doc('portfolioPage','Page content',[
  }
 })))
 
+page.groups=[
+ {name:'heading',title:'Heading & introduction',default:true},
+ {name:'form',title:'Contact form'},
+ {name:'card',title:'Business card'},
+ {name:'navigation',title:'Navigation & footer'},
+ {name:'sections',title:'Home sections'}
+]
+for (const field of page.fields) {
+ field.group=field.name==='businessCard'?'card':
+  ['contactTopics','emailLabel'].includes(field.name)?'form':
+  /^(footer|galleryLabel|journeyLabel|projectsLabel|aboutLabel|contactLabel)/.test(field.name)?'navigation':
+  /^(hero|primaryLabel|secondaryLabel|sectionTitle|aboutTitle|communityTitle)/.test(field.name)?'sections':'heading'
+}
 const singleton=(S,title,type,id)=>S.listItem().title(title).child(S.document().schemaType(type).documentId(id))
 
 export default defineConfig({
@@ -127,7 +141,10 @@ export default defineConfig({
    S.documentTypeListItem('galleryAlbum').title('Event albums'),
    S.documentTypeListItem('galleryPhoto').title('Standalone photos')
   ])),
-  S.documentTypeListItem('portfolioCredential').title('Certifications'),
+  S.listItem().title('Certifications').child(S.list().title('Certifications page').items([
+   singleton(S,'Page heading & introduction','portfolioPage','page-certifications'),
+   S.documentTypeListItem('portfolioCredential').title('Certificates, skills & files')
+  ])),
   S.listItem().title('Contact').child(S.list().title('Contact page').items([
    singleton(S,'Page heading & form','portfolioPage','page-contact'),
    singleton(S,'Contact address & delivery','portfolioSettings','portfolioSettings')

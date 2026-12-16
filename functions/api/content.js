@@ -1,7 +1,7 @@
 export async function onRequestGet() {
  const query = `{
  "pages": *[_type=="portfolioPage"]{...,businessCard{heading,description,"front":front.asset->url,"back":back.asset->url,"pdf":pdf.asset->url}},
- "credentials": *[_type=="portfolioCredential"] | order(date desc,title asc){title,issuer,group,date,credentialId,note,url},
+ "credentials": *[_type=="portfolioCredential"] | order(date desc,title asc){title,issuer,group,date,credentialId,note,url,skills,"preview":coalesce(preview.asset->url,sourceFile),"download":coalesce(download.asset->url,preview.asset->url,sourceFile)},
  "milestones": *[_type=="journeyMilestone"] | order(year asc,order asc,title asc){_id,year,title,category,summary,description,links},
  "albums": *[_type=="galleryAlbum" && coalesce(hidden,false) == false && count(photos[defined(asset)]) > 0] | order(date desc,title asc){_id,title,date,description,"photos":photos[defined(asset)][]{_key,caption,altText,"image":asset->url}},
  "experience": *[_id=="portfolioExperience"][0]{..., "engineeringCV":engineering.cv.asset->url, "researchCV":research.cv.asset->url},
