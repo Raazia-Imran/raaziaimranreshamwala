@@ -75,7 +75,7 @@ function applySettings(){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
- if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
+ if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button[type=submit]').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
 }
 search?.addEventListener('input',render);
 id('dismiss').onclick=()=>dialog.close();
@@ -83,7 +83,7 @@ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();
 id('contact-form')?.addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form));
  if(!settings.web3formsKey){location.href=gmail()+'&su='+encodeURIComponent(data.topic)+'&body='+encodeURIComponent(data.message+'\n\n'+data.name+'\n'+data.email);return}
- const btn=form.querySelector('button');btn.disabled=true;
+ const btn=form.querySelector('button[type=submit]');btn.disabled=true;
  try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,access_key:settings.web3formsKey,subject:data.topic})});
  if(!res.ok||!(await res.json()).success)throw Error();id('form-status').textContent='Your message was sent.';form.reset()}
  catch{id('form-status').textContent='Delivery failed. Please try again or use the Gmail link.'}finally{btn.disabled=false}
