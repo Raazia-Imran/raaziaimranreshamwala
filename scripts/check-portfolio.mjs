@@ -87,6 +87,27 @@ try{
   await p.keyboard.press('ArrowDown')
   await p.keyboard.press('Enter')
   assert.equal(await p.locator('#topic-select').inputValue(),'Invite me for a talk')
+  let submitted
+  await p.route('https://formsubmit.co/ajax/**',route=>{
+   submitted=route.request().postDataJSON()
+   return route.fulfill({json:{success:'true'}})
+  })
+  await p.locator('input[name="name"]').fill('Layout test')
+  await p.locator('input[name="email"]').fill('visitor@example.com')
+  await p.locator('textarea[name="message"]').fill('Checking the contact form.')
+  await p.locator('#contact-form button[type="submit"]').click()
+  await p.getByText('Your message was sent. Thank you!',{exact:true}).waitFor()
+  assert.equal(submitted.email,'visitor@example.com')
+  assert.equal(submitted._subject,'Portfolio enquiry · Invite me for a talk')
+  await p.unroute('https://formsubmit.co/ajax/**')
+  await p.route('https://formsubmit.co/ajax/**',route=>route.fulfill({status:500,json:{success:false}}))
+  await p.locator('input[name="name"]').fill('Layout test')
+  await p.locator('input[name="email"]').fill('visitor@example.com')
+  await p.locator('textarea[name="message"]').fill('Keep this message after a failed send.')
+  await p.locator('#contact-form button[type="submit"]').click()
+  await p.getByText('Your message could not be sent. Please try again or use the email link below.',{exact:true}).waitFor()
+  assert.equal(await p.locator('textarea[name="message"]').inputValue(),'Keep this message after a failed send.')
+  assert.equal(await p.locator('#contact-form button[type="submit"]').isEnabled(),true)
   await p.locator('.business-card-preview[data-side="front"]').click()
   assert.ok(await p.getByRole('dialog').getByText('Business card front').isVisible())
   await p.keyboard.press('Escape')
@@ -116,5 +137,19 @@ try{
   assert.ok((await robots.text()).includes('User-agent: OAI-SearchBot'))
   console.log('Passed at '+width+'px')
   await p.close()
+ }
+ const sizes=[320,360,390,430,540,620,768,820,1024,1280,1440,1920,2560].map(width=>({width,height:900}))
+ sizes.push({width:568,height:320},{width:844,height:390})
+ for(const viewport of sizes){
+  const page=await browser.newPage({viewport,reducedMotion:'reduce'})
+  await page.route('**/api/content',route=>route.fulfill({json:{experience,projects,milestones}}))
+  for(const route of ['/','/projects/','/journey/','/gallery/','/certifications/','/contact/']){
+   await page.goto('http://localhost:8000'+route)
+   await page.locator('main').waitFor({state:'visible'})
+   await page.evaluate(()=>document.fonts.ready)
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' overflow at '+viewport.width+'×'+viewport.height)
+  }
+  await page.close()
+  console.log('All six pages passed layout checks at '+viewport.width+'×'+viewport.height)
  }
 } finally {await browser.close()}

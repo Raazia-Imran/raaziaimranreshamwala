@@ -23,7 +23,7 @@ const defaults = [
  {label:'LinkedIn',url:'https://www.linkedin.com/in/raazia-imran-reshamwala/'},
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
-let settings = {web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
+let settings = {contactService:'formsubmit',email:'raaziaimran2024@gmail.com'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -100,24 +100,45 @@ function render(){
   }));
  }
 }
-function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(settings.email||'raziamna2024@gmail.com')}
+function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(settings.email||'raaziaimran2024@gmail.com')}
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
  for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
- if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button[type=submit]').textContent=settings.web3formsKey?'Send message':'Open draft in Gmail'}
+ if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button[type=submit]').textContent='Send message'}
 }
 search?.addEventListener('input',render);
 id('dismiss').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-id('contact-form')?.addEventListener('submit',async e=>{
- e.preventDefault();const form=e.currentTarget,data=Object.fromEntries(new FormData(form));
- if(!settings.web3formsKey){location.href=gmail()+'&su='+encodeURIComponent(data.topic)+'&body='+encodeURIComponent(data.message+'\n\n'+data.name+'\n'+data.email);return}
- const btn=form.querySelector('button[type=submit]');btn.disabled=true;
- try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,access_key:settings.web3formsKey,subject:data.topic})});
- if(!res.ok||!(await res.json()).success)throw Error();id('form-status').textContent='Your message was sent.';form.reset()}
- catch{id('form-status').textContent='Delivery failed. Please try again or use the Gmail link.'}finally{btn.disabled=false}
+id('contact-form')?.addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget;
+ const data=Object.fromEntries(new FormData(form));
+ if(data._honey)return;
+ const button=form.querySelector('button[type=submit]');
+ const status=id('form-status');
+ button.disabled=true;
+ status.textContent='Sending your message…';
+ try{
+  const recipient=settings.email||'raaziaimran2024@gmail.com';
+  let endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(recipient);
+  let payload={...data,_subject:'Portfolio enquiry · '+data.topic,_template:'table',_url:location.href};
+  if(settings.contactService==='web3forms'&&settings.web3formsKey){
+   endpoint='https://api.web3forms.com/submit';
+   payload={...data,access_key:settings.web3formsKey,subject:'Portfolio enquiry · '+data.topic};
+  }
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+  const result=await response.json();
+  if(!response.ok||![true,'true'].includes(result.success))throw new Error('Delivery failed');
+  status.textContent='Your message was sent. Thank you!';
+  form.reset();
+  id('topic-select')?.dispatchEvent(new Event('change'));
+ }catch{
+  status.textContent='Your message could not be sent. Please try again or use the email link below.';
+ }finally{
+  button.disabled=false;
+ }
 });
 
 function setupTopicPicker(prefix='topic',symbols=['⌘','▱','◈','☕']){
@@ -185,7 +206,7 @@ addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
 async function sync(){
- try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
+ try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={contactService:'formsubmit',email:'raaziaimran2024@gmail.com',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);

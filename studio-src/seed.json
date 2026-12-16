@@ -704,7 +704,7 @@
     "_type": "portfolioSettings",
     "_id": "portfolioSettings",
     "title": "Portfolio settings",
-    "email": "raziamna2024@gmail.com",
+    "email": "raaziaimran2024@gmail.com",
     "homeTitle": "Hi, I’m Raazia.",
     "heroBio": "I build websites and software, research AI, and make things with the tech community in Karachi.",
     "aboutIntro": "I’m Raazia Imran Reshamwala, a Hafiz-e-Quran and software engineering student at NED University of Engineering and Technology in Karachi.",
@@ -738,9 +738,9 @@
         "description": "I contributed to NSC’s 30-day problem-solving bootcamp, part of the community’s work to help students develop their programming skills."
       }
     ],
-    "web3formsKey": "50185ba3-40fb-4d05-bc90-c1629d31bee1",
     "shareTitle": "Raazia Imran Reshamwala | Web Developer & Researcher",
-    "shareDescription": "Websites. Software. Research. Freelance & community work."
+    "shareDescription": "Websites. Software. Research. Freelance & community work.",
+    "contactService": "formsubmit"
   },
   {
     "_type": "portfolioPage",

@@ -36,6 +36,7 @@ const gallery=doc('galleryPhoto','Gallery photograph',[
 
 const settings=doc('portfolioSettings','Global settings',[
  field('email','string','Contact email'),
+ {name:'contactService',title:'Form delivery service',type:'string',options:{list:[{title:'FormSubmit (free)',value:'formsubmit'},{title:'Web3Forms',value:'web3forms'}]},initialValue:'formsubmit'},
  field('web3formsKey','string','Public Web3Forms access key'),
  field('heroBio','text','Homepage introduction'),
  field('heroImage','image','Homepage illustration'),
@@ -48,7 +49,7 @@ const settings=doc('portfolioSettings','Global settings',[
  field('shareDescription','text','Browser/share description'),
  {...field('shareImage','image','Social sharing banner (Open Graph / Twitter)'),description:'Upload the portrait-free 1200 × 630 banner used for link previews. The static site metadata is updated in index.html.'}
 ].map(definition=>({...definition,group:
- ['email','web3formsKey'].includes(definition.name)?'contact':definition.name.startsWith('share')?'sharing':'profile'
+ ['email','web3formsKey','contactService'].includes(definition.name)?'contact':definition.name.startsWith('share')?'sharing':'profile'
 })))
 settings.groups=[
  {name:'profile',title:'Bio, portraits & profiles',default:true},
