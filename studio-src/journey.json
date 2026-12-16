@@ -34,6 +34,16 @@
     ]
   },
   {
+    "_id": "journey-ned-community",
+    "_type": "journeyMilestone",
+    "year": 2025,
+    "order": 15,
+    "title": "Community Coordinator · NED Software Community",
+    "category": "Community leadership",
+    "summary": "May 2025–present · I help coordinate NED’s student software community.",
+    "description": "I help organize student software events and coordinate volunteers. My CodeSphere work is highlighted on the road below."
+  },
+  {
     "_type": "journeyMilestone",
     "_id": "journey-codesphere",
     "year": 2025,
@@ -51,13 +61,33 @@
     ]
   },
   {
+    "_id": "journey-bluenet",
+    "_type": "journeyMilestone",
+    "year": 2025,
+    "order": 30,
+    "title": "Full Stack Web Developer Intern · BlueNet Plus",
+    "category": "Internship",
+    "summary": "Dec 2025–Jan 2026 · Built a maritime membership and services platform.",
+    "description": "I built the React and TypeScript interface, implemented authentication and a real-time database with Supabase, and deployed the platform on Vercel."
+  },
+  {
+    "_id": "journey-rsi",
+    "_type": "journeyMilestone",
+    "year": 2026,
+    "order": 10,
+    "title": "Frontend Developer Intern and Team Lead · RS International",
+    "category": "Internship",
+    "summary": "Feb–Apr 2026 · Led frontend development for RSI Studio V2.",
+    "description": "I built the architecture for a 13-route application using Next.js, TypeScript, and Tailwind CSS. I developed responsive navigation and Framer Motion animations, and documented the handover."
+  },
+  {
     "_id": "journey-nc4scm",
     "_type": "journeyMilestone",
     "year": 2026,
     "order": 20,
     "title": "Joined NC4SCM",
     "category": "Digital infrastructure",
-    "summary": "I built the centre’s research website and the GCGC 2027 conference portal.",
+    "summary": "Jun 2026–present · Research Assistant for Web Development & Digital Infrastructure.",
     "description": "I joined the National Center for Sustainable Construction Materials in June 2026 as a research assistant focused on digital infrastructure. I designed and deployed its research website and worked on the GCGC 2027 conference portal. I maintain both platforms and use Sanity so the teams can update institutional and conference content.",
     "links": [
       {
@@ -96,7 +126,7 @@
     "order": 40,
     "title": "Started sustainable computing research",
     "category": "Undergraduate research",
-    "summary": "I joined an HEC-funded project on energy-efficient data centre cooling.",
+    "summary": "Jul 2026–present · Undergraduate Student Researcher at NED (HEC NRPU project No. 198895).",
     "description": "I joined the research team at NED in July 2026. My work on WISP-DC uses public MLPerf benchmark records to examine workload-specific GPU requirements, configuration feasibility, and reproducibility.",
     "links": [
       {
@@ -122,5 +152,15 @@
         "url": "/projects/?project=Dental%20object%20detection"
       }
     ]
+  },
+  {
+    "_id": "journey-fatima-ai",
+    "_type": "journeyMilestone",
+    "year": 2026,
+    "order": 60,
+    "title": "Undergraduate Research Fellow · Fatima Institute for Global AI Research",
+    "category": "Research fellowship",
+    "summary": "Dec 2026–present · Remote research fellowship.",
+    "description": "I joined the Fatima Institute for Global AI Research as an Undergraduate Research Fellow in December 2026."
   }
 ]

@@ -17,8 +17,9 @@ const heading = {
  _id:'page-journey', _type:'portfolioPage', title:'Journey page', heading:'Journey',
  description:'Milestones in software engineering and research, starting at NED in 2024.'
 }
-const documents = [heading, ...journey]
-const query = '*[_type in ["journeyMilestone","galleryAlbum"] || _id in ["page-journey", "drafts.page-journey"]]._id'
+const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
+const documents = [heading, ...journey, ...credentials]
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216"]]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -48,6 +49,14 @@ for (const album of albums.filter(album => missing(album._id))) {
  documents.push({...album,photos})
 }
 const mutations = documents.filter(doc => missing(doc._id)).map(doc => ({createIfNotExists:doc}))
+const receipt = 'portfolio-journey-experience-20261216'
+if (missing(receipt)) {
+ for (const id of ['journey-nc4scm', 'journey-wisp-dc']) {
+  const {summary} = journey.find(item => item._id === id)
+  if (exists.has(id)) mutations.push({patch:{id,set:{summary}}})
+ }
+ mutations.push({createIfNotExists:{_id:receipt,_type:'portfolioPublicationReceipt'}})
+}
 if (mutations.length) {
  await request('data/mutate/production', {
   method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})
