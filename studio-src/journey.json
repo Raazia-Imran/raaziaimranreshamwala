@@ -124,15 +124,20 @@
     "_type": "journeyMilestone",
     "year": 2026,
     "order": 40,
-    "title": "Started sustainable computing research",
-    "category": "Undergraduate research",
-    "summary": "Jul 2026–present · Undergraduate Student Researcher at NED (HEC NRPU project No. 198895).",
-    "description": "I joined the research team at NED in July 2026. My work on WISP-DC uses public MLPerf benchmark records to examine workload-specific GPU requirements, configuration feasibility, and reproducibility.",
+    "title": "Undergraduate Student Researcher · NED University",
+    "category": "Research experience",
+    "summary": "Jul 2026–present · Part-time, on-site · HEC NRPU Project No. 198895.",
+    "description": "I was appointed as an Undergraduate Student Researcher at NED University of Engineering & Technology under the Higher Education Commission’s National Research Programme for Universities (NRPU), Project No. 198895. My work includes WISP-DC, examining workload-specific GPU requirements, configuration feasibility, and reproducibility using public MLPerf benchmark records.",
     "links": [
       {
         "_key": "wisp",
         "label": "View WISP-DC in my portfolio",
         "url": "/projects/?project=WISP-DC"
+      },
+      {
+        "_key": "greendc",
+        "label": "Green Data Center project",
+        "url": "https://greendatacenter.vercel.app/"
       }
     ]
   },

@@ -45,7 +45,7 @@ const road = journey.map(item => '<li class="journey-stop"><details class="journ
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
 const credentials = JSON.parse(readFileSync('studio-src/credentials.json','utf8'))
-const credentialGroups = ['Professional programs','Courses & skills','Competitions & recognition','Events & workshops']
+const credentialGroups = ['Internships & Employment','Professional programs','Courses & skills','Competitions & recognition','Events & workshops']
 const credentialsHtml = credentialGroups.map(group =>
   '<section class="credential-section" data-group="' + escape(group) + '"><h2>' + escape(group) + '</h2><div class="credential-grid">' +
   credentials.filter(item => item.group === group).map(item =>

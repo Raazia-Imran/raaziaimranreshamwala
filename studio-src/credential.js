@@ -5,10 +5,11 @@ export const credential = {
  fields:[
   {name:'title',title:'Credential title',type:'string',validation:r=>r.required()},
   {name:'issuer',title:'Issuer',type:'string',validation:r=>r.required()},
-  {name:'group',title:'Category',type:'string',options:{list:['Professional programs','Courses & skills','Competitions & recognition','Events & workshops']},validation:r=>r.required()},
+  {name:'group',title:'Category',type:'string',options:{list:['Internships & Employment','Professional programs','Courses & skills','Competitions & recognition','Events & workshops']},validation:r=>r.required()},
   {name:'date',title:'Issue date',type:'string',description:'Use YYYY, YYYY-MM, or YYYY-MM-DD.'},
   {name:'credentialId',title:'Public credential ID',type:'string'},
   {name:'url',title:'Issuer verification URL',type:'url'},
+  {name:'journey',title:'Related Journey role',type:'reference',to:[{type:'journeyMilestone'}],description:'This document also appears in the linked Journey role. Use Internships & Employment for work documents.'},
   {name:'skills',title:'Skills',type:'array',of:[{type:'string'}]},
   {name:'preview',title:'Certificate preview',type:'image'},
   {name:'download',title:'Certificate download',type:'file',options:{accept:'application/pdf,image/png,image/jpeg'}},

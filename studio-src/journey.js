@@ -11,6 +11,7 @@ export const journeyMilestone = {
     text('category','Label'),
     text('summary','Card summary','text'),
     text('description','Full story','text'),
+    {name:'supportingDocuments',title:'Certificates & supporting documents',type:'array',of:[{type:'reference',to:[{type:'portfolioCredential'}]}],description:'Select an existing credential. You can also link a credential to this role from Certifications.'},
     {name:'links',title:'Related links',type:'array',of:[{
       type:'object',fields:[
         text('label','Link label'),

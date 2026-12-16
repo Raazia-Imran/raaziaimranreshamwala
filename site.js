@@ -29,6 +29,7 @@ function show(item,isPhoto=false){
  id('dialog-copy').textContent=[item.description||item.caption,item.status].filter(Boolean).join(' ');
  id('dialog-tools').textContent=(item.technologies||[]).join(' · ');
  dialog.querySelector('.photo')?.remove();
+ dialog.querySelector('.journey-documents')?.remove();
  const src=isPhoto?item.image:item.cover;
  if(safe(src)){const image=img(src,item.altText||item.title);image.className='photo';id('dialog-copy').before(image)}
  const links=id('dialog-links');links.replaceChildren();
@@ -36,6 +37,26 @@ function show(item,isPhoto=false){
   if(safe(url))links.append(link(label,url));
  }
  for(const entry of item.links||[])if(safe(entry.url))links.append(link(entry.label,entry.url));
+ if(item.documents?.length){
+  const section=el('section','journey-documents');
+  section.append(el('h3','','Certificates & supporting documents'));
+  for(const document of item.documents){
+   const details=el('details','credential-details');
+   details.append(el('summary','',document.title));
+   if(document.note)details.append(el('p','',document.note));
+   if(document.skills?.length)details.append(el('p','','Skills · '+document.skills.join(' · ')));
+   if(document.credentialId)details.append(el('p','','Credential ID '+document.credentialId));
+   if(safe(document.preview)){
+    const image=el('img','credential-preview');image.alt=document.title;
+    details.addEventListener('toggle',()=>{if(details.open&&!image.hasAttribute('src'))image.src=safe(document.preview)});
+    details.append(image);
+   }
+   if(safe(document.download)){const a=link('Download document',document.download);a.download='';details.append(a)}
+   if(safe(document.url))details.append(link('Verify credential',document.url));
+   section.append(details);
+  }
+  id('dialog-links').before(section);
+ }
  if(item.project)links.append(link(item.project,'/projects/?project='+encodeURIComponent(item.project)));
  if(!dialog.open)dialog.showModal();
 }
@@ -575,6 +596,10 @@ function setupCredentials(){
  const root=id('credentials');
  if(!root)return;
  const search=id('credential-search'),group=id('category-select'),count=id('credential-count');
+ if(!root.querySelector('[data-group="Internships & Employment"]')){
+  const section=el('section','credential-section');section.dataset.group='Internships & Employment';
+  section.append(el('h2','','Internships & Employment'),el('div','credential-grid'));root.prepend(section);
+ }
  const sections=[...root.querySelectorAll('.credential-section')];
  group.append(...sections.map(section=>{const option=el('option','',section.dataset.group);option.value=section.dataset.group;return option}));
  function filter(){

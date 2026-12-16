@@ -20,7 +20,7 @@ const heading = {
 const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
 const certificatesPage = {_id:'page-certifications',_type:'portfolioPage',title:'Certifications page',heading:'Certifications',description:'Professional programs, courses, and recognition from competitions and events.'}
 const documents = [heading, certificatesPage, ...journey, ...credentials]
-const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications"]]._id'
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216"]]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -69,6 +69,16 @@ if (missing(filesReceipt)) {
   mutations.push({patch:{id:credential._id,setIfMissing:defaults}})
  }
  mutations.push({createIfNotExists:{_id:filesReceipt,_type:'portfolioPublicationReceipt'}})
+}
+const workReceipt = 'portfolio-work-documents-20261216'
+if (missing(workReceipt)) {
+ const updated = journey.find(item => item._id === 'journey-wisp-dc')
+ const {title,category,summary,description,links} = updated
+ if(exists.has(updated._id)) mutations.push({patch:{id:updated._id,set:{title,category,summary,description,links}}})
+ for(const document of credentials.filter(item=>item.journey)){
+  if(exists.has(document._id)) mutations.push({patch:{id:document._id,set:{group:document.group,sourceFile:document.sourceFile,journey:document.journey}}})
+ }
+ mutations.push({createIfNotExists:{_id:workReceipt,_type:'portfolioPublicationReceipt'}})
 }
 if (mutations.length) {
  await request('data/mutate/production', {
