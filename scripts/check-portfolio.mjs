@@ -69,7 +69,7 @@ try{
   await p.locator('.journey-documents summary').click()
   assert.equal(await p.locator('.journey-documents img').count(),2)
   assert.equal(await p.locator('.journey-documents a[download]').count(),2)
-  assert.ok((await p.locator('.journey-documents img').first().getAttribute('src')).endsWith('rs-completion-v2.webp'))
+  await p.locator('.journey-documents img[src$="rs-completion-v2.webp"]').waitFor({state:'visible'})
   await p.keyboard.press('Escape')
   await p.getByRole('button',{name:/Joined NC4SCM/}).click()
   assert.equal(await p.getByRole('link',{name:'GCGC 2027 conference'}).getAttribute('href'),'https://gcgc.nc4scm.com/')
