@@ -394,3 +394,6 @@ html{scroll-padding-top:76px}
 .credential time{display:block;color:#593364}
 .credential-id code{font-size:.8rem}
 .credential .underlink{display:inline-block;margin-top:5px}
+.certifications-page h1{font-size:clamp(2.25rem,8.8vw,7rem);overflow-wrap:anywhere}
+.credential-controls{min-width:0}
+.credential-controls label{flex-basis:min(100%,235px)}
