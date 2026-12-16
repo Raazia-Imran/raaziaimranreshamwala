@@ -24,7 +24,7 @@ const highlights = experience.collections.map(({_key, title, projects: reference
 const archive = '<div class="static-projects">' + projects.map(project =>
   '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
   (project.doi || project.live || project.github ? '<a class="underlink" href="' + escape(project.doi || project.live || project.github) +
-  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</details></article>'
+  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</article>'
 ).join('') + '</div>'
 
 function writePage(path, marker, render) {
@@ -41,7 +41,7 @@ function writePage(path, marker, render) {
 const road = journey.map(item => '<li class="journey-stop"><details class="journey-card"><summary>' +
   '<time class="journey-year" datetime="' + item.year + '">' + item.year + '</time> ' +
   '<strong class="journey-name">' + escape(item.title) + '</strong></summary><p>' + escape(item.description) + '</p>' +
-  item.links.map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
+  (item.links || []).map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
 const credentials = JSON.parse(readFileSync('studio-src/credentials.json','utf8'))
@@ -56,7 +56,7 @@ const credentialsHtml = credentialGroups.map(group =>
     (item.sourceFile?.startsWith('/assets/credentials/') ? '<a class="underlink" href="' + escape(item.sourceFile) + '" download>Download certificate</a>' : '') +
     (item.note ? '<p>' + escape(item.note) + '</p>' : '') +
     (item.credentialId ? '<p class="credential-id">Credential ID <code>' + escape(item.credentialId) + '</code></p>' : '') +
-    (item.url && item.url.startsWith('https://') ? '<a class="underlink" href="' + escape(item.url) + '">Verify credential</a>' : '') + '</article>'
+    (item.url && item.url.startsWith('https://') ? '<a class="underlink" href="' + escape(item.url) + '">Verify credential</a>' : '') + '</details></article>'
   ).join('') + '</div></section>'
 ).join('\n')
 writePage('certifications/index.html', '<!-- CREDENTIALS -->', credentialsHtml)
