@@ -2,6 +2,13 @@ import {readFileSync, writeFileSync} from 'node:fs'
 
 const experience = JSON.parse(readFileSync('studio-src/experience.json', 'utf8'))
 const journey = JSON.parse(readFileSync('studio-src/journey.json', 'utf8'))
+const credentialRecords = JSON.parse(readFileSync('studio-src/credentials.json','utf8')).filter(item=>!item.hidden)
+for (const milestone of journey) {
+ milestone.documents = credentialRecords.filter(item=>item.journey?._ref===milestone._id).map(item=>({
+  ...item,preview:item.sourceFile,download:item.sourceFile,
+  attachments:item.attachments?.map(file=>({...file,preview:file.sourceFile,download:file.sourceFile}))
+ }))
+}
 const projects = JSON.parse(readFileSync('studio-src/seed.json', 'utf8')).filter(project => project._type === 'portfolioProject')
 const byId = new Map(projects.map(project => [project._id, project]))
 const origin = 'https://raaziaimranreshamwala.pages.dev'
@@ -44,7 +51,7 @@ const road = journey.map(item => '<li class="journey-stop"><details class="journ
   (item.links || []).map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
-const credentials = JSON.parse(readFileSync('studio-src/credentials.json','utf8'))
+const credentials = credentialRecords
 const credentialGroups = ['Internships & Employment','Professional programs','Courses & skills','Competitions & recognition','Events & workshops']
 const credentialsHtml = credentialGroups.map(group =>
   '<section class="credential-section" data-group="' + escape(group) + '"><h2>' + escape(group) + '</h2><div class="credential-grid">' +

@@ -20,7 +20,7 @@ const heading = {
 const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
 const certificatesPage = {_id:'page-certifications',_type:'portfolioPage',title:'Certifications page',heading:'Certifications',description:'Professional programs, courses, and recognition from competitions and events.'}
 const documents = [heading, certificatesPage, ...journey, ...credentials]
-const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"]]._id'
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"] || _id == "portfolio-project-covers-work-fix-20261217"]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -89,6 +89,18 @@ if (missing('portfolio-certificate-attachments-second-20261216')) {
   if(exists.has(id)) mutations.push({patch:{id,set:fields}})
  }
  mutations.push({createIfNotExists:{_id:'portfolio-certificate-attachments-second-20261216',_type:'portfolioPublicationReceipt'}})
+}
+if (missing('portfolio-project-covers-work-fix-20261217')) {
+ for(const id of ['credential-rsi-w26','credential-rsi-recommendation','credential-bluenet-internship']){
+  const desired=credentials.find(item=>item._id===id)
+  const {_id,_type,...fields}=desired
+  mutations.push({patch:{id,set:fields}})
+ }
+ for(const id of ['journey-wisp-dc','journey-rsi']){
+  const desired=journey.find(item=>item._id===id)
+  mutations.push({patch:{id,set:{links:desired.links}}})
+ }
+ mutations.push({createIfNotExists:{_id:'portfolio-project-covers-work-fix-20261217',_type:'portfolioPublicationReceipt'}})
 }
 if (mutations.length) {
  await request('data/mutate/production', {

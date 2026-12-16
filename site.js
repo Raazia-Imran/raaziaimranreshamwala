@@ -1,3 +1,18 @@
+function appendCredentialFiles(container,record){
+ const attachments=record.attachments?.length?record.attachments:[{title:record.title,preview:record.preview,download:record.download}];
+ for(const attachment of attachments){
+  if(record.attachments?.length)container.append(el('h4','',attachment.title));
+  if(safe(attachment.preview)){
+   const image=el('img','credential-preview');image.alt=attachment.title||record.title;image.loading='lazy';
+   container.addEventListener('toggle',()=>{if(container.open&&!image.hasAttribute('src'))image.src=safe(attachment.preview)});
+   container.append(image);
+  }
+  if(safe(attachment.download)){
+   const download=link('Download '+(attachment.title||'certificate'),attachment.download);
+   download.className='underlink';download.download='';container.append(download);
+  }
+ }
+}
 'use strict';
 const id = key => document.getElementById(key);
 const dialog = id('project-dialog');
@@ -46,12 +61,7 @@ function show(item,isPhoto=false){
    if(document.note)details.append(el('p','',document.note));
    if(document.skills?.length)details.append(el('p','','Skills · '+document.skills.join(' · ')));
    if(document.credentialId)details.append(el('p','','Credential ID '+document.credentialId));
-   if(safe(document.preview)){
-    const image=el('img','credential-preview');image.alt=document.title;
-    details.addEventListener('toggle',()=>{if(details.open&&!image.hasAttribute('src'))image.src=safe(document.preview)});
-    details.append(image);
-   }
-   if(safe(document.download)){const a=link('Download document',document.download);a.download='';details.append(a)}
+   appendCredentialFiles(details,document);
    if(safe(document.url))details.append(link('Verify credential',document.url));
    section.append(details);
   }
@@ -175,7 +185,7 @@ addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
 async function sync(){
- try{const r=await fetch('/api/content');if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
+ try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={web3formsKey:'50185ba3-40fb-4d05-bc90-c1629d31bee1',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
@@ -571,17 +581,7 @@ function renderCredentials(records){
    const details=el('details','credential-details');
    details.append(el('summary','','View credential details'));
    if(item.skills?.length)details.append(el('p','','Skills · '+item.skills.join(' · ')));
-   if(item.preview&&safe(item.preview)){
-    const image=el('img','credential-preview');
-    image.loading='lazy';image.alt=item.title+' certificate';
-    details.append(image);
-    details.addEventListener('toggle',()=>{if(details.open&&!image.hasAttribute('src'))image.src=item.preview});
-   }
-   if(item.download&&safe(item.download)){
-    const download=link('Download certificate',item.download);
-    download.className='underlink';download.download='';
-    details.append(download);
-   }
+   appendCredentialFiles(details,item);
    card.append(details);
    if(item.note)details.append(el('p','',item.note));
    if(item.credentialId){const code=el('p','credential-id','Credential ID ');code.append(el('code','',item.credentialId));details.append(code)}

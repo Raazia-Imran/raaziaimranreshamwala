@@ -78,7 +78,14 @@
     "title": "Frontend Developer Intern and Team Lead · RS International",
     "category": "Internship",
     "summary": "Feb–Apr 2026 · Led frontend development for RSI Studio V2.",
-    "description": "I built the architecture for a 13-route application using Next.js, TypeScript, and Tailwind CSS. I developed responsive navigation and Framer Motion animations, and documented the handover."
+    "description": "I built the architecture for a 13-route application using Next.js, TypeScript, and Tailwind CSS. I developed responsive navigation and Framer Motion animations, and documented the handover.",
+    "links": [
+      {
+        "_key": "website",
+        "label": "View internship project",
+        "url": "https://rsi-studio-v2.vercel.app/"
+      }
+    ]
   },
   {
     "_id": "journey-nc4scm",
@@ -130,14 +137,14 @@
     "description": "I was appointed as an Undergraduate Student Researcher at NED University of Engineering & Technology under the Higher Education Commission’s National Research Programme for Universities (NRPU), Project No. 198895. My work includes WISP-DC, examining workload-specific GPU requirements, configuration feasibility, and reproducibility using public MLPerf benchmark records.",
     "links": [
       {
+        "_key": "greendc",
+        "label": "Visit HEC NRPU project website",
+        "url": "https://greendatacenter.vercel.app/"
+      },
+      {
         "_key": "wisp",
         "label": "View WISP-DC in my portfolio",
         "url": "/projects/?project=WISP-DC"
-      },
-      {
-        "_key": "greendc",
-        "label": "Green Data Center project",
-        "url": "https://greendatacenter.vercel.app/"
       }
     ]
   },

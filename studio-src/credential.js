@@ -3,6 +3,8 @@ export const credential = {
  title:'Credential',
  type:'document',
  fields:[
+  {name:'hidden',title:'Hide this record',type:'boolean',initialValue:false},
+  {name:'attachments',title:'Supporting documents',type:'array',of:[{type:'object',fields:[{name:'title',title:'Document title',type:'string'},{name:'preview',title:'Preview image',type:'image'},{name:'download',title:'Downloadable file',type:'file'},{name:'sourceFile',title:'Imported file URL',type:'string'}]}]},
   {name:'title',title:'Credential title',type:'string',validation:r=>r.required()},
   {name:'issuer',title:'Issuer',type:'string',validation:r=>r.required()},
   {name:'group',title:'Category',type:'string',options:{list:['Internships & Employment','Professional programs','Courses & skills','Competitions & recognition','Events & workshops']},validation:r=>r.required()},
