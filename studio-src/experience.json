@@ -27,7 +27,7 @@
   "research": {
     "_type": "careerPath",
     "title": "Researcher",
-    "summary": "My applied AI research covers the security and productivity of AI-assisted coding, dental X-ray detection for ICONICS, and GPU workload analysis using MLPerf data.",
+    "summary": "My research interests lie in applied AI and machine learning, with a focus on healthcare AI, medical image analysis, responsible AI, software security, developer productivity, and sustainable computing. My work includes analysing AI-generated code, studying dental findings in panoramic X-rays, and evaluating GPU workloads using MLPerf data.",
     "skills": [
       "Python",
       "Data analysis",

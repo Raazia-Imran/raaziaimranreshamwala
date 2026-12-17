@@ -30,7 +30,7 @@ for (const document of result.experiences) {
   research:'I study how AI tools affect developers, where dental X-ray models miss findings, and which GPUs suit different workloads.'
  }
  for (const role of ['engineering','research']) {
-  if (document[role]?.summary === previous[role]) set[role + '.summary'] = defaults[role].summary
+  if (document[role]?.summary === previous[role] || (role==='research' && document[role]?.summary === 'My applied AI research covers the security and productivity of AI-assisted coding, dental X-ray detection for ICONICS, and GPU workload analysis using MLPerf data.')) set[role + '.summary'] = defaults[role].summary
  }
  mutations.push({patch:{
   id:document._id,
