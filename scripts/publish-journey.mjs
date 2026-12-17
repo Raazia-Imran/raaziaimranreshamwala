@@ -179,3 +179,16 @@ if(!wasPruned.result){
  mutations.push({createIfNotExists:{_id:removalReceipt,_type:'portfolioPublicationReceipt'}})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
 }
+
+const gamesReceipt='portfolio-game-report-artwork-20261217'
+const gamesFound=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+gamesReceipt+'"][0]._id'))
+if(!gamesFound.result){
+ const ids=["super-mario-bros","flappy-bird","minesweeper","tetris","hangman","space-invaders"]
+ const changes=[]
+ for(const id of ids){
+  const {document}=await request('assets/images/production?filename='+id+'.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile('assets/game-report/'+id+'.webp')})
+  changes.push({patch:{id:'project-'+id,set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}})
+ }
+ changes.push({createIfNotExists:{_id:gamesReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:changes})})
+}

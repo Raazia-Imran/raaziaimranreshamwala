@@ -206,7 +206,7 @@ const projects = [
       "Web development"
     ],
     "priority": 2,
-    "cover": "/assets/project-covers/project-evacrate.webp"
+    "cover": "https://cdn.sanity.io/images/b6pvf5uh/production/9eafa9e1c732bc1d3344949157fef1edd5427d8f-1600x851.webp"
   },
   {
     "title": "CanSat Explorer",
@@ -372,7 +372,7 @@ const projects = [
       "C#"
     ],
     "priority": 58,
-    "cover": "/assets/project-covers/project-minesweeper.webp"
+    "cover": "/assets/game-report/minesweeper.webp"
   },
   {
     "title": "Tetris",
@@ -386,7 +386,7 @@ const projects = [
       "C#"
     ],
     "priority": 59,
-    "cover": "/assets/project-covers/project-tetris.webp"
+    "cover": "/assets/game-report/tetris.webp"
   },
   {
     "title": "Super Mario Bros.",
@@ -400,7 +400,7 @@ const projects = [
       "C#"
     ],
     "priority": 60,
-    "cover": "/assets/project-covers/project-super-mario-bros.webp"
+    "cover": "/assets/game-report/super-mario-bros.webp"
   },
   {
     "title": "Flappy Bird",
@@ -414,7 +414,7 @@ const projects = [
       "C#"
     ],
     "priority": 61,
-    "cover": "/assets/project-covers/project-flappy-bird.webp"
+    "cover": "/assets/game-report/flappy-bird.webp"
   },
   {
     "title": "Space Invaders",
@@ -428,7 +428,7 @@ const projects = [
       "Pygame"
     ],
     "priority": 62,
-    "cover": "/assets/project-covers/project-space-invaders.webp"
+    "cover": "/assets/game-report/space-invaders.webp"
   },
   {
     "title": "Hangman",
@@ -442,6 +442,6 @@ const projects = [
       "Tkinter"
     ],
     "priority": 63,
-    "cover": "/assets/project-covers/project-hangman.webp"
+    "cover": "/assets/game-report/hangman.webp"
   }
 ];
