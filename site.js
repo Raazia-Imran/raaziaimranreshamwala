@@ -24,6 +24,7 @@ const defaults = [
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
 let settings = {contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
+let journeyFilter='All';
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -496,7 +497,6 @@ function journeyRoleInfo(item){
  const status=item.isCurrent?'Current role':item.endDate?'Completed':'';
  return [item.workType,range,status].filter(Boolean).join(' · ');
 }
-let journeyFilter='All';
 function renderJourneyFilters(){
  const root=id('journey-filters');
  if(!root)return;
