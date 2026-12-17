@@ -420,3 +420,19 @@ html{scroll-padding-top:76px}
 
 /* Keep role switching stable and align both door frames. */
 @media(min-width:621px){#doors{align-items:stretch}.portal{display:grid;grid-template-rows:1fr auto}.frame{height:100%}.inside{height:100%}}
+
+/* Fit both role doors and their CV controls on typical laptop displays. */
+@media (min-width: 821px) {
+ #roles{padding:30px 0 35px}
+ #roles h2{font-size:clamp(2.4rem,4.5vw,4rem);margin-bottom:22px}
+ #doors{max-width:760px;gap:clamp(35px,6vw,90px)}
+ #roles .inside{min-height:380px;padding:40px 7% 20px;gap:10px}
+ #roles .inside h3{font-size:1.55rem}
+ #roles .inside p{font-size:.92rem;line-height:1.35}
+ #roles .door-icon{width:60px}
+ #roles .face{gap:14px}
+ #roles .face strong{font-size:clamp(2rem,3vw,3rem)}
+ #roles .tiles{gap:5px}
+ #roles .cv{padding-top:17px}
+ #roles .cv strong{font-size:1.05rem}
+}
