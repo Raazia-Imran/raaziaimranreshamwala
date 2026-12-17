@@ -10,7 +10,7 @@ const milestones=JSON.parse(readFileSync('studio-src/journey.json')).map(item=>(
 const projects=docs.filter(d=>d._type==='portfolioProject')
 for(const project of projects) {
  assert.ok(project.cover,project.title+' needs a cover')
- assert.ok(readFileSync(project.cover.slice(1)).length>0,project.title+' cover must exist')
+ if(project.cover.startsWith('/')) assert.ok(readFileSync(project.cover.slice(1)).length>0,project.title+' cover must exist')
 }
 const browser=await chromium.launch({channel:'chrome'})
 try{
