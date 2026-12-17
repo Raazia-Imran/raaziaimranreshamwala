@@ -25,7 +25,7 @@ const projects = [
       "React"
     ],
     "priority": 3,
-    "cover": "/assets/project-covers/project-hosh-integrity.webp"
+    "cover": "/assets/custom-covers/project-hosh-integrity.webp"
   },
   {
     "title": "WISP-DC",
@@ -54,7 +54,7 @@ const projects = [
       "Supabase"
     ],
     "priority": 7,
-    "cover": "/assets/project-covers/project-samajh.webp"
+    "cover": "/assets/custom-covers/project-samajh.webp"
   },
   {
     "title": "AI-generated code",
@@ -68,7 +68,7 @@ const projects = [
     ],
     "priority": 5,
     "doi": "https://doi.org/10.1007/s43681-026-01203-2",
-    "cover": "/assets/ethics.webp"
+    "cover": "/assets/custom-covers/project-ai-generated-code.webp"
   },
   {
     "title": "Dental object detection",
@@ -82,7 +82,7 @@ const projects = [
     ],
     "priority": 6,
     "status": "Accepted at ICONICS 2026 · Presenting author · Publication forthcoming",
-    "cover": "/assets/project-covers/project-dental-object-detection.webp"
+    "cover": "/assets/custom-covers/project-dental-object-detection.webp"
   },
   {
     "title": "CodeSphere 2.0",
@@ -96,7 +96,7 @@ const projects = [
       "Volunteering"
     ],
     "priority": 26,
-    "cover": "/assets/project-covers/project-codesphere-2-0.webp"
+    "cover": "/assets/custom-covers/project-codesphere-2-0.webp"
   },
   {
     "title": "Problem Solving Bootcamp 1.0",
@@ -109,7 +109,7 @@ const projects = [
       "Peer learning"
     ],
     "priority": 27,
-    "cover": "/assets/project-covers/project-problem-solving-bootcamp-1-0.webp"
+    "cover": "/assets/custom-covers/project-problem-solving-bootcamp-1-0.webp"
   },
   {
     "title": "Imran Autos",
@@ -137,7 +137,7 @@ const projects = [
       "n8n"
     ],
     "priority": 8,
-    "cover": "/assets/project-covers/project-obe-tracex.webp"
+    "cover": "/assets/custom-covers/project-obe-tracex.webp"
   },
   {
     "title": "National Center for Sustainable Construction Materials",
@@ -233,7 +233,7 @@ const projects = [
       "Telemetry"
     ],
     "priority": 36,
-    "cover": "/assets/project-covers/project-cansat-explorer.webp"
+    "cover": "/assets/custom-covers/project-cansat-explorer.webp"
   },
   {
     "title": "Monsoon Listener",
@@ -259,7 +259,7 @@ const projects = [
       "Data structures"
     ],
     "priority": 38,
-    "cover": "/assets/project-covers/project-clinixtech.webp"
+    "cover": "/assets/custom-covers/project-clinixtech.webp"
   },
   {
     "title": "KitabiBuddy",
@@ -301,7 +301,7 @@ const projects = [
       "Web development"
     ],
     "priority": 41,
-    "cover": "/assets/project-covers/project-bluenet.webp"
+    "cover": "/assets/custom-covers/project-bluenet.webp"
   },
   {
     "title": "RS International / Studio X",
@@ -315,7 +315,7 @@ const projects = [
       "TypeScript"
     ],
     "priority": 42,
-    "cover": "/assets/project-covers/project-rs-international-studio-x.webp"
+    "cover": "/assets/custom-covers/project-rs-international-studio-x.webp"
   },
   {
     "title": "Sharing GPUs for inference",
@@ -354,7 +354,7 @@ const projects = [
       "Open resources"
     ],
     "priority": 45,
-    "cover": "/assets/project-covers/project-ned-software-engineering-study-library.webp"
+    "cover": "/assets/custom-covers/project-ned-software-engineering-study-library.webp"
   },
   {
     "title": "Utility Bill Decoder",
@@ -383,7 +383,7 @@ const projects = [
       "PostgreSQL"
     ],
     "priority": 47,
-    "cover": "/assets/project-covers/project-neighbourly.webp"
+    "cover": "/assets/custom-covers/project-neighbourly.webp"
   },
   {
     "title": "Student Stress Management System",
@@ -452,7 +452,7 @@ const projects = [
       "Tkinter"
     ],
     "priority": 52,
-    "cover": "/assets/project-covers/project-beat-safe.webp"
+    "cover": "/assets/custom-covers/project-beat-safe.webp"
   },
   {
     "title": "Stock Portfolio Tracker",

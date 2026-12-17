@@ -140,3 +140,19 @@ if (!coverPublished.result) {
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:images})})
  console.log('Published '+(images.length-1)+' editable project images.')
 }
+
+const customReceipt='portfolio-user-covers-20261217'
+const customPublished=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+customReceipt+'"][0]._id'))
+if(!customPublished.result){
+ const covers=["project-beat-safe","project-neighbourly","project-ned-software-engineering-study-library","project-rs-international-studio-x","project-bluenet","project-clinixtech","project-problem-solving-bootcamp-1-0","project-codesphere-2-0","project-cansat-explorer","project-samajh","project-obe-tracex","project-dental-object-detection","project-ai-generated-code","project-hosh-integrity"]
+ const result=await request('data/query/production?query='+encodeURIComponent('*[_id in $ids]{_id,_rev}')+'&$ids='+encodeURIComponent(JSON.stringify(covers)))
+ const mutations=[]
+ for(const project of result.result){
+  const filename='assets/custom-covers/'+project._id+'.webp'
+  const {document}=await request('assets/images/production?filename='+project._id+'.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile(filename)})
+  mutations.push({patch:{id:project._id,ifRevisionID:project._rev,set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}})
+ }
+ if(mutations.length!==covers.length)throw new Error('Missing project records, refusing partial update')
+ mutations.push({createIfNotExists:{_id:customReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
+}
