@@ -129,7 +129,8 @@ id('contact-form')?.addEventListener('submit',async event=>{
   let payload={...data,_subject:'Portfolio enquiry · '+data.topic,_template:'table',_url:location.href};
   if(settings.contactService==='web3forms'&&settings.web3formsKey){
    endpoint='https://api.web3forms.com/submit';
-   payload={...data,access_key:settings.web3formsKey,subject:'Portfolio enquiry · '+data.topic};
+   const {name,email,topic,message}=data;
+   payload={name,email,topic,message,botcheck:false,access_key:settings.web3formsKey,subject:'Portfolio enquiry · '+topic};
   }
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});
   const result=await response.json();
