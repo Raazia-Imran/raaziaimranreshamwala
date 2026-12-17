@@ -192,3 +192,10 @@ if(!gamesFound.result){
  changes.push({createIfNotExists:{_id:gamesReceipt,_type:'portfolioPublicationReceipt'}})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:changes})})
 }
+
+const kitabiReceipt='portfolio-kitabibuddy-logo-20261217'
+const kitabiFound=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+kitabiReceipt+'"][0]._id'))
+if(!kitabiFound.result){
+ const {document}=await request('assets/images/production?filename=kitabibuddy-logo.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile('assets/custom-covers/kitabibuddy-logo.webp')})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:[{patch:{id:'project-kitabibuddy',set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}},{createIfNotExists:{_id:kitabiReceipt,_type:'portfolioPublicationReceipt'}}]})})
+}

@@ -248,7 +248,7 @@ const projects = [
       "Gemini"
     ],
     "priority": 39,
-    "cover": "/assets/project-covers/project-kitabibuddy.webp"
+    "cover": "/assets/custom-covers/kitabibuddy-logo.webp"
   },
   {
     "title": "BlueNet+",
