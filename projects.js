@@ -28,7 +28,7 @@ const projects = [
     "cover": "/assets/custom-covers/project-hosh-integrity.webp"
   },
   {
-    "title": "WISP-DC",
+    "title": "WISP-DC: GPU Workload and Sustainability Analysis",
     "category": "Research",
     "type": "Sustainable computing",
     "description": "Which GPU configurations can meet a workload’s requirements? WISP-DC screens published MLPerf records and explains which systems qualify.",
@@ -196,19 +196,6 @@ const projects = [
     "cover": "/assets/custom-covers/project-o-r-b-i-t.webp"
   },
   {
-    "title": "Bijli Gayi",
-    "category": "Research",
-    "type": "LLM evaluation",
-    "description": "An evaluation of how open-weight language models follow constraints when prompts switch between Urdu and English.",
-    "github": "",
-    "live": "",
-    "technologies": [
-      "Language models"
-    ],
-    "priority": 34,
-    "cover": "/assets/project-covers/project-bijli-gayi.webp"
-  },
-  {
     "title": "EvaCRATE",
     "category": "Technical",
     "type": "Sustainability prototype",
@@ -234,19 +221,6 @@ const projects = [
     ],
     "priority": 36,
     "cover": "/assets/custom-covers/project-cansat-explorer.webp"
-  },
-  {
-    "title": "Monsoon Listener",
-    "category": "Technical",
-    "type": "NASA Space Apps concept",
-    "description": "A project plan and early scaffold for translating rainfall data into sound, making Earth observations accessible through listening.",
-    "github": "https://github.com/Raazia-Imran/nasaAPP",
-    "live": "",
-    "technologies": [
-      "Sonification"
-    ],
-    "priority": 37,
-    "cover": "/assets/project-covers/project-monsoon-listener.webp"
   },
   {
     "title": "ClinixTech",
@@ -277,20 +251,6 @@ const projects = [
     "cover": "/assets/project-covers/project-kitabibuddy.webp"
   },
   {
-    "title": "Bol.AI",
-    "category": "Technical",
-    "type": "Speech interface",
-    "description": "A mobile English fluency coach for learners in Pakistan. Spoken practice sessions connect the mobile client to a streaming audio backend.",
-    "github": "https://github.com/Raazia-Imran/Bol.AI",
-    "live": "",
-    "technologies": [
-      "React Native",
-      "FastAPI"
-    ],
-    "priority": 40,
-    "cover": "/assets/project-covers/project-bol-ai.webp"
-  },
-  {
     "title": "BlueNet+",
     "category": "Technical",
     "type": "Web development internship",
@@ -318,19 +278,6 @@ const projects = [
     "cover": "/assets/custom-covers/project-rs-international-studio-x.webp"
   },
   {
-    "title": "Sharing GPUs for inference",
-    "category": "Research",
-    "type": "Literature review in progress",
-    "description": "A group review comparing time-slicing, MPS, MIG and API remoting for concurrent inference, with a focus on latency, utilization and isolation.",
-    "github": "https://github.com/Raazia-Imran/os_CEPPPPPP",
-    "live": "",
-    "technologies": [
-      "Systems research"
-    ],
-    "priority": 43,
-    "cover": "/assets/project-covers/project-sharing-gpus-for-inference.webp"
-  },
-  {
     "title": "Data Center Cooling and Energy Efficiency Lab",
     "category": "Technical",
     "type": "Research communication",
@@ -355,20 +302,6 @@ const projects = [
     ],
     "priority": 45,
     "cover": "/assets/custom-covers/project-ned-software-engineering-study-library.webp"
-  },
-  {
-    "title": "Utility Bill Decoder",
-    "category": "Technical",
-    "type": "Document AI",
-    "description": "A command-line tool that reads bills from three Pakistani electricity providers and exports structured answers to CSV.",
-    "github": "https://github.com/Raazia-Imran/10pearl",
-    "live": "",
-    "technologies": [
-      "Python",
-      "Gemini"
-    ],
-    "priority": 46,
-    "cover": "/assets/project-covers/project-utility-bill-decoder.webp"
   },
   {
     "title": "Neighbourly",
@@ -400,47 +333,6 @@ const projects = [
     "cover": "/assets/project-covers/project-student-stress-management-system.webp"
   },
   {
-    "title": "DevAssist",
-    "category": "Technical",
-    "type": "Mobile prototype",
-    "description": "A mobile productivity companion prototype with sign-in and a voice-oriented interface for quick actions.",
-    "github": "https://github.com/Raazia-Imran/GH",
-    "live": "",
-    "technologies": [
-      "React Native",
-      "Expo",
-      "Supabase"
-    ],
-    "priority": 49,
-    "cover": "/assets/project-covers/project-devassist.webp"
-  },
-  {
-    "title": "QR vehicle contact",
-    "category": "Technical",
-    "type": "Product concept",
-    "description": "A pre-development plan for QR vehicle tags that let someone alert a driver about a blocked gate while keeping their phone number private.",
-    "github": "https://github.com/Raazia-Imran/carQR",
-    "live": "",
-    "technologies": [
-      "Product design"
-    ],
-    "priority": 50,
-    "cover": "/assets/project-covers/project-qr-vehicle-contact.webp"
-  },
-  {
-    "title": "ARMv9 Huffman compression",
-    "category": "Technical",
-    "type": "Systems programming",
-    "description": "A compression experiment with sample tests comparing input size, encoded size and processing time.",
-    "github": "https://github.com/Raazia-Imran/armv9_compression",
-    "live": "",
-    "technologies": [
-      "Huffman coding"
-    ],
-    "priority": 51,
-    "cover": "/assets/project-covers/project-armv9-huffman-compression.webp"
-  },
-  {
     "title": "Beat Safe",
     "category": "Technical",
     "type": "Machine learning prototype",
@@ -455,20 +347,6 @@ const projects = [
     "cover": "/assets/custom-covers/project-beat-safe.webp"
   },
   {
-    "title": "Stock Portfolio Tracker",
-    "category": "Technical",
-    "type": "Desktop application",
-    "description": "A Python tracker for holdings, portfolio allocation and gains or losses, with JSON persistence and charts.",
-    "github": "https://github.com/Raazia-Imran/Stock-Portfolio_tracker",
-    "live": "",
-    "technologies": [
-      "Python",
-      "Matplotlib"
-    ],
-    "priority": 53,
-    "cover": "/assets/project-covers/project-stock-portfolio-tracker.webp"
-  },
-  {
     "title": "ChatMate",
     "category": "Technical",
     "type": "Conversational interface",
@@ -481,48 +359,6 @@ const projects = [
     ],
     "priority": 54,
     "cover": "/assets/project-covers/project-chatmate.webp"
-  },
-  {
-    "title": "Profile App",
-    "category": "Technical",
-    "type": "Mobile interface",
-    "description": "A React Native login and profile interface with theme and language support.",
-    "github": "https://github.com/Raazia-Imran/ProfileApp",
-    "live": "",
-    "technologies": [
-      "React Native"
-    ],
-    "priority": 55,
-    "cover": "/assets/project-covers/project-profile-app.webp"
-  },
-  {
-    "title": "FruityFizz",
-    "category": "Technical",
-    "type": "Frontend design study",
-    "description": "A responsive landing page for a fictional drinks brand, built to practise typography, spacing and CSS layouts.",
-    "github": "https://github.com/Raazia-Imran/FruityFizz.github.io",
-    "live": "",
-    "technologies": [
-      "HTML",
-      "CSS"
-    ],
-    "priority": 56,
-    "cover": "/assets/project-covers/project-fruityfizz.webp"
-  },
-  {
-    "title": "EduFord",
-    "category": "Technical",
-    "type": "Frontend design study",
-    "description": "A responsive university website concept organising courses, testimonials and contact information.",
-    "github": "https://github.com/Raazia-Imran/eduFord.github.io",
-    "live": "",
-    "technologies": [
-      "HTML",
-      "CSS",
-      "PHP"
-    ],
-    "priority": 57,
-    "cover": "/assets/project-covers/project-eduford.webp"
   },
   {
     "title": "Minesweeper",
@@ -607,44 +443,5 @@ const projects = [
     ],
     "priority": 63,
     "cover": "/assets/project-covers/project-hangman.webp"
-  },
-  {
-    "title": "C++ practice journal",
-    "category": "Technical",
-    "type": "Learning archive",
-    "description": "Exercises and small programs documenting ongoing practice with C++.",
-    "github": "https://github.com/Raazia-Imran/my-cpp-journal",
-    "live": "",
-    "technologies": [
-      "C++"
-    ],
-    "priority": 64,
-    "cover": "/assets/project-covers/project-c-practice-journal.webp"
-  },
-  {
-    "title": "JavaScript practice journal",
-    "category": "Technical",
-    "type": "Learning archive",
-    "description": "A record of JavaScript exercises and small projects from regular hands-on practice.",
-    "github": "https://github.com/Raazia-Imran/my-javascript-journal",
-    "live": "",
-    "technologies": [
-      "JavaScript"
-    ],
-    "priority": 65,
-    "cover": "/assets/project-covers/project-javascript-practice-journal.webp"
-  },
-  {
-    "title": "MLFQ scheduler",
-    "category": "Technical",
-    "type": "Operating systems lab",
-    "description": "An xv6-style scheduling project exploring time slices, priority queues and how interactive processes behave during I/O.",
-    "github": "",
-    "live": "",
-    "technologies": [
-      "Operating systems"
-    ],
-    "priority": 66,
-    "cover": "/assets/project-covers/project-mlfq-scheduler.webp"
   }
 ];

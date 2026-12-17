@@ -163,3 +163,19 @@ if(!orbitFound.result){
  const {document}=await request('assets/images/production?filename=orbit-logo.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile('assets/custom-covers/project-o-r-b-i-t.webp')})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:[{patch:{id:'project-o-r-b-i-t',set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}},{createIfNotExists:{_id:orbitReceipt,_type:'portfolioPublicationReceipt'}}]})})
 }
+
+const removalReceipt='portfolio-project-pruning-20261217'
+const wasPruned=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+removalReceipt+'"][0]._id'))
+if(!wasPruned.result){
+ const ids=["project-bijli-gayi","project-monsoon-listener","project-bol-ai","project-sharing-gpus-for-inference","project-utility-bill-decoder","project-devassist","project-qr-vehicle-contact","project-armv9-huffman-compression","project-stock-portfolio-tracker","project-profile-app","project-fruityfizz","project-eduford","project-c-practice-journal","project-javascript-practice-journal","project-mlfq-scheduler"]
+ const references=await request('data/query/production?perspective=raw&query='+encodeURIComponent('*[_type=="portfolioExperience"]{_id,_rev,collections}'))
+ const mutations=[]
+ for(const entry of references.result){
+  if(entry.collections)mutations.push({patch:{id:entry._id,ifRevisionID:entry._rev,set:{collections:entry.collections.map(group=>({...group,projects:(group.projects||[]).filter(item=>!ids.includes(item._ref))}))}}})
+ }
+ for(const id of ids){mutations.push({delete:{id:'drafts.'+id}});mutations.push({delete:{id}})}
+ mutations.push({patch:{id:'project-wisp-dc',set:{title:"WISP-DC: GPU Workload and Sustainability Analysis"}}})
+ mutations.push({patch:{id:'journey-wisp-dc',set:{'links[_key=="wisp"].url':'/projects/?project='+encodeURIComponent("WISP-DC: GPU Workload and Sustainability Analysis")}}})
+ mutations.push({createIfNotExists:{_id:removalReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
+}

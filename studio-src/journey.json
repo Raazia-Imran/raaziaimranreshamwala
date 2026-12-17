@@ -144,7 +144,7 @@
       {
         "_key": "wisp",
         "label": "View WISP-DC in my portfolio",
-        "url": "/projects/?project=WISP-DC"
+        "url": "/projects/?project=WISP-DC%3A%20GPU%20Workload%20and%20Sustainability%20Analysis"
       }
     ]
   },
