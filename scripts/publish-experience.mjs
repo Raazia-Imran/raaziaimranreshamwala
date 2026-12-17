@@ -30,7 +30,7 @@ for (const document of result.experiences) {
   research:'I study how AI tools affect developers, where dental X-ray models miss findings, and which GPUs suit different workloads.'
  }
  for (const role of ['engineering','research']) {
-  if (document[role]?.summary === previous[role] || (role==='engineering' && document[role]?.summary === "I build full-stack marketplaces, Supabase-backed learning tools, and Sanity-powered websites for clients and research teams.") || (role==='research' && document[role]?.summary === 'My applied AI research covers the security and productivity of AI-assisted coding, dental X-ray detection for ICONICS, and GPU workload analysis using MLPerf data.')) set[role + '.summary'] = defaults[role].summary
+  if (document[role]?.summary === previous[role] || (role==='research' && document[role]?.summary === "My research interests lie in applied AI and machine learning, with a focus on healthcare AI, medical image analysis, responsible AI, software security, developer productivity, and sustainable computing. My work includes analysing AI-generated code, studying dental findings in panoramic X-rays, and evaluating GPU workloads using MLPerf data.") || (role==='engineering' && document[role]?.summary === "I build full-stack marketplaces, Supabase-backed learning tools, and Sanity-powered websites for clients and research teams.") || (role==='research' && document[role]?.summary === 'My applied AI research covers the security and productivity of AI-assisted coding, dental X-ray detection for ICONICS, and GPU workload analysis using MLPerf data.')) set[role + '.summary'] = defaults[role].summary
  }
  mutations.push({patch:{
   id:document._id,

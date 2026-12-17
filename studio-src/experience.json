@@ -27,7 +27,7 @@
   "research": {
     "_type": "careerPath",
     "title": "Researcher",
-    "summary": "My research interests lie in applied AI and machine learning, with a focus on healthcare AI, medical image analysis, responsible AI, software security, developer productivity, and sustainable computing. My work includes analysing AI-generated code, studying dental findings in panoramic X-rays, and evaluating GPU workloads using MLPerf data.",
+    "summary": "My research interests span applied AI, healthcare AI, medical imaging, responsible AI, software security, developer productivity, and sustainable computing. My work explores AI-generated code, dental X-ray detection, and GPU workload analysis using MLPerf.",
     "skills": [
       "Python",
       "Data analysis",
