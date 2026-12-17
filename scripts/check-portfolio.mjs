@@ -90,13 +90,16 @@ try{
   let submitted
   await p.route('https://formsubmit.co/ajax/**',route=>{
    submitted=route.request().postDataJSON()
-   return route.fulfill({json:{success:'true'}})
+   return (async()=>{
+    if(width===320)await new Promise(resolve=>setTimeout(resolve,16000))
+    return route.fulfill({json:{success:'true'}})
+   })()
   })
   await p.locator('input[name="name"]').fill('Layout test')
   await p.locator('input[name="email"]').fill('visitor@example.com')
   await p.locator('textarea[name="message"]').fill('Checking the contact form.')
   await p.locator('#contact-form button[type="submit"]').click()
-  await p.getByText('Your message was sent. Thank you!',{exact:true}).waitFor()
+  await p.getByText('Your message was sent. Thank you!',{exact:true}).waitFor({timeout:25000})
   assert.equal(submitted.email,'visitor@example.com')
   assert.equal(submitted._subject,'Portfolio enquiry · Invite me for a talk')
   await p.unroute('https://formsubmit.co/ajax/**')
@@ -105,7 +108,7 @@ try{
   await p.locator('input[name="email"]').fill('visitor@example.com')
   await p.locator('textarea[name="message"]').fill('Keep this message after a failed send.')
   await p.locator('#contact-form button[type="submit"]').click()
-  await p.getByText('Your message could not be sent. Please try again or use the email link below.',{exact:true}).waitFor()
+  await p.getByText('We couldn’t confirm delivery. Your message may still arrive. Please wait a few minutes before trying again, or use the email link below.',{exact:true}).waitFor()
   assert.equal(await p.locator('textarea[name="message"]').inputValue(),'Keep this message after a failed send.')
   assert.equal(await p.locator('#contact-form button[type="submit"]').isEnabled(),true)
   await p.locator('.business-card-preview[data-side="front"]').click()

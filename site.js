@@ -120,6 +120,9 @@ id('contact-form')?.addEventListener('submit',async event=>{
  const status=id('form-status');
  button.disabled=true;
  status.textContent='Sending your message…';
+ const slowNotice=setTimeout(()=>{
+  status.textContent='Still waiting for confirmation. Please keep this page open; email delivery can take a few minutes.';
+ },12000);
  try{
   const recipient=settings.email||'raaziaimran2024@gmail.com';
   let endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(recipient);
@@ -128,15 +131,16 @@ id('contact-form')?.addEventListener('submit',async event=>{
    endpoint='https://api.web3forms.com/submit';
    payload={...data,access_key:settings.web3formsKey,subject:'Portfolio enquiry · '+data.topic};
   }
-  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});
   const result=await response.json();
-  if(!response.ok||![true,'true'].includes(result.success))throw new Error('Delivery failed');
+  if(!response.ok||![true,'true'].includes(result.success))throw new Error('Delivery unconfirmed');
   status.textContent='Your message was sent. Thank you!';
   form.reset();
   id('topic-select')?.dispatchEvent(new Event('change'));
  }catch{
-  status.textContent='Your message could not be sent. Please try again or use the email link below.';
+  status.textContent='We couldn’t confirm delivery. Your message may still arrive. Please wait a few minutes before trying again, or use the email link below.';
  }finally{
+  clearTimeout(slowNotice);
   button.disabled=false;
  }
 });
