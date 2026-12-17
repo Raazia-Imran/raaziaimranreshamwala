@@ -193,7 +193,7 @@ const projects = [
       "Streamlit"
     ],
     "priority": 33,
-    "cover": "/assets/project-covers/project-o-r-b-i-t.webp"
+    "cover": "/assets/custom-covers/project-o-r-b-i-t.webp"
   },
   {
     "title": "Bijli Gayi",

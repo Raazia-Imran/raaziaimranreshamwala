@@ -156,3 +156,10 @@ if(!customPublished.result){
  mutations.push({createIfNotExists:{_id:customReceipt,_type:'portfolioPublicationReceipt'}})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
 }
+
+const orbitReceipt='portfolio-user-orbit-cover-20261217'
+const orbitFound=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+orbitReceipt+'"][0]._id'))
+if(!orbitFound.result){
+ const {document}=await request('assets/images/production?filename=orbit-logo.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile('assets/custom-covers/project-o-r-b-i-t.webp')})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:[{patch:{id:'project-o-r-b-i-t',set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}},{createIfNotExists:{_id:orbitReceipt,_type:'portfolioPublicationReceipt'}}]})})
+}
