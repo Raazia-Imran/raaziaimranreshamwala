@@ -417,3 +417,9 @@ html{scroll-padding-top:76px}
 /* Show complete project artwork, including landscape banners and portrait photographs. */
 .art-card img{object-fit:contain;object-position:center;width:100%;height:100%}
 #project-dialog .photo{object-fit:contain;object-position:center;max-height:65dvh}
+
+/* Keep role switching stable and align both door frames. */
+.hero-bio{display:grid;align-items:start}
+.hero-bio-current,.hero-bio-reserve{grid-area:1 / 1}
+.hero-bio-reserve{visibility:hidden;pointer-events:none}
+@media(min-width:621px){#doors{align-items:stretch}.portal{display:grid;grid-template-rows:1fr auto}.frame{height:100%}.inside{height:100%}}

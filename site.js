@@ -350,7 +350,12 @@ function selectRole(key,animate){
  const hero=id('home');
  hero.classList.toggle('lab',research);
  hero.querySelector('.code-sticker').textContent=research?'⚛':'</>';
- hero.querySelector('.hero-bio').textContent=role.summary;
+ const bio=hero.querySelector('.hero-bio');
+ const visible=el('span','hero-bio-current',role.summary);
+ const engineeringSpace=el('span','hero-bio-reserve',experience.engineering.summary);
+ const researchSpace=el('span','hero-bio-reserve',experience.research.summary);
+ engineeringSpace.setAttribute('aria-hidden','true');researchSpace.setAttribute('aria-hidden','true');
+ bio.replaceChildren(visible,engineeringSpace,researchSpace);
  for(const b of id('role-switch').children)b.setAttribute('aria-pressed',String(b.dataset.key===key));
  if(animate&&motionOK()){
   for(const n of [hero.querySelector('.window'),hero.querySelector('.hero-bio')])
