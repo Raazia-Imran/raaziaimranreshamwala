@@ -199,3 +199,13 @@ if(!kitabiFound.result){
  const {document}=await request('assets/images/production?filename=kitabibuddy-logo.webp',{method:'POST',headers:{'Content-Type':'image/webp'},body:await readFile('assets/custom-covers/kitabibuddy-logo.webp')})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations:[{patch:{id:'project-kitabibuddy',set:{image:{_type:'image',asset:{_type:'reference',_ref:document._id}}}}},{createIfNotExists:{_id:kitabiReceipt,_type:'portfolioPublicationReceipt'}}]})})
 }
+
+const roleMetadataReceipt='journey-role-details-20261217'
+const roleMetadataDone=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+roleMetadataReceipt+'"][0]._id'))
+if(!roleMetadataDone.result){
+ const seed={"journey-ned-community":{"workType":"Volunteer","isCurrent":true},"journey-bluenet":{"workType":"Internship","startDate":"2025-12-12","endDate":"2026-01-12","isCurrent":false},"journey-rsi":{"workType":"Internship"},"journey-nc4scm":{"workType":"Part-time","isCurrent":true},"journey-wisp-dc":{"workType":"Part-time","isCurrent":true},"journey-fatima-ai":{"workType":"Research fellowship","isCurrent":true}}
+ const current=await request('data/query/production?perspective=raw&query='+encodeURIComponent('*[_id in $ids]{_id,_rev}')+'&$ids='+encodeURIComponent(JSON.stringify(Object.keys(seed))))
+ const mutations=current.result.map(item=>({patch:{id:item._id,ifRevisionID:item._rev,setIfMissing:seed[item._id]}}))
+ mutations.push({createIfNotExists:{_id:roleMetadataReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
+}

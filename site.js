@@ -490,6 +490,12 @@ function renderStack(ordered){
  showMatches();
 }
 
+function journeyRoleInfo(item){
+ const fmt=value=>{if(!value)return '';const date=new Date(value+'T00:00:00Z');return Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('en',{month:'short',year:'numeric',timeZone:'UTC'}).format(date)};
+ const range=[fmt(item.startDate),item.isCurrent?'Present':fmt(item.endDate)].filter(Boolean).join(' – ');
+ const status=item.isCurrent?'Current role':item.endDate?'Completed':'';
+ return [item.workType,range,status].filter(Boolean).join(' · ');
+}
 function renderJourney(){
  const road=id('journey-road');
  if(!journeyItems.length){
@@ -507,10 +513,13 @@ function renderJourney(){
   year.dateTime=String(item.year);
   const top=el('span','journey-card-top');
   top.append(year,el('span','journey-category',item.category));
+  const metadata=journeyRoleInfo(item);
   const arrow=el('span','journey-arrow','↗');
   arrow.setAttribute('aria-hidden','true');
-  button.append(top,el('strong','journey-name',item.title),el('span','journey-summary',item.summary),arrow);
-  button.onclick=()=>show({...item,category:[item.year,item.category].filter(Boolean).join(' · ')});
+  button.append(top,el('strong','journey-name',item.title),el('span','journey-summary',item.summary));
+  if(metadata)button.append(el('span','journey-role-meta',metadata));
+  button.append(arrow);
+  button.onclick=()=>show({...item,category:[item.year,item.category,metadata].filter(Boolean).join(' · ')});
   stop.append(button);
   return stop;
  }));

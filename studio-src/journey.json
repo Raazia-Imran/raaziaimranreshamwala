@@ -41,7 +41,9 @@
     "title": "Community Coordinator · NED Software Community",
     "category": "Community leadership",
     "summary": "May 2025–present · I help coordinate NED’s student software community.",
-    "description": "I help organize student software events and coordinate volunteers. My CodeSphere work is highlighted on the road below."
+    "description": "I help organize student software events and coordinate volunteers. My CodeSphere work is highlighted on the road below.",
+    "workType": "Volunteer",
+    "isCurrent": true
   },
   {
     "_type": "journeyMilestone",
@@ -68,7 +70,11 @@
     "title": "Full Stack Web Developer Intern · BlueNet Plus",
     "category": "Internship",
     "summary": "Dec 2025–Jan 2026 · Built a maritime membership and services platform.",
-    "description": "I built the React and TypeScript interface, implemented authentication and a real-time database with Supabase, and deployed the platform on Vercel."
+    "description": "I built the React and TypeScript interface, implemented authentication and a real-time database with Supabase, and deployed the platform on Vercel.",
+    "workType": "Internship",
+    "startDate": "2025-12-12",
+    "endDate": "2026-01-12",
+    "isCurrent": false
   },
   {
     "_id": "journey-rsi",
@@ -85,7 +91,8 @@
         "label": "View internship project",
         "url": "https://rsi-studio-v2.vercel.app/"
       }
-    ]
+    ],
+    "workType": "Internship"
   },
   {
     "_id": "journey-nc4scm",
@@ -107,7 +114,9 @@
         "label": "GCGC 2027 conference",
         "url": "https://gcgc.nc4scm.com/"
       }
-    ]
+    ],
+    "workType": "Part-time",
+    "isCurrent": true
   },
   {
     "_id": "journey-springer",
@@ -146,7 +155,9 @@
         "label": "View WISP-DC in my portfolio",
         "url": "/projects/?project=WISP-DC%3A%20GPU%20Workload%20and%20Sustainability%20Analysis"
       }
-    ]
+    ],
+    "workType": "Part-time",
+    "isCurrent": true
   },
   {
     "_id": "journey-iconics",
@@ -173,7 +184,9 @@
     "title": "Undergraduate Research Fellow · Fatima Institute for Global AI Research",
     "category": "Research fellowship",
     "summary": "Dec 2026–present · Remote research fellowship.",
-    "description": "I joined the Fatima Institute for Global AI Research as an Undergraduate Research Fellow in December 2026."
+    "description": "I joined the Fatima Institute for Global AI Research as an Undergraduate Research Fellow in December 2026.",
+    "workType": "Research fellowship",
+    "isCurrent": true
   },
   {
     "_id": "journey-ef-hult-prize",
