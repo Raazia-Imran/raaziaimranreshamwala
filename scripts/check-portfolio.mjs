@@ -88,7 +88,7 @@ try{
   await p.keyboard.press('Enter')
   assert.equal(await p.locator('#topic-select').inputValue(),'Invite me for a talk')
   let submitted
-  await p.route('https://formsubmit.co/ajax/**',route=>{
+  await p.route('https://api.web3forms.com/submit',route=>{
    submitted=route.request().postDataJSON()
    return (async()=>{
     if(width===320)await new Promise(resolve=>setTimeout(resolve,16000))
@@ -101,9 +101,9 @@ try{
   await p.locator('#contact-form button[type="submit"]').click()
   await p.getByText('Your message was sent. Thank you!',{exact:true}).waitFor({timeout:25000})
   assert.equal(submitted.email,'visitor@example.com')
-  assert.equal(submitted._subject,'Portfolio enquiry · Invite me for a talk')
-  await p.unroute('https://formsubmit.co/ajax/**')
-  await p.route('https://formsubmit.co/ajax/**',route=>route.fulfill({status:500,json:{success:false}}))
+  assert.equal(submitted.subject,'Portfolio enquiry · Invite me for a talk')
+  await p.unroute('https://api.web3forms.com/submit')
+  await p.route('https://api.web3forms.com/submit',route=>route.fulfill({status:500,json:{success:false}}))
   await p.locator('input[name="name"]').fill('Layout test')
   await p.locator('input[name="email"]').fill('visitor@example.com')
   await p.locator('textarea[name="message"]').fill('Keep this message after a failed send.')
