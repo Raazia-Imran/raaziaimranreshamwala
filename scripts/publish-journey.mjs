@@ -20,7 +20,7 @@ const heading = {
 const credentials = JSON.parse(await readFile('studio-src/credentials.json', 'utf8'))
 const certificatesPage = {_id:'page-certifications',_type:'portfolioPage',title:'Certifications page',heading:'Certifications',description:'Professional programs, courses, and recognition from competitions and events.'}
 const documents = [heading, certificatesPage, ...journey, ...credentials]
-const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"] || _id == "portfolio-project-covers-work-fix-v2-20261217" || _id == "portfolio-contact-email-20261217" || _id == "portfolio-web3forms-20261217"]._id'
+const query = '*[_type in ["journeyMilestone","galleryAlbum","portfolioCredential"] || _id in ["page-journey", "drafts.page-journey","portfolio-journey-experience-20261216","portfolio-certificate-files-20261216","page-certifications","drafts.page-certifications","portfolio-work-documents-20261216","portfolio-certificate-attachments-second-20261216"] || _id == "portfolio-project-covers-work-fix-v2-20261217" || _id == "portfolio-contact-email-20261217" || _id == "portfolio-web3forms-20261217" || _id == "portfolio-web3forms-correct-key-20261217"]._id'
 const {result} = await request('data/query/production?perspective=raw&query=' + encodeURIComponent(query))
 const exists = new Set(result)
 const missing = id => !exists.has(id) && !exists.has('drafts.' + id)
@@ -107,8 +107,12 @@ if(missing('portfolio-contact-email-20261217')){
  mutations.push({createIfNotExists:{_id:'portfolio-contact-email-20261217',_type:'portfolioPublicationReceipt'}})
 }
 if(missing('portfolio-web3forms-20261217')){
- mutations.push({patch:{id:'portfolioSettings',set:{email:'raaziaimran2024@gmail.com',contactService:'web3forms',web3formsKey:'8ba001ad-7de9-4a75-b2c5-feb2fcca4454'}}})
+ mutations.push({patch:{id:'portfolioSettings',set:{email:'raaziaimran2024@gmail.com',contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386'}}})
  mutations.push({createIfNotExists:{_id:'portfolio-web3forms-20261217',_type:'portfolioPublicationReceipt'}})
+}
+if(missing('portfolio-web3forms-correct-key-20261217')){
+ mutations.push({patch:{id:'portfolioSettings',set:{contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com'}}})
+ mutations.push({createIfNotExists:{_id:'portfolio-web3forms-correct-key-20261217',_type:'portfolioPublicationReceipt'}})
 }
 if (mutations.length) {
  await request('data/mutate/production', {
