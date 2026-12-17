@@ -56,3 +56,15 @@ if (!mutations.length) {
 }
 await request('data/mutate/production', JSON.stringify({mutations}), 'application/json')
 console.log('Portfolio collections and tech stack are available in Sanity.')
+
+const tagsReceipt='portfolio-tech-associations-20261217'
+const checked=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+tagsReceipt+'"][0]._id'))
+if(!checked.result){
+ const additions={"project-kitabibuddy":["React Native","Expo"],"project-samajh":["HTML","CSS"],"project-obe-tracex":["HTML","CSS"],"project-bluenet":["React","TypeScript","Supabase"],"project-imran-autos":["Next.js","CSS"],"project-gcgc-2027":["Next.js","Sanity"],"project-evacrate":["HTML","CSS","JavaScript"],"project-data-center-cooling-and-energy-efficiency-lab":["React","TypeScript"]}
+ const all=await request('data/query/production?perspective=raw&query='+encodeURIComponent('*[_type=="portfolioProject" && _id in $ids]{_id,_rev,technologies}')+'&$ids='+encodeURIComponent(JSON.stringify(Object.keys(additions))))
+ const mutations=all.result.map(item=>({patch:{id:item._id,ifRevisionID:item._rev,set:{technologies:[...new Set([...(item.technologies||[]),...additions[item._id]])]}}}))
+ const roles=await request('data/query/production?perspective=raw&query='+encodeURIComponent('*[_id in ["portfolioExperience","drafts.portfolioExperience"]]{_id,_rev,stackGroups}'))
+ for(const item of roles.result)if(item.stackGroups)mutations.push({patch:{id:item._id,ifRevisionID:item._rev,set:{stackGroups:item.stackGroups.map(group=>({...group,technologies:(group.technologies||[]).map(value=>({'Matplotlib':'Tkinter','C++':'Data structures','Operating systems':'Telemetry'}[value]||value))}))}}})
+ mutations.push({createIfNotExists:{_id:tagsReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',JSON.stringify({mutations}),'application/json')
+}

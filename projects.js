@@ -51,7 +51,9 @@ const projects = [
     "live": "https://samajh-eta.vercel.app/",
     "technologies": [
       "JavaScript",
-      "Supabase"
+      "Supabase",
+      "HTML",
+      "CSS"
     ],
     "priority": 7,
     "cover": "/assets/custom-covers/project-samajh.webp"
@@ -120,7 +122,9 @@ const projects = [
     "live": "https://imranautos.com/",
     "technologies": [
       "React",
-      "Sanity"
+      "Sanity",
+      "Next.js",
+      "CSS"
     ],
     "priority": 28,
     "cover": "/assets/project-covers/project-imran-autos.webp"
@@ -134,7 +138,9 @@ const projects = [
     "live": "",
     "technologies": [
       "Django",
-      "n8n"
+      "n8n",
+      "HTML",
+      "CSS"
     ],
     "priority": 8,
     "cover": "/assets/custom-covers/project-obe-tracex.webp"
@@ -161,7 +167,9 @@ const projects = [
     "github": "https://github.com/Raazia-Imran/nc4scm-conference",
     "live": "https://gcgc.nc4scm.com/",
     "technologies": [
-      "Web development"
+      "Web development",
+      "Next.js",
+      "Sanity"
     ],
     "priority": 31,
     "cover": "/assets/project-covers/project-gcgc-2027.webp"
@@ -203,7 +211,10 @@ const projects = [
     "github": "https://github.com/Raazia-Imran/evaCRATE",
     "live": "https://evacrate.pages.dev/",
     "technologies": [
-      "Web development"
+      "Web development",
+      "HTML",
+      "CSS",
+      "JavaScript"
     ],
     "priority": 2,
     "cover": "https://cdn.sanity.io/images/b6pvf5uh/production/9eafa9e1c732bc1d3344949157fef1edd5427d8f-1600x851.webp"
@@ -245,7 +256,9 @@ const projects = [
     "technologies": [
       "FastAPI",
       "OCR",
-      "Gemini"
+      "Gemini",
+      "React Native",
+      "Expo"
     ],
     "priority": 39,
     "cover": "/assets/custom-covers/kitabibuddy-logo.webp"
@@ -258,7 +271,10 @@ const projects = [
     "github": "https://github.com/Raazia-Imran/BlueNetPlus",
     "live": "",
     "technologies": [
-      "Web development"
+      "Web development",
+      "React",
+      "TypeScript",
+      "Supabase"
     ],
     "priority": 41,
     "cover": "/assets/custom-covers/project-bluenet.webp"
@@ -285,7 +301,9 @@ const projects = [
     "github": "https://github.com/Raazia-Imran/nrpuWEBSITE",
     "live": "https://greendatacenter.vercel.app/",
     "technologies": [
-      "Web development"
+      "Web development",
+      "React",
+      "TypeScript"
     ],
     "priority": 44,
     "cover": "/assets/project-covers/project-data-center-cooling-and-energy-efficiency-lab.webp"

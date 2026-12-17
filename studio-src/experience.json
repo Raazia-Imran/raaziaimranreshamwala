@@ -219,7 +219,7 @@
         "Gemini",
         "OCR",
         "Streamlit",
-        "Matplotlib"
+        "Tkinter"
       ]
     },
     {
@@ -229,9 +229,9 @@
       "technologies": [
         "Unity",
         "C#",
-        "C++",
+        "Data structures",
         "Pygame",
-        "Operating systems"
+        "Telemetry"
       ]
     }
   ]
