@@ -23,7 +23,7 @@ const defaults = [
  {label:'LinkedIn',url:'https://www.linkedin.com/in/raazia-imran-reshamwala/'},
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
-let settings = {contactService:'formsubmit',email:'raaziaimran2024@gmail.com'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
+let settings = {contactService:'web3forms',web3formsKey:'8ba001ad-7de9-4a75-b2c5-feb2fcca4454',email:'raaziaimran2024@gmail.com'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -210,7 +210,7 @@ addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
 async function sync(){
- try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={contactService:'formsubmit',email:'raaziaimran2024@gmail.com',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
+ try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={contactService:'web3forms',web3formsKey:'8ba001ad-7de9-4a75-b2c5-feb2fcca4454',email:'raaziaimran2024@gmail.com',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
  catch{/* The bundled catalog remains available during service interruptions. */}
  if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
  const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
