@@ -209,3 +209,13 @@ if(!roleMetadataDone.result){
  mutations.push({createIfNotExists:{_id:roleMetadataReceipt,_type:'portfolioPublicationReceipt'}})
  await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
 }
+
+const groupReceipt='journey-color-categories-20261217'
+const groupDone=await request('data/query/production?query='+encodeURIComponent('*[_id=="'+groupReceipt+'"][0]._id'))
+if(!groupDone.result){
+ const groups={"journey-ned":"Education","journey-icpc":"Awards","journey-ned-community":"Leadership","journey-codesphere":"Awards","journey-bluenet":"Experience","journey-rsi":"Experience","journey-nc4scm":"Experience","journey-springer":"Research","journey-wisp-dc":"Experience","journey-iconics":"Research","journey-fatima-ai":"Experience","journey-ef-hult-prize":"Leadership"}
+ const current=await request('data/query/production?perspective=raw&query='+encodeURIComponent('*[_id in $ids]{_id,_rev}')+'&$ids='+encodeURIComponent(JSON.stringify(Object.keys(groups))))
+ const mutations=current.result.map(item=>({patch:{id:item._id,ifRevisionID:item._rev,setIfMissing:{journeyGroup:groups[item._id]}}}))
+ mutations.push({createIfNotExists:{_id:groupReceipt,_type:'portfolioPublicationReceipt'}})
+ await request('data/mutate/production',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mutations})})
+}

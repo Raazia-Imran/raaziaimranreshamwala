@@ -92,7 +92,7 @@ function render(){
   id('filters').replaceChildren(...groups.map(g=>{const b=el('button','filter',g);b.setAttribute('aria-pressed',String(group===g));b.onclick=()=>{group=g;const u=new URL(location.href);u.searchParams.set('category',g);history.replaceState(null,'',u);render()};return b}));
  }
  if(id('gallery-items'))renderGallery();
- if(id('journey-road'))renderJourney();
+ if(id('journey-road')){renderJourneyFilters();renderJourney()}
  for(const container of document.querySelectorAll('.social-links')){
   container.replaceChildren(...((Array.isArray(settings.socials)&&settings.socials.length)?settings.socials:defaults).filter(x=>safe(x.url)).map(x=>{
    const a=link(x.label,x.url),icons={'github':'github','linkedin':'linkedin','google scholar':'scholar','orcid':'orcid','ieee':'ieee'},icon=icons[x.label.toLowerCase()];
@@ -496,6 +496,16 @@ function journeyRoleInfo(item){
  const status=item.isCurrent?'Current role':item.endDate?'Completed':'';
  return [item.workType,range,status].filter(Boolean).join(' · ');
 }
+let journeyFilter='All';
+function renderJourneyFilters(){
+ const root=id('journey-filters');
+ if(!root)return;
+ root.replaceChildren(...['All','Experience','Leadership','Research','Awards','Education'].map(group=>{
+  const button=el('button','journey-filter',group);button.type='button';button.setAttribute('aria-pressed',String(journeyFilter===group));
+  button.addEventListener('click',()=>{journeyFilter=group;renderJourneyFilters();renderJourney()});
+  return button;
+ }));
+}
 function renderJourney(){
  const road=id('journey-road');
  if(!journeyItems.length){
@@ -503,16 +513,20 @@ function renderJourney(){
   return;
  }
  const focusKey=document.activeElement?.dataset.milestone;
- road.replaceChildren(...journeyItems.map(item=>{
+ const items=journeyItems.filter(item=>journeyFilter==='All'||(item.journeyGroup||'Education')===journeyFilter);
+ if(id('journey-count'))id('journey-count').textContent=items.length+' milestones';
+ if(!items.length){road.replaceChildren(el('li','journey-empty','No milestones in this category yet.'));return}
+ road.replaceChildren(...items.map(item=>{
   const stop=el('li','journey-stop');
   const button=el('button','journey-card');
   button.type='button';
   button.dataset.milestone=item._id;
+  button.dataset.journeyGroup=item.journeyGroup||'Education';
   button.setAttribute('aria-haspopup','dialog');
   const year=el('time','journey-year',String(item.year));
   year.dateTime=String(item.year);
   const top=el('span','journey-card-top');
-  top.append(year,el('span','journey-category',item.category));
+  top.append(year,el('span','journey-category',(item.journeyGroup||'Education')+' · '+item.category));
   const metadata=journeyRoleInfo(item);
   const arrow=el('span','journey-arrow','↗');
   arrow.setAttribute('aria-hidden','true');

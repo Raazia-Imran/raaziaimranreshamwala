@@ -9,6 +9,7 @@ export const journeyMilestone = {
     {name:'year',title:'Year',type:'number',validation:rule=>rule.required().integer().min(2024).max(9999)},
     {name:'order',title:'Order within year',description:'Lower numbers appear first.',type:'number',initialValue:10},
     text('category','Label'),
+    {name:'journeyGroup',title:'Journey filter and color',type:'string',options:{list:['Experience','Leadership','Research','Awards','Education']},description:'Choose where this milestone appears in the Journey filters.'},
     {name:'workType',title:'Work type',type:'string',options:{list:['Full-time','Part-time','Internship','Freelance','Volunteer','Research fellowship','Education','Other']}},
     {name:'startDate',title:'Start date',type:'date',options:{dateFormat:'YYYY-MM-DD'}},
     {name:'endDate',title:'End date',type:'date',options:{dateFormat:'YYYY-MM-DD'},hidden:({document})=>document?.isCurrent===true,validation:rule=>rule.custom((value,context)=>value&&context.document?.startDate&&value<context.document.startDate?'End date must be after start date':true)},

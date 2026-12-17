@@ -14,7 +14,8 @@
         "label": "NED University",
         "url": "https://www.neduet.edu.pk/"
       }
-    ]
+    ],
+    "journeyGroup": "Education"
   },
   {
     "_id": "journey-icpc",
@@ -31,7 +32,8 @@
         "label": "About ICPC",
         "url": "https://icpc.global/"
       }
-    ]
+    ],
+    "journeyGroup": "Awards"
   },
   {
     "_id": "journey-ned-community",
@@ -43,7 +45,8 @@
     "summary": "May 2025–present · I help coordinate NED’s student software community.",
     "description": "I help organize student software events and coordinate volunteers. My CodeSphere work is highlighted on the road below.",
     "workType": "Volunteer",
-    "isCurrent": true
+    "isCurrent": true,
+    "journeyGroup": "Leadership"
   },
   {
     "_type": "journeyMilestone",
@@ -60,7 +63,8 @@
         "label": "See the CodeSphere 2.0 photographs",
         "url": "/gallery/#album-codesphere-2"
       }
-    ]
+    ],
+    "journeyGroup": "Awards"
   },
   {
     "_id": "journey-bluenet",
@@ -74,7 +78,8 @@
     "workType": "Internship",
     "startDate": "2025-12-12",
     "endDate": "2026-01-12",
-    "isCurrent": false
+    "isCurrent": false,
+    "journeyGroup": "Experience"
   },
   {
     "_id": "journey-rsi",
@@ -92,7 +97,8 @@
         "url": "https://rsi-studio-v2.vercel.app/"
       }
     ],
-    "workType": "Internship"
+    "workType": "Internship",
+    "journeyGroup": "Experience"
   },
   {
     "_id": "journey-nc4scm",
@@ -116,7 +122,8 @@
       }
     ],
     "workType": "Part-time",
-    "isCurrent": true
+    "isCurrent": true,
+    "journeyGroup": "Experience"
   },
   {
     "_id": "journey-springer",
@@ -133,7 +140,8 @@
         "label": "Read the Springer Nature paper",
         "url": "https://doi.org/10.1007/s43681-026-01203-2"
       }
-    ]
+    ],
+    "journeyGroup": "Research"
   },
   {
     "_id": "journey-wisp-dc",
@@ -157,7 +165,8 @@
       }
     ],
     "workType": "Part-time",
-    "isCurrent": true
+    "isCurrent": true,
+    "journeyGroup": "Experience"
   },
   {
     "_id": "journey-iconics",
@@ -174,7 +183,8 @@
         "label": "View the paper’s portfolio entry",
         "url": "/projects/?project=Dental%20object%20detection"
       }
-    ]
+    ],
+    "journeyGroup": "Research"
   },
   {
     "_id": "journey-fatima-ai",
@@ -186,7 +196,8 @@
     "summary": "Dec 2026–present · Remote research fellowship.",
     "description": "I joined the Fatima Institute for Global AI Research as an Undergraduate Research Fellow in December 2026.",
     "workType": "Research fellowship",
-    "isCurrent": true
+    "isCurrent": true,
+    "journeyGroup": "Experience"
   },
   {
     "_id": "journey-ef-hult-prize",
@@ -203,6 +214,7 @@
         "label": "Explore EF Hult Prize",
         "url": "https://www.hultprize.org/how-it-works"
       }
-    ]
+    ],
+    "journeyGroup": "Leadership"
   }
 ]

@@ -438,3 +438,13 @@ html{scroll-padding-top:76px}
 }
 
 .journey-role-meta{display:block;margin-top:10px;font-size:.82rem;font-weight:700;line-height:1.4;color:#573468}
+
+.journey-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.journey-filter{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+.journey-filter[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.journey-road .journey-card[data-journey-group="Experience"]{background:#e9dcf7}
+.journey-road .journey-card[data-journey-group="Leadership"]{background:#ffdeef}
+.journey-road .journey-card[data-journey-group="Research"]{background:#ccebe6}
+.journey-road .journey-card[data-journey-group="Awards"]{background:#eff2bf}
+.journey-road .journey-card[data-journey-group="Education"]{background:#f9ead8}
+.journey-road .journey-card:hover,.journey-road .journey-card:focus-visible{outline:3px solid #855393;outline-offset:3px}
