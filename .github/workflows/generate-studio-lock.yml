@@ -17,7 +17,7 @@ jobs:
       - name: Resolve audit-recommended patched Studio version
         working-directory: studio-src
         run: |
-          npm install --save-exact sanity@7.1.0 --package-lock-only --ignore-scripts --no-fund --no-audit
+          npm install --save-exact sanity@6.1.0 --package-lock-only --ignore-scripts --no-fund --no-audit
           npm audit fix --package-lock-only --ignore-scripts --no-fund || true
       - name: Verify dependency audit
         working-directory: studio-src
