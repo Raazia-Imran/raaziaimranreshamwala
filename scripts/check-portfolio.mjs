@@ -21,10 +21,11 @@ try{
  const policy=await securityPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
  assert.ok(policy.includes("script-src 'self'"));
  assert.ok(policy.includes("object-src 'none'"));
+ assert.ok(!policy.includes("unsafe-inline"));
  const urls=await securityPage.evaluate(()=>[
   safe('javascript:alert(1)'),
   safe('data:text/html,unsafe'),
-  safe('https://user:password@example.com/'),
+  safe('https://user@example.com/'),
   safe('http://example.com/'),
   safe(null),
   safe('/assets/rir-icon.png'),

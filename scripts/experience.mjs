@@ -48,8 +48,10 @@ const archive = '<div class="static-projects">' + projects.map(project =>
   '">' + projectLinkLabel(project) + '</a>' : '') + '</article>'
 ).join('') + '</div>'
 
+const publicContentPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://api.web3forms.com; frame-src 'none'"
 function writePage(path, marker, render) {
   let html = readFileSync(path, 'utf8')
+  html = html.replace('<head>', '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + publicContentPolicy + '">')
   if (marker) html = html.replace(marker, render)
   if (path === 'index.html' && process.env.GOOGLE_SITE_VERIFICATION) {
     const token = process.env.GOOGLE_SITE_VERIFICATION
@@ -86,6 +88,8 @@ const credentialsHtml = credentialGroups.map(group =>
 writePage('certifications/index.html', '<!-- CREDENTIALS -->', credentialsHtml)
 writePage('index.html', '<!-- HOME_PROJECTS -->', highlights)
 writePage('projects/index.html', '<!-- ALL_PROJECTS -->', archive)
+writePage('gallery/index.html')
+writePage('contact/index.html')
 writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ['/', '/journey/', '/projects/', '/gallery/', '/contact/', '/certifications/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
 writeFileSync('public/robots.txt', 'User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')

@@ -19,7 +19,7 @@ After connecting a purchased domain in Vercel, change the canonical, og:url, og:
 ## Security and verification
 
 - The public portfolio does not require a build-time or browser-exposed private token. The Web3Forms access key is a public form-routing identifier; never add a private Sanity token to browser JavaScript or the public dataset.
-- Both hosting targets set HTTPS/security response headers; the six public HTML pages also declare a restrictive content security policy. External HTTPS media and inline styling are intentionally permitted for CMS images and interaction styling. The separately built Studio does not inherit the public HTML policy.
+- Both hosting targets set HTTPS/security response headers; the build injects a shared restrictive content security policy into all six public HTML pages. External HTTPS media are permitted for CMS images; inline scripts and inline style markup are blocked. The separately built Studio does not inherit the public HTML policy.
 - The content API accepts GET only, uses the published Sanity perspective and rejects malformed upstream responses.
 - Studio installation is reproducible: use `npm ci` from `studio-src`. The lockfile pins all transitive dependencies. The narrow YAML, TOML and minimatch overrides address audited vulnerabilities in the Studio tooling and should be reassessed when the upstream dependencies are patched.
 - The portfolio workflow runs regression tests and a full production dependency audit on pull requests and pushes. Dependabot proposes updates; review and test before merging them.

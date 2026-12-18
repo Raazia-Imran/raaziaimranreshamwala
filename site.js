@@ -76,20 +76,20 @@ function show(item,isPhoto=false){
  if(!dialog.open)dialog.showModal();
 }
 function appendJourneyDocuments(documents){
- if(!Array.isArray(documents)||!documents.length)return;
-  const section=el('section','journey-documents');
-  section.append(el('h3','','Certificates & supporting documents'));
-  for(const document of documents){
-   const details=el('details','credential-details');
-   details.append(el('summary','',document.title));
-   if(document.note)details.append(el('p','',document.note));
-   if(document.skills?.length)details.append(el('p','','Skills · '+document.skills.join(' · ')));
-   if(document.credentialId)details.append(el('p','','Credential ID '+document.credentialId));
-   appendCredentialFiles(details,document);
-   if(safe(document.url))details.append(link('Verify credential',document.url));
-   section.append(details);
-  }
-  id('dialog-links').before(section);
+ if(!Array.isArray(documents)||!documents.length){return;}
+ const section=el('section','journey-documents');
+ section.append(el('h3','','Certificates & supporting documents'));
+ for(const document of documents){
+  const details=el('details','credential-details');
+  details.append(el('summary','',document.title));
+  if(document.note)details.append(el('p','',document.note));
+  if(document.skills?.length)details.append(el('p','','Skills · '+document.skills.join(' · ')));
+  if(document.credentialId)details.append(el('p','','Credential ID '+document.credentialId));
+  appendCredentialFiles(details,document);
+  if(safe(document.url))details.append(link('Verify credential',document.url));
+  section.append(details);
+ }
+ id('dialog-links').before(section);
 }
 function card(item,isPhoto=false){
  const b=el('button','feature');b.type='button';b.setAttribute('aria-haspopup','dialog');
@@ -138,8 +138,10 @@ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();
 id('contact-form')?.addEventListener('submit',async event=>{
  event.preventDefault();
  const form=event.currentTarget;
- const data=Object.fromEntries(new FormData(form));
- if(data._honey)return;
+ const data=new FormData(form);
+ if(data.get('_honey'))return;
+ const name=data.get('name'),email=data.get('email'),topic=data.get('topic'),message=data.get('message');
+ if(typeof name!=='string'||typeof email!=='string'||typeof topic!=='string'||typeof message!=='string')return;
  const button=form.querySelector('button[type=submit]');
  const status=id('form-status');
  button.disabled=true;
@@ -150,7 +152,6 @@ id('contact-form')?.addEventListener('submit',async event=>{
  try{
   const recipient=settings.email||'raaziaimran2024@gmail.com';
   let endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(recipient);
-  const {name,email,topic,message}=data;
   let payload={name,email,topic,message,_subject:'Portfolio enquiry · '+topic,_template:'table',_url:location.origin+'/contact/'};
   if(settings.contactService==='web3forms'&&settings.web3formsKey){
    endpoint='https://api.web3forms.com/submit';
@@ -239,7 +240,7 @@ setupExperience();render();
 function applyContent(content){
  if(!content||typeof content!=='object'||Array.isArray(content))return;
  if(Array.isArray(content.projects))catalog=content.projects;
- settings={...defaultSettings,...(content.settings||{})};
+ settings={...defaultSettings,...content.settings};
  applyPages(Array.isArray(content.pages)?content.pages:[]);
  photos=Array.isArray(content.gallery)?content.gallery:[];
  albums=Array.isArray(content.albums)?content.albums:[];
