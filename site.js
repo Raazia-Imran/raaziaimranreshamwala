@@ -25,6 +25,8 @@ const defaults = [
 ];
 const defaultSettings = Object.freeze({contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com'});
 let settings = {...defaultSettings}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
+let journeyFilter = 'All';
+const journeyGroups = ['All','Experience','Leadership','Research','Awards','Education'];
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -113,7 +115,7 @@ function render(){
   id('filters').replaceChildren(...groups.map(g=>{const b=el('button','filter',g);b.setAttribute('aria-pressed',String(group===g));b.onclick=()=>{group=g;const u=new URL(location.href);u.searchParams.set('category',g);history.replaceState(null,'',u);render()};return b}));
  }
  if(id('gallery-items'))renderGallery();
- if(id('journey-road'))renderJourney();
+ if(id('journey-road')){renderJourneyFilters();renderJourney();}
  for(const container of document.querySelectorAll('.social-links')){
   container.replaceChildren(...((Array.isArray(settings.socials)&&settings.socials.length)?settings.socials:defaults).filter(x=>safe(x.url)).map(x=>{
    const a=link(x.label,x.url),icons={'github':'github','linkedin':'linkedin','google scholar':'scholar','orcid':'orcid','ieee':'ieee'},icon=icons[x.label.toLowerCase()];
@@ -550,6 +552,23 @@ function journeyRoleInfo(item){
  else if(item.endDate)status='Completed';
  return [item.workType,range,status].filter(Boolean).join(' · ');
 }
+function renderJourneyFilters(){
+ const root=id('journey-filters');
+ if(!root)return;
+ root.replaceChildren(...journeyGroups.map(category=>{
+  const button=el('button','journey-filter',category);
+  button.type='button';
+  button.dataset.journeyGroup=category;
+  button.setAttribute('aria-pressed',String(journeyFilter===category));
+  button.onclick=()=>{
+   journeyFilter=category;
+   renderJourneyFilters();
+   renderJourney();
+   Array.from(root.children).find(node=>node.dataset.journeyGroup===category)?.focus({preventScroll:true});
+  };
+  return button;
+ }));
+}
 function renderJourney(){
  const road=id('journey-road');
  if(!journeyItems.length){
@@ -557,16 +576,20 @@ function renderJourney(){
   return;
  }
  const focusKey=document.activeElement?.dataset.milestone;
- road.replaceChildren(...journeyItems.map(item=>{
+ const items=journeyItems.filter(item=>journeyFilter==='All'||(item.journeyGroup||'Education')===journeyFilter);
+ if(id('journey-count'))id('journey-count').textContent=items.length+' milestones';
+ if(!items.length){road.replaceChildren(el('li','journey-empty','No milestones in this category yet.'));return;}
+ road.replaceChildren(...items.map(item=>{
   const stop=el('li','journey-stop');
   const button=el('button','journey-card');
   button.type='button';
   button.dataset.milestone=item._id;
+  button.dataset.journeyGroup=item.journeyGroup||'Education';
   button.setAttribute('aria-haspopup','dialog');
   const year=el('time','journey-year',String(item.year));
   year.dateTime=String(item.year);
   const top=el('span','journey-card-top');
-  top.append(year,el('span','journey-category',item.category));
+  top.append(year,el('span','journey-category',(item.journeyGroup||'Education')+' · '+item.category));
   const metadata=journeyRoleInfo(item);
   const arrow=el('span','journey-arrow','↗');
   arrow.setAttribute('aria-hidden','true');
