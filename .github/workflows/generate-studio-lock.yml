@@ -21,7 +21,9 @@ jobs:
           YAML_VERSION=$(npm view js-yaml version)
           TOML_VERSION=$(npm view smol-toml version)
           MINIMATCH_VERSION=$(npm view minimatch version)
-          npm pkg set "overrides.@vercel/frameworks.js-yaml=$YAML_VERSION" "overrides.@vercel/frameworks.smol-toml=$TOML_VERSION" "overrides.@oclif/core.minimatch=$MINIMATCH_VERSION"
+          npm pkg delete "overrides.@vercel/frameworks.smol-toml"
+          npm pkg set "overrides.@vercel/frameworks.js-yaml=$YAML_VERSION" "overrides.smol-toml=$TOML_VERSION" "overrides.@oclif/core.minimatch=$MINIMATCH_VERSION"
+          rm package-lock.json
           npm install --package-lock-only --ignore-scripts --no-fund --no-audit
       - name: Verify dependency audit
         working-directory: studio-src
