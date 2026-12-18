@@ -41,7 +41,7 @@ jobs:
         run: npm ci --ignore-scripts --no-fund --no-audit
       - name: Audit Studio production dependencies
         working-directory: studio-src
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev
       - name: Validate Studio production build
         working-directory: studio-src
         run: |
