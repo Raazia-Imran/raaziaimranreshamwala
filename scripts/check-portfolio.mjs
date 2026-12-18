@@ -14,6 +14,24 @@ for(const project of projects) {
 }
 const browser=await chromium.launch({channel:'chrome'})
 try{
+ const securityPage=await browser.newPage();
+ await securityPage.route('**/api/content',route=>route.fulfill({json:{experience,projects,milestones}}));
+ await securityPage.goto('http://localhost:8000/');
+ await securityPage.waitForFunction(()=>typeof safe==='function');
+ const policy=await securityPage.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+ assert.ok(policy.includes("script-src 'self'"));
+ assert.ok(policy.includes("object-src 'none'"));
+ const urls=await securityPage.evaluate(()=>[
+  safe('javascript:alert(1)'),
+  safe('data:text/html,unsafe'),
+  safe('https://user:password@example.com/'),
+  safe('http://example.com/'),
+  safe(null),
+  safe('/assets/rir-icon.png'),
+  safe('https://example.com/')
+ ]);
+ assert.deepEqual(urls,['','','','','','http://localhost:8000/assets/rir-icon.png','https://example.com/']);
+ await securityPage.close();
  for(const width of [320,390,620,768,1024,1280,1920]){
   const p=await browser.newPage({viewport:{width,height:850},reducedMotion:width>=1280?'no-preference':'reduce'})
   const errors=[]

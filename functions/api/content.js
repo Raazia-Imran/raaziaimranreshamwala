@@ -1,4 +1,4 @@
-export async function onRequestGet() {
+async function getContent() {
  const query = `{
  "pages": *[_type=="portfolioPage"]{...,businessCard{heading,description,"front":front.asset->url,"back":back.asset->url,"pdf":pdf.asset->url}},
  "credentials": *[_type=="portfolioCredential" && coalesce(hidden,false)==false] | order(date desc,title asc){title,issuer,"group":select(defined(journey._ref) || count(*[_type=="journeyMilestone" && ^._id in supportingDocuments[]._ref]) > 0 => "Internships & Employment",group),date,credentialId,note,url,skills,attachments[]{_key,title,"preview":coalesce(preview.asset->url,sourceFile),"download":coalesce(download.asset->url,preview.asset->url,sourceFile)},"preview":coalesce(preview.asset->url,sourceFile),"download":coalesce(download.asset->url,preview.asset->url,sourceFile)},
@@ -10,9 +10,15 @@ export async function onRequestGet() {
  "settings": *[_id=="portfolioSettings"][0]{..., "heroImage":heroImage.asset->url,"aboutImage":aboutImage.asset->url}
  }`;
  try {
-  const upstream=await fetch('https://b6pvf5uh.api.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(5000)});
+  const upstream=await fetch('https://b6pvf5uh.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query='+encodeURIComponent(query),{signal:AbortSignal.timeout(5000)});
   if(!upstream.ok) throw new Error('Content unavailable');
   const data=await upstream.json();
-  return Response.json(data.result,{headers:{'Cache-Control':'no-store'}});
- }catch{return Response.json({error:'Content temporarily unavailable'},{status:503})}
+  if(!data.result||typeof data.result!=='object'||Array.isArray(data.result))throw new Error('Content unavailable');
+  return Response.json(data.result,{headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+ }catch{return Response.json({error:'Content temporarily unavailable'},{status:503,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})}
+}
+
+export function onRequest(context) {
+ if(context.request.method==='GET')return getContent();
+ return Response.json({error:'Method not allowed'},{status:405,headers:{Allow:'GET','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 }

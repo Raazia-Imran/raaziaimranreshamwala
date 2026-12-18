@@ -17,8 +17,12 @@ jobs:
       - name: Resolve audit-recommended patched Studio version
         working-directory: studio-src
         run: |
-          npm install --save-exact sanity@6.1.0 --package-lock-only --ignore-scripts --no-fund --no-audit
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          # Patch just the three vulnerable transitive dependencies found in the 7.1.0 audit.
+          YAML_VERSION=$(npm view js-yaml version)
+          TOML_VERSION=$(npm view smol-toml version)
+          MINIMATCH_VERSION=$(npm view minimatch version)
+          npm pkg set "overrides.@vercel/frameworks.js-yaml=$YAML_VERSION" "overrides.@vercel/frameworks.smol-toml=$TOML_VERSION" "overrides.@oclif/core.minimatch=$MINIMATCH_VERSION"
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
       - name: Verify dependency audit
         working-directory: studio-src
         run: npm audit --omit=dev
@@ -36,3 +40,4 @@ jobs:
           npm ci --ignore-scripts --no-fund --no-audit
           npm run build -- dist --yes
           test -s dist/index.html
+          ./node_modules/.bin/sanity deploy --help

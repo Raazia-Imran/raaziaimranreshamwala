@@ -9,11 +9,17 @@ const query = `{
  "settings": *[_id=="portfolioSettings"][0]{..., "heroImage":heroImage.asset->url,"aboutImage":aboutImage.asset->url}
 }`;
 module.exports = async function handler(req,res) {
+ res.setHeader('Cache-Control','no-store');
+ res.setHeader('X-Content-Type-Options','nosniff');
+ if(req.method!=='GET'){
+  res.setHeader('Allow','GET');
+  return res.status(405).json({error:'Method not allowed'});
+ }
  try {
-  const response = await fetch('https://b6pvf5uh.api.sanity.io/v2025-02-19/data/query/production?query='+encodeURIComponent(query),{signal:AbortSignal.timeout(5000)});
+  const response = await fetch('https://b6pvf5uh.api.sanity.io/v2025-02-19/data/query/production?perspective=published&query='+encodeURIComponent(query),{signal:AbortSignal.timeout(5000)});
   if (!response.ok) return res.status(503).json({error:'Content unavailable'});
   const data = await response.json();
-  res.setHeader('Cache-Control','no-store');
-  res.json(data.result);
+  if(!data.result||typeof data.result!=='object'||Array.isArray(data.result))return res.status(503).json({error:'Content unavailable'});
+  return res.json(data.result);
  } catch { res.status(503).json({error:'Content temporarily unavailable'}); }
 };

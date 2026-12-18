@@ -1,3 +1,4 @@
+'use strict';
 function appendCredentialFiles(container,record){
  const attachments=record.attachments?.length?record.attachments:[{title:record.title,preview:record.preview,download:record.download}];
  for(const attachment of attachments){
@@ -13,7 +14,6 @@ function appendCredentialFiles(container,record){
   }
  }
 }
-'use strict';
 const id = key => document.getElementById(key);
 const dialog = id('project-dialog');
 const search = id('query');
@@ -23,7 +23,8 @@ const defaults = [
  {label:'LinkedIn',url:'https://www.linkedin.com/in/raazia-imran-reshamwala/'},
  {label:'Google Scholar',url:'https://scholar.google.com/citations?user=vpdse3sAAAAJ'}
 ];
-let settings = {contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com'}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
+const defaultSettings = Object.freeze({contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com'});
+let settings = {...defaultSettings}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
 let group = new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
@@ -33,10 +34,28 @@ function el(tag, cls, text) {
  return node;
 }
 function safe(url) {
- try {const u=new URL(url,location.origin);return url && ['http:','https:'].includes(u.protocol) ? u.href : ''}catch{return ''}
+ if(typeof url!=='string'||!url.trim())return '';
+ try {
+  const parsed=new URL(url,location.origin);
+  if(parsed.username||parsed.password)return '';
+  if(parsed.protocol==='https:'||(parsed.protocol==='http:'&&parsed.origin===location.origin))return parsed.href;
+ }catch{/* Invalid content URLs are rejected. */}
+ return '';
 }
-function link(label,url) {const a=el('a','',label); a.href=safe(url);return a}
-function img(src,alt){const im=el('img');im.src=safe(src);im.alt=alt;im.loading='lazy';return im}
+function link(label,url) {
+ const anchor=el('a','',label);
+ const href=safe(url);
+ if(href)anchor.href=href;
+ return anchor;
+}
+function img(src,alt){
+ const image=el('img');
+ const source=safe(src);
+ if(source)image.src=source;
+ image.alt=alt||'';
+ image.loading='lazy';
+ return image;
+}
 function show(item,isPhoto=false){
  dialog.classList.toggle('business-card-dialog',Boolean(item.businessCard));
  id('dialog-category').textContent=[item.category,item.type].filter(Boolean).join(' / ');
@@ -52,10 +71,15 @@ function show(item,isPhoto=false){
   if(safe(url))links.append(link(label,url));
  }
  for(const entry of item.links||[])if(safe(entry.url))links.append(link(entry.label,entry.url));
- if(item.documents?.length){
+ appendJourneyDocuments(item.documents);
+ if(item.project)links.append(link(item.project,'/projects/?project='+encodeURIComponent(item.project)));
+ if(!dialog.open)dialog.showModal();
+}
+function appendJourneyDocuments(documents){
+ if(!Array.isArray(documents)||!documents.length)return;
   const section=el('section','journey-documents');
   section.append(el('h3','','Certificates & supporting documents'));
-  for(const document of item.documents){
+  for(const document of documents){
    const details=el('details','credential-details');
    details.append(el('summary','',document.title));
    if(document.note)details.append(el('p','',document.note));
@@ -66,9 +90,6 @@ function show(item,isPhoto=false){
    section.append(details);
   }
   id('dialog-links').before(section);
- }
- if(item.project)links.append(link(item.project,'/projects/?project='+encodeURIComponent(item.project)));
- if(!dialog.open)dialog.showModal();
 }
 function card(item,isPhoto=false){
  const b=el('button','feature');b.type='button';b.setAttribute('aria-haspopup','dialog');
@@ -104,7 +125,10 @@ function gmail(){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeU
 function applySettings(){
  for(const [key,sel] of [['heroBio','.hero-bio'],['aboutIntro','.about-copy>p:nth-of-type(2)'],['aboutBody','.about-copy>p:nth-of-type(3)']]){
  const node=document.querySelector(sel);if(node&&settings[key])node.textContent=settings[key]}
- for(const [key,sel] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){const n=document.querySelector(sel);if(n&&safe(settings[key]))n.src=settings[key]}
+ for(const [key,selector] of [['heroImage','.portrait-stage img'],['aboutImage','.photo-frame img']]){
+  const node=document.querySelector(selector),source=safe(settings[key]);
+  if(node&&source)node.src=source;
+ }
  const community=document.querySelector('.community-body');if(community&&settings.communityItems)community.replaceChildren(...settings.communityItems.map(x=>{const a=el('article');a.append(el('h3','',x.title),el('p','',x.description));return a}));
  if(id('gmail')){id('gmail').href=gmail();id('contact-form').querySelector('button[type=submit]').textContent='Send message'}
 }
@@ -126,10 +150,10 @@ id('contact-form')?.addEventListener('submit',async event=>{
  try{
   const recipient=settings.email||'raaziaimran2024@gmail.com';
   let endpoint='https://formsubmit.co/ajax/'+encodeURIComponent(recipient);
-  let payload={...data,_subject:'Portfolio enquiry · '+data.topic,_template:'table',_url:location.href};
+  const {name,email,topic,message}=data;
+  let payload={name,email,topic,message,_subject:'Portfolio enquiry · '+topic,_template:'table',_url:location.origin+'/contact/'};
   if(settings.contactService==='web3forms'&&settings.web3formsKey){
    endpoint='https://api.web3forms.com/submit';
-   const {name,email,topic,message}=data;
    payload={name,email,topic,message,botcheck:false,access_key:settings.web3formsKey,subject:'Portfolio enquiry · '+topic};
   }
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});
@@ -181,7 +205,9 @@ function setupTopicPicker(prefix='topic',symbols=['⌘','▱','◈','☕']){
  }
  function open(focus='selected'){
   menu.hidden=false;picker.classList.add('is-open');trigger.setAttribute('aria-expanded','true');
-  const target=focus==='last'?options.at(-1):focus==='first'?options[0]:options.find(b=>b.dataset.value===select.value)||options[0];
+  let target=options.find(b=>b.dataset.value===select.value)||options[0];
+   if(focus==='last')target=options.at(-1);
+   if(focus==='first')target=options[0];
   target?.focus();
  }
  function close(returnFocus=false){
@@ -210,14 +236,35 @@ function compact(){document.querySelector('header').classList.toggle('compact',s
 addEventListener('scroll',compact,{passive:true});compact();
 let experience=experienceDefaults,activeRole='engineering',stackSelection=null;
 setupExperience();render();
+function applyContent(content){
+ if(!content||typeof content!=='object'||Array.isArray(content))return;
+ if(Array.isArray(content.projects))catalog=content.projects;
+ settings={...defaultSettings,...(content.settings||{})};
+ applyPages(Array.isArray(content.pages)?content.pages:[]);
+ photos=Array.isArray(content.gallery)?content.gallery:[];
+ albums=Array.isArray(content.albums)?content.albums:[];
+ if(Array.isArray(content.credentials)&&content.credentials.length&&id('credentials')){
+  renderCredentials(content.credentials);
+ }
+ journeyItems=Array.isArray(content.milestones)?content.milestones:journeyDefaults;
+ applySettings();
+ setupExperience(content.experience);
+ render();
+}
 async function sync(){
- try{const r=await fetch('/api/content',{cache:'no-store'});if(r.ok){const c=await r.json();if(c.settings||c.projects?.length)catalog=c.projects||[];settings={contactService:'web3forms',web3formsKey:'e68b1487-df22-4b05-912d-e4969f078386',email:'raaziaimran2024@gmail.com',...(c.settings||{})};applyPages(c.pages||[]);photos=c.gallery||[];albums=c.albums||[];if(c.credentials?.length&&id('credentials'))renderCredentials(c.credentials);journeyItems=Array.isArray(c.milestones)?c.milestones:journeyDefaults;applySettings();setupExperience(c.experience);render()}}
- catch{/* The bundled catalog remains available during service interruptions. */}
- if(id('gallery-albums')&&location.hash.startsWith('#album-'))id(location.hash.slice(1))?.scrollIntoView();
- const target=new URLSearchParams(location.search).get('project');const item=catalog.find(x=>x.title===target);if(item)show(item);
+ try {
+  const response=await fetch('/api/content',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(response.ok)applyContent(await response.json());
+ }catch{/* The bundled catalog remains available during service interruptions. */}
+ if(id('gallery-albums')&&location.hash.startsWith('#album-')){
+  id(location.hash.slice(1))?.scrollIntoView();
+ }
+ const target=new URLSearchParams(location.search).get('project');
+ const item=catalog.find(project=>project.title===target);
+ if(item)show(item);
 }
 applySettings();
-sync();
+void sync().catch(()=>{/* Avoid an unhandled background rejection. */});
 
 function applyPages(pages) {
  const route=location.pathname.split('/')[1]||'home';
@@ -491,9 +538,15 @@ function renderStack(ordered){
 }
 
 function journeyRoleInfo(item){
- const fmt=value=>{if(!value)return '';const date=new Date(value+'T00:00:00Z');return Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('en',{month:'short',year:'numeric',timeZone:'UTC'}).format(date)};
+ const fmt=value=>{
+  if(!value)return '';
+  const date=new Date(value+'T00:00:00Z');
+  return Number.isNaN(date.getTime())?'':new Intl.DateTimeFormat('en',{month:'short',year:'numeric',timeZone:'UTC'}).format(date);
+ };
  const range=[fmt(item.startDate),item.isCurrent?'Present':fmt(item.endDate)].filter(Boolean).join(' – ');
- const status=item.isCurrent?'Current role':item.endDate?'Completed':'';
+ let status='';
+ if(item.isCurrent)status='Current role';
+ else if(item.endDate)status='Completed';
  return [item.workType,range,status].filter(Boolean).join(' · ');
 }
 function renderJourney(){
@@ -503,10 +556,7 @@ function renderJourney(){
   return;
  }
  const focusKey=document.activeElement?.dataset.milestone;
- const items=journeyItems;
- if(id('journey-count'))id('journey-count').textContent=items.length+' milestones';
- if(!items.length){road.replaceChildren(el('li','journey-empty','No milestones in this category yet.'));return}
- road.replaceChildren(...items.map(item=>{
+ road.replaceChildren(...journeyItems.map(item=>{
   const stop=el('li','journey-stop');
   const button=el('button','journey-card');
   button.type='button';
@@ -546,7 +596,7 @@ function renderGallery(){
   const section=el('section','photo-album');
   section.id=album._id;
   const heading=el('h2','',album.title);
-  if(album.date){
+  if(album.date&&!Number.isNaN(new Date(album.date+'T00:00:00Z').getTime())){
    const date=el('time','album-date',dateFormat.format(new Date(album.date+'T00:00:00Z')));
    date.dateTime=album.date;
    section.append(date);

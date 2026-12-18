@@ -14,6 +14,15 @@ const byId = new Map(projects.map(project => [project._id, project]))
 const origin = 'https://raaziaimranreshamwala.pages.dev'
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
 const projectURL = project => '/projects/?project=' + encodeURIComponent(project.title)
+function publicURL(value) {
+ if(typeof value!=='string'||!value.trim())return '';
+ try {
+  const url=new URL(value,origin)
+  if(url.protocol!=='https:'||url.username||url.password)return '';
+  return value.startsWith('/')&&url.origin===origin ? value : url.href
+ }catch{return ''}
+}
+const projectDestination = project => [project.doi,project.live,project.github].find(value=>publicURL(value))
 
 writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\nconst journeyDefaults = ' + JSON.stringify(journey) + ';\n')
 
@@ -24,14 +33,19 @@ const highlights = experience.collections.map(({_key, title, projects: reference
     if (!project) throw new Error('Unknown featured project ' + reference._ref)
     const initials = project.title.split(/\s/).slice(0, 3).map(word => word[0]).join('').toUpperCase()
     return '<a class="feature" href="' + projectURL(project) + '"><span class="art-card">' +
-      (project.cover ? '<img src="' + escape(project.cover) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
+      (publicURL(project.cover) ? '<img src="' + escape(publicURL(project.cover)) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
       '</span><span class="card-name">' + escape(project.title) + '</span><span class="feature-type">' + escape(project.type) + '</span></a>'
   }).join('') + '</div></section>'
 ).join('\n')
+function projectLinkLabel(project){
+ if(publicURL(project.doi))return 'Read paper'
+ if(publicURL(project.live))return 'Open project'
+ return 'View repository'
+}
 const archive = '<div class="static-projects">' + projects.map(project =>
   '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
-  (project.doi || project.live || project.github ? '<a class="underlink" href="' + escape(project.doi || project.live || project.github) +
-  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</article>'
+  (projectDestination(project) ? '<a class="underlink" href="' + escape(publicURL(projectDestination(project))) +
+  '">' + projectLinkLabel(project) + '</a>' : '') + '</article>'
 ).join('') + '</div>'
 
 function writePage(path, marker, render) {
@@ -48,7 +62,7 @@ function writePage(path, marker, render) {
 const road = journey.map(item => '<li class="journey-stop"><details class="journey-card"><summary>' +
   '<time class="journey-year" datetime="' + item.year + '">' + item.year + '</time> ' +
   '<strong class="journey-name">' + escape(item.title) + '</strong></summary><p>' + escape(item.description) + '</p>' +
-  (item.links || []).map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
+  (item.links || []).filter(link=>publicURL(link.url)).map(link => '<p><a class="underlink" href="' + escape(publicURL(link.url)) + '">' + escape(link.label) + '</a></p>').join('') +
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
 const credentials = credentialRecords
