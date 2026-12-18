@@ -14,6 +14,15 @@ const byId = new Map(projects.map(project => [project._id, project]))
 const origin = 'https://raaziaimranreshamwala.pages.dev'
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
 const projectURL = project => '/projects/?project=' + encodeURIComponent(project.title)
+function publicURL(value) {
+ if(typeof value!=='string'||!value.trim())return '';
+ try {
+  const url=new URL(value,origin)
+  if(url.protocol!=='https:'||url.username||url.password)return '';
+  return value.startsWith('/')&&url.origin===origin ? value : url.href
+ }catch{return ''}
+}
+const projectDestination = project => [project.doi,project.live,project.github].find(value=>publicURL(value))
 
 writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\nconst journeyDefaults = ' + JSON.stringify(journey) + ';\n')
 
@@ -24,18 +33,25 @@ const highlights = experience.collections.map(({_key, title, projects: reference
     if (!project) throw new Error('Unknown featured project ' + reference._ref)
     const initials = project.title.split(/\s/).slice(0, 3).map(word => word[0]).join('').toUpperCase()
     return '<a class="feature" href="' + projectURL(project) + '"><span class="art-card">' +
-      (project.cover ? '<img src="' + escape(project.cover) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
+      (publicURL(project.cover) ? '<img src="' + escape(publicURL(project.cover)) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
       '</span><span class="card-name">' + escape(project.title) + '</span><span class="feature-type">' + escape(project.type) + '</span></a>'
   }).join('') + '</div></section>'
 ).join('\n')
+function projectLinkLabel(project){
+ if(publicURL(project.doi))return 'Read paper'
+ if(publicURL(project.live))return 'Open project'
+ return 'View repository'
+}
 const archive = '<div class="static-projects">' + projects.map(project =>
   '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
-  (project.doi || project.live || project.github ? '<a class="underlink" href="' + escape(project.doi || project.live || project.github) +
-  '">' + (project.doi ? 'Read paper' : project.live ? 'Open project' : 'View repository') + '</a>' : '') + '</article>'
+  (projectDestination(project) ? '<a class="underlink" href="' + escape(publicURL(projectDestination(project))) +
+  '">' + projectLinkLabel(project) + '</a>' : '') + '</article>'
 ).join('') + '</div>'
 
+const publicContentPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://formsubmit.co; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co https://api.web3forms.com; frame-src 'none'"
 function writePage(path, marker, render) {
   let html = readFileSync(path, 'utf8')
+  html = html.replace('<head>', '<head>\n  <meta http-equiv="Content-Security-Policy" content="' + publicContentPolicy + '">')
   if (marker) html = html.replace(marker, render)
   if (path === 'index.html' && process.env.GOOGLE_SITE_VERIFICATION) {
     const token = process.env.GOOGLE_SITE_VERIFICATION
@@ -48,7 +64,7 @@ function writePage(path, marker, render) {
 const road = journey.map(item => '<li class="journey-stop"><details class="journey-card"><summary>' +
   '<time class="journey-year" datetime="' + item.year + '">' + item.year + '</time> ' +
   '<strong class="journey-name">' + escape(item.title) + '</strong></summary><p>' + escape(item.description) + '</p>' +
-  (item.links || []).map(link => '<p><a class="underlink" href="' + escape(link.url) + '">' + escape(link.label) + '</a></p>').join('') +
+  (item.links || []).filter(link=>publicURL(link.url)).map(link => '<p><a class="underlink" href="' + escape(publicURL(link.url)) + '">' + escape(link.label) + '</a></p>').join('') +
   '</details></li>').join('\n')
 writePage('journey/index.html', '<!-- JOURNEY_ROAD -->', road)
 const credentials = credentialRecords
@@ -72,6 +88,8 @@ const credentialsHtml = credentialGroups.map(group =>
 writePage('certifications/index.html', '<!-- CREDENTIALS -->', credentialsHtml)
 writePage('index.html', '<!-- HOME_PROJECTS -->', highlights)
 writePage('projects/index.html', '<!-- ALL_PROJECTS -->', archive)
+writePage('gallery/index.html')
+writePage('contact/index.html')
 writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   ['/', '/journey/', '/projects/', '/gallery/', '/contact/', '/certifications/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
 writeFileSync('public/robots.txt', 'User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')

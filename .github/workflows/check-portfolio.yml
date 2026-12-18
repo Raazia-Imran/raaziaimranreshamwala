@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html','site.js','styles.css','scripts/check-portfolio.mjs']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -11,16 +12,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
       - run: |
+          node --test scripts/check-content-api.mjs
           npm install --no-save --ignore-scripts playwright-core@1.55.0
           mkdir public
           cp -r assets projects gallery journey contact certifications index.html projects.js site.js styles.css favicon.ico public/
           node scripts/experience.mjs
           python3 -m http.server 8000 --directory public &
           node scripts/check-portfolio.mjs
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install locked Studio dependencies
+        working-directory: studio-src
+        run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Audit Studio production dependencies
+        working-directory: studio-src
+        run: npm audit --omit=dev
+      - name: Validate Studio production build
+        working-directory: studio-src
+        run: |
+          npm run build -- dist --yes
+          test -s dist/index.html
