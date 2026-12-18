@@ -443,17 +443,15 @@ html{scroll-padding-top:76px}
 /* Keep accessible live outputs in their original block layout. */
 #form-status,#credential-count{display:block;margin:1em 0}
 
-/* Journey uses the existing three theme accents; labels and borders identify each category. */
+/* Five distinct shades drawn from the portfolio theme. */
 .journey-filters{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 12px}
 .journey-filter{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);font-weight:750}
 .journey-filter[aria-pressed="true"]{box-shadow:3px 3px var(--ink);text-decoration:underline;text-underline-offset:4px}
 .journey-filter:hover{transform:translateY(-2px)}
-.journey-road .journey-card[data-journey-group="Experience"],.journey-filter[data-journey-group="Experience"],
-.journey-road .journey-card[data-journey-group="Education"],.journey-filter[data-journey-group="Education"]{background:var(--lilac)}
-.journey-road .journey-card[data-journey-group="Leadership"],.journey-filter[data-journey-group="Leadership"],
-.journey-road .journey-card[data-journey-group="Awards"],.journey-filter[data-journey-group="Awards"]{background:var(--pink)}
-.journey-road .journey-card[data-journey-group="Research"],.journey-filter[data-journey-group="Research"]{background:var(--lime)}
-.journey-road .journey-card[data-journey-group="Awards"],.journey-filter[data-journey-group="Awards"]{border-style:dashed}
-.journey-road .journey-card[data-journey-group="Education"],.journey-filter[data-journey-group="Education"]{border-style:double;border-width:4px}
+.journey-road .journey-card[data-journey-group="Experience"],.journey-filter[data-journey-group="Experience"]{background:#C7AFE8;border:2px solid var(--ink)}
+.journey-road .journey-card[data-journey-group="Leadership"],.journey-filter[data-journey-group="Leadership"]{background:#F2A6CB;border:2px solid var(--ink)}
+.journey-road .journey-card[data-journey-group="Research"],.journey-filter[data-journey-group="Research"]{background:#E6F48D;border:2px solid var(--ink)}
+.journey-road .journey-card[data-journey-group="Awards"],.journey-filter[data-journey-group="Awards"]{background:#FAD9E9;border:2px solid var(--ink)}
+.journey-road .journey-card[data-journey-group="Education"],.journey-filter[data-journey-group="Education"]{background:#E8DDF7;border:2px solid var(--ink)}
 .journey-road .journey-role-meta{color:var(--ink)}
 #journey-count{display:block;margin:12px 0;font:700 .8rem var(--mono)}
