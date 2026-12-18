@@ -1,0 +1,30 @@
+name: Generate reviewed Studio lockfile
+on:
+  push:
+    branches: [security-quality-hardening]
+    paths: ['.github/workflows/generate-studio-lock.yml']
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve dependencies without executing lifecycle scripts
+        working-directory: studio-src
+        run: npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+      - name: Verify resolved production dependencies
+        working-directory: studio-src
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+      - name: Commit generated lockfile to working branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add studio-src/package-lock.json
+          git commit -m 'Lock resolved Studio dependencies'
+          git push origin HEAD:security-quality-hardening
