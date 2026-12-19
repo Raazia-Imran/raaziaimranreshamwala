@@ -26,8 +26,10 @@ const projectDestination = project => [project.doi,project.live,project.github].
 
 writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\nconst journeyDefaults = ' + JSON.stringify(journey) + ';\nconst projectIdsByTitle = ' + JSON.stringify(Object.fromEntries(projects.map(project=>[project.title,project._id]))) + ';\n')
 
+const collectionDiscoveryPages={research:'/applied-ai/',development:'/web-development/',delivered:'/research-websites/'}
+const collectionHeading=(_key,title)=>Object.hasOwn(collectionDiscoveryPages,_key)?'<a class="collection-topic-link" href="'+collectionDiscoveryPages[_key]+'">'+escape(title)+'</a>':escape(title)
 const highlights = experience.collections.map(({_key, title, projects: references}) =>
-  '<section class="collection" id="work-' + escape(_key) + '"><h3>' + escape(title) + '</h3><div class="collection-cards">' +
+  '<section class="collection" id="work-' + escape(_key) + '"><h3>' + collectionHeading(_key,title) + '</h3><div class="collection-cards">' +
   references.map(reference => {
     const project = byId.get(reference._ref)
     if (!project) throw new Error('Unknown featured project ' + reference._ref)

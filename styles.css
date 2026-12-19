@@ -457,7 +457,6 @@ html{scroll-padding-top:76px}
 #journey-count{display:block;margin:12px 0;font:700 .8rem var(--mono)}
 
 .intro-specialty{display:block;margin-top:18px;font-size:clamp(.98rem,1.7vw,1.3rem);line-height:1.35;letter-spacing:normal;font-weight:700}
-.discovery-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
 .topic-page h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:1.08;overflow-wrap:anywhere}
 .topic-page .topic-intro{max-width:76ch;margin:20px 0 32px}
 .topic-page .topic-intro p{margin:12px 0}
@@ -465,3 +464,5 @@ html{scroll-padding-top:76px}
 .topic-projects article{border:2px solid var(--ink);border-radius:14px;padding:18px;background:#f5ebfa;min-width:0;overflow-wrap:anywhere}
 .topic-projects h3{font-size:1.4rem;line-height:1.2;margin:0 0 10px}
 .topic-projects p{margin:8px 0}.topic-projects a{display:inline-block;margin:8px 12px 0 0}
+
+.collection-topic-link:hover,.collection-topic-link:focus-visible{text-decoration:underline;text-underline-offset:.15em}

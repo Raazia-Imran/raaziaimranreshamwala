@@ -454,6 +454,7 @@ document.addEventListener('click',event=>{
  try{sessionStorage.setItem('rir-entry',url.pathname)}catch{}
 });
 
+const collectionDiscoveryPages={research:'/applied-ai/',development:'/web-development/',delivered:'/research-websites/'};
 function highlights(ordered){
  const byId=new Map(ordered.map(p=>[p._id||'project-'+p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),p]));
  const sections=experience.collections.map(collection=>{
@@ -464,7 +465,10 @@ function highlights(ordered){
    const project=byId.get(reference._ref);
    if(project)cards.append(card(project));
   }
-  section.append(el('h3','',collection.title),cards);
+  const heading=el('h3','',collection.title);
+  const destination=Object.hasOwn(collectionDiscoveryPages,collection._key)?collectionDiscoveryPages[collection._key]:null;
+  if(destination){const topicLink=link(collection.title,destination);topicLink.className='collection-topic-link';heading.replaceChildren(topicLink);}
+  section.append(heading,cards);
   return section;
  });
  id('features').replaceChildren(...sections);
