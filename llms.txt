@@ -11,6 +11,12 @@
 - [Career journey](https://raaziareshamwala.com/journey/): Education, programming competitions, research, and publications.
 - [Contact](https://raaziareshamwala.com/contact/): Collaboration enquiries, public professional profiles, and business card.
 
+## Explore by expertise
+
+- [Full-stack web development in Karachi](https://raaziareshamwala.com/web-development/): Explore React, Next.js, Supabase and Django projects by a full-stack developer in Karachi, from marketplaces to business and academic applications.
+- [Research lab, university and conference websites](https://raaziareshamwala.com/research-websites/): Research lab and conference websites built with Sanity CMS, React and Next.js. Explore academic portals, publication listings and editor workflows.
+- [Applied AI and machine learning research](https://raaziareshamwala.com/applied-ai/): Explore applied AI research on AI-generated code security, panoramic dental X-rays, medical computer vision and GPU workload analysis using MLPerf.
+
 ## Selected work
 
 - [AI and Ethics publication](https://doi.org/10.1007/s43681-026-01203-2): Co-authored review on security risks and productivity impacts of AI-generated code.

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/api/*",
+    "/projects",
+    "/projects/*",
+    "/journey",
+    "/journey/*",
+    "/gallery",
+    "/gallery/*",
+    "/certifications",
+    "/certifications/*",
+    "/contact",
+    "/contact/*",
+    "/web-development",
+    "/web-development/*",
+    "/research-websites",
+    "/research-websites/*",
+    "/applied-ai",
+    "/applied-ai/*",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/llms.txt",
+    "/llm.txt",
+    "/llm.md"
+  ],
+  "exclude": []
+}

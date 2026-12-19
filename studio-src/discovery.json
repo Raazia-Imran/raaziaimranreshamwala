@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "web-development",
+    "title": "Full-stack web development in Karachi",
+    "snippet": "Full-Stack Web Developer | Raazia Reshamwala",
+    "desc": "Explore React, Next.js, Supabase and Sanity projects by a full-stack developer in Karachi, from marketplaces to business and academic applications.",
+    "intro": [
+      "I’m a software engineering undergraduate at NED University in Karachi, Pakistan. I build web applications that turn real workflows into usable interfaces, from the frontend to backend data and the content editors who maintain a site.",
+      "My software projects span full-stack marketplaces, accessible learning platforms and academic workflow tools. I work with React, Next.js, TypeScript, Node.js, REST APIs, Supabase and Sanity; the choice of technology depends on what the application needs.",
+      "For businesses, I focus on clear navigation, responsive layouts and content that staff can update after launch. For student and research teams, I am interested in applications that make information or repetitive processes easier to manage."
+    ],
+    "ids": [
+      "project-rethread",
+      "project-samajh",
+      "project-obe-tracex",
+      "project-imran-autos",
+      "project-hosh-integrity"
+    ]
+  },
+  {
+    "slug": "research-websites",
+    "title": "Research lab, university and conference websites",
+    "snippet": "Research & Conference Website Development | Raazia",
+    "desc": "Research lab and conference websites built with Sanity CMS, React and Next.js. Explore academic portals, publication listings and editor workflows.",
+    "intro": [
+      "Research groups need websites that make their work easy to discover and stay accurate as their teams, publications and projects change. My work on institutional websites brings public content and maintainable editing workflows together.",
+      "For research centres and laboratories I focus on publication discovery, project descriptions, team information and scientific visuals. A headless content management system such as Sanity allows editors to update content without editing source code.",
+      "Conference websites have different requirements: participants need to find dates, speakers, submission instructions and author resources without searching through multiple documents. My work includes the GCGC 2027 conference portal alongside institutional websites."
+    ],
+    "ids": [
+      "project-national-center-for-sustainable-construction-materials",
+      "project-gcgc-2027",
+      "project-multiscale-modelling-and-simulation-lab",
+      "project-data-center-cooling-and-energy-efficiency-lab"
+    ]
+  },
+  {
+    "slug": "applied-ai",
+    "title": "Applied AI and machine learning research",
+    "snippet": "Applied AI Research in Pakistan | Raazia Reshamwala",
+    "desc": "Explore applied AI research on AI-generated code security, panoramic dental X-rays, medical computer vision and GPU workload analysis using MLPerf.",
+    "intro": [
+      "My research interests include applied AI and machine learning, healthcare AI, medical image analysis, responsible AI, software security, developer productivity and sustainable computing. I am an undergraduate software engineering student based in Karachi, Pakistan.",
+      "In software engineering research, I co-authored a review of security risks and productivity impacts of AI-generated code published in AI and Ethics. I am interested in how AI tools affect both the speed and reliability of software development.",
+      "In medical imaging, my work examines class-wise detection performance on panoramic dental radiographs, including how radiographic contrast and object scale relate to detection. In sustainable computing, I study workload requirements using published MLPerf benchmark records. These projects reflect my interest in evaluating AI performance in context."
+    ],
+    "ids": [
+      "project-ai-generated-code",
+      "project-dental-object-detection",
+      "project-wisp-dc"
+    ]
+  }
+]

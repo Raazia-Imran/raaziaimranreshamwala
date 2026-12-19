@@ -69,7 +69,7 @@ try{
   }
   await p.locator('.door').last().click()
   await p.locator('.open .inside a').click()
-  await p.waitForURL('**/projects/?category=Research')
+  await p.waitForURL('**/projects/#category-Research')
   await p.waitForSelector('#cards .feature')
   assert.equal(await p.locator('#cards button').count(),projects.filter(x=>x.category==='Research').length)
   await p.locator('.filter').first().click()
@@ -149,7 +149,7 @@ try{
   assert.equal(await p.locator('.credential:visible a').filter({hasText:'Verify credential'}).getAttribute('href'),'https://coursera.org/verify/professional-cert/Q5V3JG7JD6M7')
   assert.deepEqual(errors,[])
   const sitemap=await p.request.get('http://localhost:8000/sitemap.xml')
-  assert.ok((await sitemap.text()).includes('https://raaziaimranreshamwala.pages.dev/projects/'))
+  assert.ok((await sitemap.text()).includes('https://raaziareshamwala.com/projects/'))
   const aiIndex=await p.request.get('http://localhost:8000/llms.txt')
   const alias=await p.request.get('http://localhost:8000/llm.txt')
   const aiSummary=await p.request.get('http://localhost:8000/llm.md')
@@ -157,6 +157,8 @@ try{
   assert.equal(await aiIndex.text(),await alias.text())
   assert.ok((await aiSummary.text()).includes('10.1007/s43681-026-01203-2'))
   assert.ok((await robots.text()).includes('User-agent: OAI-SearchBot'))
+  assert.ok((await robots.text()).includes('Sitemap: https://raaziareshamwala.com/sitemap.xml'))
+  assert.ok((await sitemap.text()).includes('https://raaziareshamwala.com/applied-ai/'))
   console.log('Passed at '+width+'px')
   await p.close()
  }
@@ -165,13 +167,13 @@ try{
  for(const viewport of sizes){
   const page=await browser.newPage({viewport,reducedMotion:'reduce'})
   await page.route('**/api/content',route=>route.fulfill({json:{experience,projects,milestones}}))
-  for(const route of ['/','/projects/','/journey/','/gallery/','/certifications/','/contact/']){
+  for(const route of ['/','/projects/','/journey/','/gallery/','/certifications/','/contact/','/web-development/','/research-websites/','/applied-ai/']){
    await page.goto('http://localhost:8000'+route)
    await page.locator('main').waitFor({state:'visible'})
    await page.evaluate(()=>document.fonts.ready)
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' overflow at '+viewport.width+'×'+viewport.height)
   }
   await page.close()
-  console.log('All six pages passed layout checks at '+viewport.width+'×'+viewport.height)
+  console.log('All nine pages passed layout checks at '+viewport.width+'×'+viewport.height)
  }
 } finally {await browser.close()}

@@ -3,4 +3,9 @@ Allow: /
 Disallow: /studio/
 Disallow: /api/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /studio/
+Disallow: /api/
+
 Sitemap: https://raaziareshamwala.com/sitemap.xml

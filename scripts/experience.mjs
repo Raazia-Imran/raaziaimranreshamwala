@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 
 const experience = JSON.parse(readFileSync('studio-src/experience.json', 'utf8'))
 const journey = JSON.parse(readFileSync('studio-src/journey.json', 'utf8'))
@@ -11,9 +11,9 @@ for (const milestone of journey) {
 }
 const projects = JSON.parse(readFileSync('studio-src/seed.json', 'utf8')).filter(project => project._type === 'portfolioProject')
 const byId = new Map(projects.map(project => [project._id, project]))
-const origin = 'https://raaziaimranreshamwala.pages.dev'
+const origin = 'https://raaziareshamwala.com'
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char])
-const projectURL = project => '/projects/?project=' + encodeURIComponent(project.title)
+const projectURL = project => '/projects/#' + project._id
 function publicURL(value) {
  if(typeof value!=='string'||!value.trim())return '';
  try {
@@ -24,7 +24,7 @@ function publicURL(value) {
 }
 const projectDestination = project => [project.doi,project.live,project.github].find(value=>publicURL(value))
 
-writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\nconst journeyDefaults = ' + JSON.stringify(journey) + ';\n')
+writeFileSync('public/assets/defaults.js', 'const experienceDefaults = ' + JSON.stringify(experience) + ';\nconst journeyDefaults = ' + JSON.stringify(journey) + ';\nconst projectIdsByTitle = ' + JSON.stringify(Object.fromEntries(projects.map(project=>[project.title,project._id]))) + ';\n')
 
 const highlights = experience.collections.map(({_key, title, projects: references}) =>
   '<section class="collection" id="work-' + escape(_key) + '"><h3>' + escape(title) + '</h3><div class="collection-cards">' +
@@ -33,7 +33,7 @@ const highlights = experience.collections.map(({_key, title, projects: reference
     if (!project) throw new Error('Unknown featured project ' + reference._ref)
     const initials = project.title.split(/\s/).slice(0, 3).map(word => word[0]).join('').toUpperCase()
     return '<a class="feature" href="' + projectURL(project) + '"><span class="art-card">' +
-      (publicURL(project.cover) ? '<img src="' + escape(publicURL(project.cover)) + '" alt="" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
+      (publicURL(project.cover) ? '<img src="' + escape(publicURL(project.cover)) + '" alt="' + escape(project.title + ' — ' + project.type + ' cover') + '" loading="lazy">' : '<span class="cover-type">' + escape(initials) + '</span>') +
       '</span><span class="card-name">' + escape(project.title) + '</span><span class="feature-type">' + escape(project.type) + '</span></a>'
   }).join('') + '</div></section>'
 ).join('\n')
@@ -43,7 +43,7 @@ function projectLinkLabel(project){
  return 'View repository'
 }
 const archive = '<div class="static-projects">' + projects.map(project =>
-  '<article><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
+  '<article id="' + escape(project._id) + '"><h2>' + escape(project.title) + '</h2><p>' + escape(project.description) + '</p>' +
   (projectDestination(project) ? '<a class="underlink" href="' + escape(publicURL(projectDestination(project))) +
   '">' + projectLinkLabel(project) + '</a>' : '') + '</article>'
 ).join('') + '</div>'
@@ -90,9 +90,33 @@ writePage('index.html', '<!-- HOME_PROJECTS -->', highlights)
 writePage('projects/index.html', '<!-- ALL_PROJECTS -->', archive)
 writePage('gallery/index.html')
 writePage('contact/index.html')
+const topics = JSON.parse(readFileSync('studio-src/discovery.json','utf8'))
+const topicTemplate = readFileSync('projects/index.html','utf8')
+for (const topic of topics) {
+ const path = '/' + topic.slug + '/'
+ const url = origin + path
+ const cards = topic.ids.map(key=>{
+  const project=byId.get(key)
+  if(!project) return ''
+  return '<article><h3>'+escape(project.title)+'</h3><p>'+escape(project.description)+'</p>'+
+   (project.status?'<p>'+escape(project.status)+'</p>':'')+
+   (project.technologies?.length?'<p class="tools">'+escape(project.technologies.join(' · '))+'</p>':'')+
+   '<a class="underlink" href="'+projectURL(project)+'">Project details</a>'+
+   (projectDestination(project)?'<a class="underlink" href="'+escape(publicURL(projectDestination(project)))+'">'+projectLinkLabel(project)+'</a>':'')+'</article>'
+ }).join('')
+ const main = '<main id="main" class="wrap inner-page topic-page"><h1>'+escape(topic.title)+'</h1><div class="topic-intro">'+topic.intro.map(p=>'<p>'+escape(p)+'</p>').join('')+'</div><h2>Selected work</h2><div class="topic-projects">'+cards+'</div><p>Interested in working together or discussing research? <a class="underlink" href="/contact/">Get in touch</a> or <a class="underlink" href="/projects/">browse all projects</a>.</p></main>'
+ let html=topicTemplate.replace(/<main id="main"[\s\S]*?<\/main>/,main)
+ html=html.replace(/<title>.*?<\/title>/,'<title>'+escape(topic.snippet)+'</title>')
+ html=html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g,'$1'+escape(topic.desc)+'"')
+ html=html.replace(/(<meta (?:name|property)="(?:og:title|twitter:title)" content=")[^"]*"/g,'$1'+escape(topic.snippet)+'"')
+ html=html.replaceAll(origin+'/projects/"',url+'"').replace(' aria-current="page"','')
+ html=html.replace('<head>','<head>\n  <meta http-equiv="Content-Security-Policy" content="'+publicContentPolicy+'">')
+ mkdirSync('public'+path,{recursive:true})
+ writeFileSync('public'+path+'index.html',html)
+}
 writeFileSync('public/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['/', '/journey/', '/projects/', '/gallery/', '/contact/', '/certifications/'].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
-writeFileSync('public/robots.txt', 'User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n')
+  ['/', '/journey/', '/projects/', '/gallery/', '/contact/', '/certifications/', ...topics.map(topic=>'/'+topic.slug+'/')].map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n')
+writeFileSync('public/robots.txt', readFileSync('robots.txt','utf8'))
 const llmsIndex = readFileSync('llms.txt', 'utf8')
 writeFileSync('public/llms.txt', llmsIndex)
 writeFileSync('public/llm.txt', llmsIndex)

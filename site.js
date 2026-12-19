@@ -27,7 +27,9 @@ const defaultSettings = Object.freeze({contactService:'web3forms',web3formsKey:'
 let settings = {...defaultSettings}, photos = [], albums = [], journeyItems = journeyDefaults, catalog = projects;
 let journeyFilter = 'All';
 const journeyGroups = ['All','Experience','Leadership','Research','Awards','Education'];
-let group = new URLSearchParams(location.search).get('category');
+function projectAnchor(item){return item._id||(typeof projectIdsByTitle!=='undefined'&&Object.hasOwn(projectIdsByTitle,item.title)?projectIdsByTitle[item.title]:null)||'project-'+item.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');}
+const categoryHash=location.hash.startsWith('#category-')?location.hash.slice(10):null;
+let group = categoryHash||new URLSearchParams(location.search).get('category');
 if (!groups.includes(group)) group = 'All';
 function el(tag, cls, text) {
  const node = document.createElement(tag);
@@ -74,7 +76,7 @@ function show(item,isPhoto=false){
  }
  for(const entry of item.links||[])if(safe(entry.url))links.append(link(entry.label,entry.url));
  appendJourneyDocuments(item.documents);
- if(item.project)links.append(link(item.project,'/projects/?project='+encodeURIComponent(item.project)));
+ if(item.project){const related=catalog.find(project=>project.title===item.project);links.append(link(item.project,'/projects/#'+projectAnchor(related||{title:item.project})));}
  if(!dialog.open)dialog.showModal();
 }
 function appendJourneyDocuments(documents){
@@ -96,7 +98,7 @@ function appendJourneyDocuments(documents){
 function card(item,isPhoto=false){
  const b=el('button','feature');b.type='button';b.setAttribute('aria-haspopup','dialog');
  const art=el('span','art-card'),src=isPhoto?item.image:item.cover;
- if(safe(src))art.append(img(src,isPhoto?(item.altText||item.title):''));else{
+ if(safe(src))art.append(img(src,item.altText||item.title+(isPhoto?'':' — '+(item.type||'project')+' cover')));else{
  const tile=el('span','cover-type',item.title.split(/\s/).slice(0,3).map(w=>w[0]).join('').toUpperCase());
  tile.style.setProperty('--tile',['#c9b5e8','#f1b4c9','#e6eaa0','#b5d8d3'][(item.priority||0)%4]);art.append(tile)}
  art.append(el('span','art-label',item.category||'Gallery'));
@@ -111,8 +113,8 @@ function render(){
   const q=search.value.trim().toLowerCase();
   const matches=ordered.filter(x=>(group==='All'||group===x.category||(group==='Software'&&['Freelance','Technical'].includes(x.category)))&&[x.title,x.type,x.description,...(x.technologies||[])].join(' ').toLowerCase().includes(q));
   id('count').textContent=matches.length+' projects';
-  id('cards').replaceChildren(...matches.map(x=>card(x)));
-  id('filters').replaceChildren(...groups.map(g=>{const b=el('button','filter',g);b.setAttribute('aria-pressed',String(group===g));b.onclick=()=>{group=g;const u=new URL(location.href);u.searchParams.set('category',g);history.replaceState(null,'',u);render()};return b}));
+  id('cards').replaceChildren(...matches.map(x=>{const node=card(x);node.id=projectAnchor(x);return node;}));
+  id('filters').replaceChildren(...groups.map(g=>{const b=el('button','filter',g);b.setAttribute('aria-pressed',String(group===g));b.onclick=()=>{group=g;const u=new URL(location.href);u.searchParams.delete('category');u.hash=g==='All'?'':'category-'+g;history.replaceState(null,'',u);render()};return b}));
  }
  if(id('gallery-items'))renderGallery();
  if(id('journey-road')){renderJourneyFilters();renderJourney();}
@@ -263,7 +265,7 @@ async function sync(){
   id(location.hash.slice(1))?.scrollIntoView();
  }
  const target=new URLSearchParams(location.search).get('project');
- const item=catalog.find(project=>project.title===target);
+ const item=catalog.find(project=>project.title===target||location.hash==='#'+projectAnchor(project));
  if(item)show(item);
 }
 applySettings();
@@ -303,7 +305,9 @@ function applyPages(pages) {
   if(intro){
    const name=el('span');
    name.append(document.createTextNode(page.heroName||'Raazia'),el('span','period','.'));
+   const specialty=intro.querySelector('.intro-specialty');
    intro.replaceChildren(document.createTextNode(page.heroGreeting||'Hi, I’m'),document.createElement('br'),name);
+   if(specialty)intro.append(specialty);
   }
  }
  if(page.contactTopics?.length&&id('contact-form')){
@@ -354,7 +358,7 @@ function setupExperience(data){
    tile.prepend(el('small','',String(j+1).padStart(2,'0')));
    skills.append(tile);
   }
-  const work=link(role.cta+' ↗','/projects/?category='+encodeURIComponent(role.category));
+  const work=link(role.cta+' ↗','/projects/#category-'+encodeURIComponent(role.category));
   work.className='button primary';
   inside.append(close,el('h3','',role.title),el('p','',role.summary),skills,work);
   const frame=el('div','frame');
