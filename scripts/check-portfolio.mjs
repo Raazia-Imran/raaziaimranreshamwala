@@ -138,7 +138,7 @@ try{
   await p.keyboard.press('Escape')
   const [businessCard]=await Promise.all([p.waitForEvent('download'),p.locator('#business-card-download').click()])
   assert.equal(readFileSync(await businessCard.path()).subarray(0,4).toString(),'%PDF')
-  assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),'https://raaziaimranreshamwala.pages.dev/assets/social-preview-v6.jpg')
+  assert.equal(await p.locator('meta[property="og:image"]').getAttribute('content'),'https://raaziareshamwala.com/assets/social-preview-v6.jpg')
   await p.goto('http://localhost:8000/certifications/')
   assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),width+'px certifications overflow')
   await p.locator('#credential-search').fill('RS International')
