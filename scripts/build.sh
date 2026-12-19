@@ -10,4 +10,4 @@ node -e 'const fs = require("node:fs"); const file = "dist/index.html"; fs.write
 cp -r dist ../public/studio
 test -s ../public/studio/index.html
 cd ..
-cp _redirects _headers public/
+cp _redirects _headers robots.txt sitemap.xml llms.txt llm.md public/
