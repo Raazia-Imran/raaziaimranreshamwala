@@ -106,6 +106,7 @@ function card(item,isPhoto=false){
  b.append(art,el('span','card-name',item.title),el('span','feature-type',detail));
  b.onclick=()=>show(item,isPhoto);return b;
 }
+const collectionDiscoveryPages={research:'/applied-ai/',development:'/web-development/',delivered:'/research-websites/'};
 function render(){
  const ordered=[...catalog].sort((a,b)=>(a.priority??999)-(b.priority??999));
  if(id('features')) {highlights(ordered);renderStack(ordered)}
@@ -454,7 +455,6 @@ document.addEventListener('click',event=>{
  try{sessionStorage.setItem('rir-entry',url.pathname)}catch{}
 });
 
-const collectionDiscoveryPages={research:'/applied-ai/',development:'/web-development/',delivered:'/research-websites/'};
 function highlights(ordered){
  const byId=new Map(ordered.map(p=>[p._id||'project-'+p.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''),p]));
  const sections=experience.collections.map(collection=>{
